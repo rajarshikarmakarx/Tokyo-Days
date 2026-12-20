@@ -62,11 +62,14 @@ func _update_lamps() -> void:
 func _set_lamp(mesh: MeshInstance3D, lit: bool, col: Color) -> void:
 	if mesh == null:
 		return
-	var mat: StandardMaterial3D = mesh.material_override as StandardMaterial3D
+	var mat: ShaderMaterial = mesh.material_override as ShaderMaterial
 	if mat == null:
-		mat = StandardMaterial3D.new()
+		mat = ShaderMaterial.new()
+		mat.shader = load("res://assets/shaders/voxel_lit.gdshader") as Shader
+		mat.set_shader_parameter(&"use_atlas", false)
+		mat.set_shader_parameter(&"use_vertex_ao", false)
+		mat.set_shader_parameter(&"roughness_val", 0.35)
 		mesh.material_override = mat
-	mat.albedo_color = col if lit else Color(0.18, 0.18, 0.2)
-	mat.emission_enabled = lit
-	mat.emission = col
-	mat.emission_energy_multiplier = 2.2 if lit else 0.0
+	mat.set_shader_parameter(&"albedo_color", col if lit else Color(0.14, 0.14, 0.16))
+	mat.set_shader_parameter(&"emission_color", col)
+	mat.set_shader_parameter(&"emission_energy", 2.4 if lit else 0.0)

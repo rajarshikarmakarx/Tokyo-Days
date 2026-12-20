@@ -36,6 +36,10 @@ func _run_capture() -> void:
 		await _run_district_shots()
 		quit(0)
 		return
+	if "--step4" in args:
+		await _run_step4_shots()
+		quit(0)
+		return
 	var use_res: bool = "--residential" in args
 	var scene_path: String = "res://world/test/ResidentialShowcase.tscn" if use_res else "res://world/test/GreyboxShowcase.tscn"
 	var shots: Array[Dictionary] = SHOTS_RESIDENTIAL if use_res else SHOTS_GREYBOX
@@ -97,3 +101,138 @@ func _run_district_shots() -> void:
 		var out_path: String = "%s/%s.png" % [_out_dir, str(shot["name"])]
 		img.save_png(out_path)
 		print("Saved screenshot:", out_path)
+
+
+func _run_step4_shots() -> void:
+	var sky_scene: PackedScene = load("res://world/environment/SkyLightingRig.tscn") as PackedScene
+	var wx_scene: PackedScene = load("res://world/environment/WeatherController.tscn") as PackedScene
+	var stage := Node3D.new()
+	root.add_child(stage)
+	stage.add_child(sky_scene.instantiate())
+	stage.add_child(wx_scene.instantiate())
+
+	# Flat 16px asphalt floor slab for crisp Step 4 showcase
+	var floor_body := StaticBody3D.new()
+	floor_body.collision_layer = 1
+	floor_body.position = Vector3(0.0, -0.2, 0.0)
+	var floor_col := CollisionShape3D.new()
+	var floor_shape := BoxShape3D.new()
+	floor_shape.size = Vector3(50.0, 0.4, 40.0)
+	floor_col.shape = floor_shape
+	floor_body.add_child(floor_col)
+	stage.add_child(floor_body)
+
+	var floor_mesh := MeshInstance3D.new()
+	var box := BoxMesh.new()
+	box.size = Vector3(50.0, 0.4, 40.0)
+	floor_mesh.mesh = box
+	floor_mesh.position = Vector3(0.0, -0.2, 0.0)
+	var fmat := ShaderMaterial.new()
+	fmat.shader = load("res://assets/shaders/voxel_lit.gdshader") as Shader
+	fmat.set_shader_parameter(&"atlas_albedo", load("res://assets/textures/atlas_albedo.png"))
+	fmat.set_shader_parameter(&"atlas_normal", load("res://assets/textures/atlas_normal.png"))
+	fmat.set_shader_parameter(&"atlas_orm", load("res://assets/textures/atlas_orm.png"))
+	fmat.set_shader_parameter(&"use_atlas", true)
+	fmat.set_shader_parameter(&"use_world_tile_uv", true)
+	fmat.set_shader_parameter(&"tile_coord", Vector2(3, 0))
+	fmat.set_shader_parameter(&"use_vertex_ao", false)
+	floor_mesh.material_override = fmat
+	stage.add_child(floor_mesh)
+
+	var cam := Camera3D.new()
+	cam.fov = 58.0
+	stage.add_child(cam)
+	cam.current = true
+
+	var tm: Node = root.get_node("TimeManager")
+	var wm: Node = root.get_node("WeatherManager")
+	tm.set(&"paused", true)
+
+	var props_root := Node3D.new()
+	stage.add_child(props_root)
+
+	# Shot 1: Characters
+	var char_paths: Array[String] = [
+		"res://core/characters/rigs/NobitaRig.tscn",
+		"res://core/characters/rigs/ShizukaRig.tscn",
+		"res://core/characters/rigs/SuneoRig.tscn",
+		"res://core/characters/rigs/GianRig.tscn",
+	]
+	for i: int in range(char_paths.size()):
+		var inst: Node3D = (load(char_paths[i]) as PackedScene).instantiate() as Node3D
+		inst.position = Vector3(-1.95 + float(i) * 1.3, 0.0, 0.0)
+		inst.rotation.y = PI * 0.92
+		props_root.add_child(inst)
+	tm.call(&"set_time", 15, 30)
+	wm.call(&"set_weather", &"sunny", true)
+	cam.global_position = Vector3(0.0, 1.35, 3.6)
+	cam.look_at(Vector3(0.0, 0.85, 0.0), Vector3.UP)
+	for _f: int in range(8):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step4_characters.png" % _out_dir)
+	print("Saved screenshot: %s/step4_characters.png" % _out_dir)
+
+	for child: Node in props_root.get_children():
+		child.queue_free()
+	await process_frame
+
+	# Shot 2: Vehicles in rainy dusk (headlights, wet road, glass rain streaks)
+	var veh_specs: Array[Dictionary] = [
+		{"path": "res://core/vehicles/models/KeiCar.tscn", "pos": Vector3(-5.5, 0.0, 0.0), "rot": PI - 0.42},
+		{"path": "res://core/vehicles/models/Hatchback.tscn", "pos": Vector3(-2.6, 0.0, 0.6), "rot": PI - 0.42},
+		{"path": "res://core/vehicles/models/Sedan.tscn", "pos": Vector3(0.6, 0.0, 0.0), "rot": PI - 0.42},
+		{"path": "res://core/vehicles/models/Van.tscn", "pos": Vector3(4.0, 0.0, -0.5), "rot": PI - 0.42},
+		{"path": "res://core/vehicles/Bicycle.tscn", "pos": Vector3(-1.0, 0.0, 3.6), "rot": PI - 0.75},
+	]
+	for spec: Dictionary in veh_specs:
+		var v: Node3D = (load(str(spec["path"])) as PackedScene).instantiate() as Node3D
+		v.position = spec["pos"] as Vector3
+		v.rotation.y = float(spec["rot"])
+		props_root.add_child(v)
+	tm.call(&"set_time", 18, 30)
+	wm.call(&"set_weather", &"rainy", true)
+	cam.global_position = Vector3(-2.2, 2.7, 8.2)
+	cam.look_at(Vector3(-0.6, 0.85, 0.2), Vector3.UP)
+	for _f: int in range(20):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step4_vehicles.png" % _out_dir)
+	print("Saved screenshot: %s/step4_vehicles.png" % _out_dir)
+
+	for child: Node in props_root.get_children():
+		child.queue_free()
+	await process_frame
+
+	# Shot 3: Props & NPCs at night
+	var vend: Node3D = (load("res://core/interaction/VendingMachine.tscn") as PackedScene).instantiate() as Node3D
+	vend.position = Vector3(-2.6, 0.0, 1.2)
+	props_root.add_child(vend)
+
+	var tl: Node3D = (load("res://world/road_network/TrafficLight.tscn") as PackedScene).instantiate() as Node3D
+	tl.position = Vector3(-4.6, 0.0, 0.8)
+	props_root.add_child(tl)
+
+	var tc: Node3D = (load("res://core/npc/TrafficVehicleAI.tscn") as PackedScene).instantiate() as Node3D
+	tc.position = Vector3(1.6, 0.0, 2.2)
+	tc.rotation.y = PI - 0.35
+	props_root.add_child(tc)
+
+	var train: Node3D = (load("res://world/road_network/SuburbanTrain.tscn") as PackedScene).instantiate() as Node3D
+	train.set_physics_process(false)
+	props_root.add_child(train)
+	train.position = Vector3(3.0, 0.0, -7.5)
+	train.rotation.y = PI * 0.5
+
+	var npc: Node3D = (load("res://core/npc/NPCAgent.tscn") as PackedScene).instantiate() as Node3D
+	npc.set(&"archetype", &"dog_walker")
+	npc.set_physics_process(false)
+	npc.position = Vector3(-0.7, 0.0, 2.6)
+	props_root.add_child(npc)
+
+	tm.call(&"set_time", 21, 15)
+	wm.call(&"set_weather", &"sunny", true)
+	cam.global_position = Vector3(-1.4, 2.5, 9.0)
+	cam.look_at(Vector3(-0.6, 1.3, -1.0), Vector3.UP)
+	for _f: int in range(12):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step4_props_night.png" % _out_dir)
+	print("Saved screenshot: %s/step4_props_night.png" % _out_dir)

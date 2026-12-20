@@ -15,8 +15,12 @@ var _current_speed: float = 0.0
 
 func _ready() -> void:
 	if _body_mesh != null:
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = body_color
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://assets/shaders/voxel_lit.gdshader") as Shader
+		mat.set_shader_parameter(&"albedo_color", body_color)
+		mat.set_shader_parameter(&"roughness_val", 0.16)
+		mat.set_shader_parameter(&"use_atlas", false)
+		mat.set_shader_parameter(&"use_vertex_ao", false)
 		_body_mesh.material_override = mat
 	if not waypoints.is_empty():
 		global_position = waypoints[0]

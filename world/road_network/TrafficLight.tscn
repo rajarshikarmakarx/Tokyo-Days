@@ -1,22 +1,52 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Script" path="res://world/road_network/TrafficLightController.gd" id="1_tl"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="2_vshader"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="3_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="4_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="5_orm"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_pole"]
-albedo_color = Color(0.24, 0.26, 0.3, 1)
+[sub_resource type="ShaderMaterial" id="Mat_pole"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(0.65, 0.68, 0.72, 1)
+shader_parameter/roughness_val = 0.55
+shader_parameter/atlas_albedo = ExtResource("3_albedo")
+shader_parameter/atlas_normal = ExtResource("4_normal")
+shader_parameter/atlas_orm = ExtResource("5_orm")
+shader_parameter/use_atlas = true
+shader_parameter/use_world_tile_uv = true
+shader_parameter/tile_coord = Vector2(6, 1)
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_housing"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(0.18, 0.2, 0.24, 1)
+shader_parameter/roughness_val = 0.7
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
 [sub_resource type="BoxMesh" id="Mesh_pole"]
-size = Vector3(0.2, 4.8, 0.2)
+size = Vector3(0.24, 4.8, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_base"]
+size = Vector3(0.44, 0.35, 0.44)
 
 [sub_resource type="BoxMesh" id="Mesh_housing"]
-size = Vector3(0.45, 1.15, 0.36)
+size = Vector3(0.46, 1.24, 0.38)
 
-[sub_resource type="SphereMesh" id="Mesh_lamp"]
-radius = 0.12
-height = 0.24
+[sub_resource type="BoxMesh" id="Mesh_visor"]
+size = Vector3(0.32, 0.06, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.24, 0.24, 0.08)
 
 [node name="TrafficLight" type="Node3D"]
 script = ExtResource("1_tl")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.175, 0)
+material_override = SubResource("Mat_pole")
+mesh = SubResource("Mesh_base")
 
 [node name="Pole" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
@@ -24,18 +54,33 @@ material_override = SubResource("Mat_pole")
 mesh = SubResource("Mesh_pole")
 
 [node name="Housing" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.12)
-material_override = SubResource("Mat_pole")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.14)
+material_override = SubResource("Mat_housing")
 mesh = SubResource("Mesh_housing")
 
+[node name="VisorTop" type="MeshInstance3D" parent="Housing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.24)
+material_override = SubResource("Mat_housing")
+mesh = SubResource("Mesh_visor")
+
+[node name="VisorMid" type="MeshInstance3D" parent="Housing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0.24)
+material_override = SubResource("Mat_housing")
+mesh = SubResource("Mesh_visor")
+
+[node name="VisorBot" type="MeshInstance3D" parent="Housing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0.24)
+material_override = SubResource("Mat_housing")
+mesh = SubResource("Mesh_visor")
+
 [node name="RedLamp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, 0.26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.56, 0.34)
 mesh = SubResource("Mesh_lamp")
 
 [node name="YellowLamp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.34)
 mesh = SubResource("Mesh_lamp")
 
 [node name="GreenLamp" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0.26)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.84, 0.34)
 mesh = SubResource("Mesh_lamp")

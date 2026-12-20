@@ -1,47 +1,135 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://core/npc/TrafficVehicleAI.gd" id="1_ai"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="2_vshader"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_glass_rain.gdshader" id="3_gshader"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="4_night"]
+
+[sub_resource type="ShaderMaterial" id="Mat_body"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(0.86, 0.88, 0.9, 1)
+shader_parameter/roughness_val = 0.16
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("3_gshader")
+shader_parameter/glass_tint = Color(0.18, 0.3, 0.42, 0.88)
+
+[sub_resource type="ShaderMaterial" id="Mat_dark"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(0.12, 0.14, 0.16, 1)
+shader_parameter/roughness_val = 0.82
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_headlight"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(1, 0.96, 0.82, 1)
+shader_parameter/emission_color = Color(1, 0.95, 0.78, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_taillight"]
+shader = ExtResource("2_vshader")
+shader_parameter/albedo_color = Color(0.85, 0.15, 0.15, 1)
+shader_parameter/emission_color = Color(1, 0.2, 0.18, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
 [sub_resource type="BoxMesh" id="Mesh_car"]
-size = Vector3(1.65, 1.15, 3.6)
+size = Vector3(1.62, 0.62, 3.55)
+
+[sub_resource type="BoxMesh" id="Mesh_cabin"]
+size = Vector3(1.48, 0.54, 1.95)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.28, 0.16, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_bumper"]
+size = Vector3(1.66, 0.18, 0.16)
 
 [sub_resource type="BoxShape3D" id="Shape_car"]
 size = Vector3(1.65, 1.15, 3.6)
 
-[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
-albedo_color = Color(0.12, 0.13, 0.15, 1)
-
-[sub_resource type="CylinderMesh" id="Mesh_wheel"]
-top_radius = 0.3
-bottom_radius = 0.3
-height = 0.18
+[sub_resource type="BoxMesh" id="Mesh_wheel"]
+size = Vector3(0.2, 0.58, 0.58)
 
 [node name="TrafficCar" type="Node3D"]
 script = ExtResource("1_ai")
 
 [node name="BodyMesh" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+material_override = SubResource("Mat_body")
 mesh = SubResource("Mesh_car")
 
+[node name="CabinMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0.12)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_cabin")
+
+[node name="FrontBumper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, -1.78)
+material_override = SubResource("Mat_dark")
+mesh = SubResource("Mesh_bumper")
+
+[node name="RearBumper" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 1.78)
+material_override = SubResource("Mat_dark")
+mesh = SubResource("Mesh_bumper")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.62, -1.78)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.62, -1.78)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="TaillightL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56, 0.64, 1.78)
+material_override = SubResource("Mat_taillight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="TaillightR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56, 0.64, 1.78)
+material_override = SubResource("Mat_taillight")
+mesh = SubResource("Mesh_lamp")
+
 [node name="WheelFL" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.78, 0.3, -1.1)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.29, -1.1)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelFR" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.78, 0.3, -1.1)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.29, -1.1)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelRL" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.78, 0.3, 1.1)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.29, 1.1)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelRR" type="MeshInstance3D" parent="."]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.78, 0.3, 1.1)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.29, 1.1)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
+
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("emissive_meshes")]
+script = ExtResource("4_night")
+emissive_meshes = [NodePath("../HeadlightL"), NodePath("../HeadlightR")]
+night_emission_energy = 2.0
+
+[node name="TailNightLightController" type="Node3D" parent="." node_paths=PackedStringArray("emissive_meshes")]
+script = ExtResource("4_night")
+emissive_meshes = [NodePath("../TaillightL"), NodePath("../TaillightR")]
+night_emission_energy = 1.5
+night_emission_color = Color(1, 0.16, 0.14, 1)
 
 [node name="BodyCollider" type="StaticBody3D" parent="."]
 collision_layer = 8

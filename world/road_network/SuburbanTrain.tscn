@@ -1,28 +1,98 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=20 format=3]
 
 [ext_resource type="Script" path="res://world/road_network/SuburbanTrain.gd" id="1_train"]
 [ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="3_vshader"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_glass_rain.gdshader" id="4_gshader"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="5_night"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_body"]
-albedo_color = Color(0.24, 0.56, 0.84, 1)
+[sub_resource type="ShaderMaterial" id="Mat_body"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.2, 0.48, 0.78, 1)
+shader_parameter/roughness_val = 0.24
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
-albedo_color = Color(0.96, 0.82, 0.24, 1)
+[sub_resource type="ShaderMaterial" id="Mat_cream"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.88, 0.89, 0.9, 1)
+shader_parameter/roughness_val = 0.28
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_roof"]
-albedo_color = Color(0.76, 0.78, 0.82, 1)
+[sub_resource type="ShaderMaterial" id="Mat_stripe"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.96, 0.78, 0.22, 1)
+shader_parameter/roughness_val = 0.26
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_roof"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.54, 0.57, 0.62, 1)
+shader_parameter/roughness_val = 0.74
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_dark"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.14, 0.16, 0.19, 1)
+shader_parameter/roughness_val = 0.82
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("4_gshader")
+shader_parameter/glass_tint = Color(0.18, 0.3, 0.42, 0.84)
+
+[sub_resource type="ShaderMaterial" id="Mat_cabin_glow"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.98, 0.92, 0.72, 1)
+shader_parameter/emission_color = Color(1, 0.88, 0.6, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_headlight"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(1, 0.96, 0.84, 1)
+shader_parameter/emission_color = Color(1, 0.94, 0.76, 1)
+shader_parameter/emission_energy = 1.4
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
 [sub_resource type="BoxMesh" id="Mesh_floor"]
-size = Vector3(2.8, 0.35, 18.0)
+size = Vector3(2.8, 0.38, 18.0)
 
-[sub_resource type="BoxMesh" id="Mesh_roof"]
-size = Vector3(2.8, 0.25, 18.0)
-
-[sub_resource type="BoxMesh" id="Mesh_pillar"]
-size = Vector3(0.2, 2.5, 18.0)
+[sub_resource type="BoxMesh" id="Mesh_skirt"]
+size = Vector3(2.76, 0.56, 17.9)
 
 [sub_resource type="BoxMesh" id="Mesh_stripe"]
-size = Vector3(2.84, 0.35, 18.02)
+size = Vector3(2.84, 0.28, 18.04)
+
+[sub_resource type="BoxMesh" id="Mesh_roof"]
+size = Vector3(2.82, 0.26, 18.0)
+
+[sub_resource type="BoxMesh" id="Mesh_pillar"]
+size = Vector3(0.18, 2.35, 18.0)
+
+[sub_resource type="BoxMesh" id="Mesh_nose"]
+size = Vector3(2.76, 2.3, 0.32)
+
+[sub_resource type="BoxMesh" id="Mesh_window_strip"]
+size = Vector3(0.08, 0.95, 16.4)
+
+[sub_resource type="BoxMesh" id="Mesh_ac"]
+size = Vector3(1.5, 0.3, 2.4)
+
+[sub_resource type="BoxMesh" id="Mesh_panto"]
+size = Vector3(1.1, 0.42, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_bogie"]
+size = Vector3(2.3, 0.36, 2.4)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.32, 0.22, 0.08)
 
 [sub_resource type="BoxShape3D" id="Shape_board"]
 size = Vector3(4.6, 2.8, 12.0)
@@ -30,25 +100,106 @@ size = Vector3(4.6, 2.8, 12.0)
 [node name="SuburbanTrain" type="Node3D"]
 script = ExtResource("1_train")
 
+[node name="BogieFront" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 5.8)
+material_override = SubResource("Mat_dark")
+mesh = SubResource("Mesh_bogie")
+
+[node name="BogieRear" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, -5.8)
+material_override = SubResource("Mat_dark")
+mesh = SubResource("Mesh_bogie")
+
 [node name="Floor" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
 material_override = SubResource("Mat_body")
 mesh = SubResource("Mesh_floor")
 
+[node name="LowerSkirt" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+material_override = SubResource("Mat_cream")
+mesh = SubResource("Mesh_skirt")
+
 [node name="Stripe" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0)
 material_override = SubResource("Mat_stripe")
 mesh = SubResource("Mesh_stripe")
 
 [node name="Roof" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.12, 0)
 material_override = SubResource("Mat_roof")
 mesh = SubResource("Mesh_roof")
 
+[node name="HeaderBand" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.74, 0)
+material_override = SubResource("Mat_body")
+mesh = SubResource("Mesh_skirt")
+
 [node name="LeftWall" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3, 1.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.31, 1.82, 0)
 material_override = SubResource("Mat_body")
 mesh = SubResource("Mesh_pillar")
+
+[node name="RightUpperPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.31, 2.38, 0)
+material_override = SubResource("Mat_cream")
+mesh = SubResource("Mesh_window_strip")
+
+[node name="WindowLeft" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.41, 1.98, 0)
+material_override = SubResource("Mat_cabin_glow")
+mesh = SubResource("Mesh_window_strip")
+
+[node name="WindowRight" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.41, 1.98, 0)
+material_override = SubResource("Mat_cabin_glow")
+mesh = SubResource("Mesh_window_strip")
+
+[node name="CabinGlow" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.96, 0)
+material_override = SubResource("Mat_cabin_glow")
+mesh = SubResource("Mesh_window_strip")
+
+[node name="FrontNose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 8.86)
+material_override = SubResource("Mat_body")
+mesh = SubResource("Mesh_nose")
+
+[node name="RearNose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, -8.86)
+material_override = SubResource("Mat_body")
+mesh = SubResource("Mesh_nose")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 1.05, 9.04)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 1.05, 9.04)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="ACUnit1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.38, -4.0)
+material_override = SubResource("Mat_cream")
+mesh = SubResource("Mesh_ac")
+
+[node name="ACUnit2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.38, 4.0)
+material_override = SubResource("Mat_cream")
+mesh = SubResource("Mesh_ac")
+
+[node name="Pantograph" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.45, 0)
+material_override = SubResource("Mat_dark")
+mesh = SubResource("Mesh_panto")
+
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("emissive_meshes")]
+script = ExtResource("5_night")
+emissive_meshes = [NodePath("../CabinGlow"), NodePath("../WindowLeft"), NodePath("../WindowRight")]
+night_emission_energy = 1.45
+night_emission_color = Color(1, 0.88, 0.62, 1)
 
 [node name="SeatMarker" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.75, 0)

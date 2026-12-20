@@ -129,8 +129,12 @@ func _apply_archetype_visuals() -> void:
 			display_name = "Neighbor"
 
 	if _shirt_mesh != null:
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = shirt_col
+		var mat := ShaderMaterial.new()
+		mat.shader = load("res://assets/shaders/voxel_lit.gdshader") as Shader
+		mat.set_shader_parameter(&"albedo_color", shirt_col)
+		mat.set_shader_parameter(&"roughness_val", 0.78)
+		mat.set_shader_parameter(&"use_atlas", false)
+		mat.set_shader_parameter(&"use_vertex_ao", false)
 		_shirt_mesh.material_override = mat
 	if _dog_node != null:
 		_dog_node.visible = (archetype == &"dog_walker")

@@ -1,17 +1,51 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://core/vehicles/BaseVehicleController.gd" id="1_veh"]
 [ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
 [ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="3_night"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="4_vshader"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_glass_rain.gdshader" id="5_gshader"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_body"]
-albedo_color = Color(0.95, 0.95, 0.96, 1)
+[sub_resource type="ShaderMaterial" id="Mat_paint"]
+shader = ExtResource("4_vshader")
+shader_parameter/albedo_color = Color(0.95, 0.95, 0.96, 1)
+shader_parameter/roughness_val = 0.16
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
-albedo_color = Color(0.24, 0.62, 0.4, 1)
+[sub_resource type="ShaderMaterial" id="Mat_stripe"]
+shader = ExtResource("4_vshader")
+shader_parameter/albedo_color = Color(0.24, 0.62, 0.4, 1)
+shader_parameter/roughness_val = 0.25
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
-albedo_color = Color(0.12, 0.13, 0.15, 1)
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("5_gshader")
+shader_parameter/glass_tint = Color(0.18, 0.3, 0.42, 0.88)
+
+[sub_resource type="ShaderMaterial" id="Mat_dark"]
+shader = ExtResource("4_vshader")
+shader_parameter/albedo_color = Color(0.12, 0.14, 0.16, 1)
+shader_parameter/roughness_val = 0.82
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_headlight"]
+shader = ExtResource("4_vshader")
+shader_parameter/albedo_color = Color(1, 0.96, 0.82, 1)
+shader_parameter/emission_color = Color(1, 0.95, 0.78, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
+
+[sub_resource type="ShaderMaterial" id="Mat_taillight"]
+shader = ExtResource("4_vshader")
+shader_parameter/albedo_color = Color(0.85, 0.15, 0.15, 1)
+shader_parameter/emission_color = Color(1, 0.2, 0.18, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
 [sub_resource type="BoxMesh" id="Mesh_lower"]
 size = Vector3(1.76, 1.48, 4.35)
@@ -19,10 +53,17 @@ size = Vector3(1.76, 1.48, 4.35)
 [sub_resource type="BoxMesh" id="Mesh_stripe"]
 size = Vector3(1.78, 0.22, 4.37)
 
-[sub_resource type="CylinderMesh" id="Mesh_wheel"]
-top_radius = 0.35
-bottom_radius = 0.35
-height = 0.22
+[sub_resource type="BoxMesh" id="Mesh_windshield"]
+size = Vector3(1.62, 0.56, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_side_win"]
+size = Vector3(0.08, 0.5, 3.6)
+
+[sub_resource type="BoxMesh" id="Mesh_lamp"]
+size = Vector3(0.32, 0.2, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_wheel"]
+size = Vector3(0.22, 0.68, 0.68)
 
 [sub_resource type="BoxShape3D" id="Shape_body"]
 size = Vector3(1.8, 1.65, 4.4)
@@ -35,7 +76,7 @@ script = ExtResource("1_veh")
 max_forward_speed = 21.5
 engine_accel = 9.5
 steer_speed_rad = 1.8
-wheel_radius = 0.35
+wheel_radius = 0.34
 half_width = 0.9
 half_length = 2.2
 vehicle_type = &"van"
@@ -45,7 +86,7 @@ display_name = "Van"
 
 [node name="LowerBody" type="MeshInstance3D" parent="ChassisVisual"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
-material_override = SubResource("Mat_body")
+material_override = SubResource("Mat_paint")
 mesh = SubResource("Mesh_lower")
 
 [node name="Stripe" type="MeshInstance3D" parent="ChassisVisual"]
@@ -53,24 +94,64 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
 material_override = SubResource("Mat_stripe")
 mesh = SubResource("Mesh_stripe")
 
+[node name="Windshield" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, -2.185)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_windshield")
+
+[node name="RearWindow" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 2.185)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_windshield")
+
+[node name="SideWindowL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.89, 1.38, 0)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_side_win")
+
+[node name="SideWindowR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1.38, 0)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_side_win")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.72, -2.2)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.72, -2.2)
+material_override = SubResource("Mat_headlight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="TaillightL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.72, 2.2)
+material_override = SubResource("Mat_taillight")
+mesh = SubResource("Mesh_lamp")
+
+[node name="TaillightR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.72, 2.2)
+material_override = SubResource("Mat_taillight")
+mesh = SubResource("Mesh_lamp")
+
 [node name="WheelFL" type="MeshInstance3D" parent="ChassisVisual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.84, 0.35, -1.42)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.34, -1.42)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelFR" type="MeshInstance3D" parent="ChassisVisual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.84, 0.35, -1.42)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.34, -1.42)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelRL" type="MeshInstance3D" parent="ChassisVisual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.84, 0.35, 1.42)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.34, 1.42)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="WheelRR" type="MeshInstance3D" parent="ChassisVisual"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.84, 0.35, 1.42)
-material_override = SubResource("Mat_wheel")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.34, 1.42)
+material_override = SubResource("Mat_dark")
 mesh = SubResource("Mesh_wheel")
 
 [node name="BodyCollider" type="StaticBody3D" parent="."]
@@ -125,20 +206,28 @@ fov = 68.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 1.55, -1.8)
 fov = 75.0
 
-[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle")]
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle", "emissive_meshes")]
 script = ExtResource("3_night")
 lights_to_toggle = [NodePath("HeadlightL"), NodePath("HeadlightR")]
+emissive_meshes = [NodePath("../ChassisVisual/HeadlightL"), NodePath("../ChassisVisual/HeadlightR")]
+night_emission_energy = 2.6
+
+[node name="TailNightLightController" type="Node3D" parent="." node_paths=PackedStringArray("emissive_meshes")]
+script = ExtResource("3_night")
+emissive_meshes = [NodePath("../ChassisVisual/TaillightL"), NodePath("../ChassisVisual/TaillightR")]
+night_emission_energy = 1.6
+night_emission_color = Color(1, 0.16, 0.14, 1)
 
 [node name="HeadlightL" type="SpotLight3D" parent="NightLightController"]
 transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, -0.6, 0.7, -2.2)
 light_color = Color(1, 0.96, 0.82, 1)
-light_energy = 2.4
-spot_range = 24.0
-spot_angle = 32.0
+light_energy = 3.2
+spot_range = 26.0
+spot_angle = 34.0
 
 [node name="HeadlightR" type="SpotLight3D" parent="NightLightController"]
 transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, 0.6, 0.7, -2.2)
 light_color = Color(1, 0.96, 0.82, 1)
-light_energy = 2.4
-spot_range = 24.0
-spot_angle = 32.0
+light_energy = 3.2
+spot_range = 26.0
+spot_angle = 34.0

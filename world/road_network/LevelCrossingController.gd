@@ -68,11 +68,15 @@ func _apply_gate_pose(open_frac: float) -> void:
 func _set_lamp(mesh: MeshInstance3D, lit: bool) -> void:
 	if mesh == null:
 		return
-	var mat: StandardMaterial3D = mesh.material_override as StandardMaterial3D
+	var mat: ShaderMaterial = mesh.material_override as ShaderMaterial
 	if mat == null:
-		mat = StandardMaterial3D.new()
+		mat = ShaderMaterial.new()
+		mat.shader = load("res://assets/shaders/voxel_lit.gdshader") as Shader
+		mat.set_shader_parameter(&"use_atlas", false)
+		mat.set_shader_parameter(&"use_vertex_ao", false)
+		mat.set_shader_parameter(&"roughness_val", 0.35)
 		mesh.material_override = mat
-	mat.albedo_color = Color(1.0, 0.2, 0.2) if lit else Color(0.25, 0.12, 0.12)
-	mat.emission_enabled = lit
-	mat.emission = Color(1.0, 0.2, 0.2)
-	mat.emission_energy_multiplier = 2.6 if lit else 0.0
+	var col := Color(1.0, 0.2, 0.2)
+	mat.set_shader_parameter(&"albedo_color", col if lit else Color(0.22, 0.1, 0.1))
+	mat.set_shader_parameter(&"emission_color", col)
+	mat.set_shader_parameter(&"emission_energy", 2.6 if lit else 0.0)

@@ -1,36 +1,67 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=19 format=3]
 
 [ext_resource type="Script" path="res://core/npc/NPCAgent.gd" id="1_npc"]
 [ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="3_vshader"]
 
 [sub_resource type="CapsuleShape3D" id="Shape_body"]
 radius = 0.32
 height = 1.6
 
-[sub_resource type="StandardMaterial3D" id="Mat_skin"]
-albedo_color = Color(0.95, 0.8, 0.69, 1)
+[sub_resource type="ShaderMaterial" id="Mat_skin"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.95, 0.8, 0.69, 1)
+shader_parameter/roughness_val = 0.78
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_hair"]
-albedo_color = Color(0.14, 0.13, 0.15, 1)
+[sub_resource type="ShaderMaterial" id="Mat_hair"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.14, 0.13, 0.15, 1)
+shader_parameter/roughness_val = 0.84
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_pants"]
-albedo_color = Color(0.24, 0.26, 0.32, 1)
+[sub_resource type="ShaderMaterial" id="Mat_pants"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.24, 0.26, 0.32, 1)
+shader_parameter/roughness_val = 0.82
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
-[sub_resource type="StandardMaterial3D" id="Mat_dog"]
-albedo_color = Color(0.78, 0.56, 0.34, 1)
+[sub_resource type="ShaderMaterial" id="Mat_dog"]
+shader = ExtResource("3_vshader")
+shader_parameter/albedo_color = Color(0.78, 0.56, 0.34, 1)
+shader_parameter/roughness_val = 0.82
+shader_parameter/use_atlas = false
+shader_parameter/use_vertex_ao = false
 
 [sub_resource type="BoxMesh" id="Mesh_torso"]
 size = Vector3(0.42, 0.56, 0.24)
 
-[sub_resource type="BoxMesh" id="Mesh_legs"]
-size = Vector3(0.34, 0.62, 0.22)
+[sub_resource type="BoxMesh" id="Mesh_arm"]
+size = Vector3(0.16, 0.52, 0.18)
 
-[sub_resource type="SphereMesh" id="Mesh_head"]
-radius = 0.21
-height = 0.42
+[sub_resource type="BoxMesh" id="Mesh_legs"]
+size = Vector3(0.36, 0.62, 0.22)
+
+[sub_resource type="BoxMesh" id="Mesh_head"]
+size = Vector3(0.38, 0.38, 0.38)
+
+[sub_resource type="BoxMesh" id="Mesh_hair_cap"]
+size = Vector3(0.42, 0.14, 0.42)
+
+[sub_resource type="BoxMesh" id="Mesh_eye"]
+size = Vector3(0.06, 0.06, 0.04)
 
 [sub_resource type="BoxMesh" id="Mesh_dog"]
-size = Vector3(0.26, 0.28, 0.52)
+size = Vector3(0.26, 0.26, 0.48)
+
+[sub_resource type="BoxMesh" id="Mesh_dog_head"]
+size = Vector3(0.24, 0.22, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_dog_ear"]
+size = Vector3(0.07, 0.1, 0.07)
 
 [sub_resource type="SphereShape3D" id="Shape_talk"]
 radius = 1.25
@@ -59,21 +90,56 @@ mesh = SubResource("Mesh_legs")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
 mesh = SubResource("Mesh_torso")
 
+[node name="ArmL" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29, 0.88, 0)
+material_override = SubResource("Mat_skin")
+mesh = SubResource("Mesh_arm")
+
+[node name="ArmR" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.29, 0.88, 0)
+material_override = SubResource("Mat_skin")
+mesh = SubResource("Mesh_arm")
+
 [node name="Head" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
 material_override = SubResource("Mat_skin")
 mesh = SubResource("Mesh_head")
 
 [node name="Hair" type="MeshInstance3D" parent="VisualRoot/PedestrianBody/Head"]
-transform = Transform3D(1.04, 0, 0, 0, 0.72, 0, 0, 0, 1.04, 0, 0.1, 0.02)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.02)
 material_override = SubResource("Mat_hair")
-mesh = SubResource("Mesh_head")
+mesh = SubResource("Mesh_hair_cap")
+
+[node name="EyeL" type="MeshInstance3D" parent="VisualRoot/PedestrianBody/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.0, -0.19)
+material_override = SubResource("Mat_hair")
+mesh = SubResource("Mesh_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="VisualRoot/PedestrianBody/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.0, -0.19)
+material_override = SubResource("Mat_hair")
+mesh = SubResource("Mesh_eye")
 
 [node name="DogCompanion" type="MeshInstance3D" parent="VisualRoot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.2, -0.35)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.22, -0.35)
 visible = false
 material_override = SubResource("Mat_dog")
 mesh = SubResource("Mesh_dog")
+
+[node name="DogHead" type="MeshInstance3D" parent="VisualRoot/DogCompanion"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.24)
+material_override = SubResource("Mat_dog")
+mesh = SubResource("Mesh_dog_head")
+
+[node name="DogEarL" type="MeshInstance3D" parent="VisualRoot/DogCompanion/DogHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.14, 0.03)
+material_override = SubResource("Mat_dog")
+mesh = SubResource("Mesh_dog_ear")
+
+[node name="DogEarR" type="MeshInstance3D" parent="VisualRoot/DogCompanion/DogHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.14, 0.03)
+material_override = SubResource("Mat_dog")
+mesh = SubResource("Mesh_dog_ear")
 
 [node name="TalkInteractable" type="Area3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
