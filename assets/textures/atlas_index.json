@@ -94,7 +94,7 @@
         0.0625
       ]
     },
-    "concrete": {
+    "asphalt_center_ew": {
       "index": 7,
       "col": 7,
       "row": 0,
@@ -107,7 +107,7 @@
         0.0625
       ]
     },
-    "concrete_block_vent": {
+    "asphalt_edge_ew": {
       "index": 8,
       "col": 8,
       "row": 0,
@@ -120,7 +120,7 @@
         0.0625
       ]
     },
-    "roof_tile": {
+    "concrete": {
       "index": 9,
       "col": 9,
       "row": 0,
@@ -133,7 +133,7 @@
         0.0625
       ]
     },
-    "roof_tile_slate": {
+    "concrete_block_vent": {
       "index": 10,
       "col": 10,
       "row": 0,
@@ -146,7 +146,7 @@
         0.0625
       ]
     },
-    "wood_plank": {
+    "roof_tile": {
       "index": 11,
       "col": 11,
       "row": 0,
@@ -159,7 +159,7 @@
         0.0625
       ]
     },
-    "shoji_frosted": {
+    "roof_tile_slate": {
       "index": 12,
       "col": 12,
       "row": 0,
@@ -172,7 +172,7 @@
         0.0625
       ]
     },
-    "glass": {
+    "wood_plank": {
       "index": 13,
       "col": 13,
       "row": 0,
@@ -185,7 +185,7 @@
         0.0625
       ]
     },
-    "brick": {
+    "shoji_frosted": {
       "index": 14,
       "col": 14,
       "row": 0,
@@ -198,7 +198,7 @@
         0.0625
       ]
     },
-    "plaster_wall": {
+    "glass": {
       "index": 15,
       "col": 15,
       "row": 0,
@@ -211,7 +211,7 @@
         0.0625
       ]
     },
-    "plaster_mint": {
+    "brick": {
       "index": 16,
       "col": 0,
       "row": 1,
@@ -224,7 +224,7 @@
         0.0625
       ]
     },
-    "plaster_lavender": {
+    "plaster_wall": {
       "index": 17,
       "col": 1,
       "row": 1,
@@ -237,7 +237,7 @@
         0.0625
       ]
     },
-    "tatami": {
+    "plaster_mint": {
       "index": 18,
       "col": 2,
       "row": 1,
@@ -250,7 +250,7 @@
         0.0625
       ]
     },
-    "wood_floor": {
+    "plaster_lavender": {
       "index": 19,
       "col": 3,
       "row": 1,
@@ -263,7 +263,7 @@
         0.0625
       ]
     },
-    "metal": {
+    "tatami": {
       "index": 20,
       "col": 4,
       "row": 1,
@@ -276,7 +276,7 @@
         0.0625
       ]
     },
-    "rust": {
+    "wood_floor": {
       "index": 21,
       "col": 5,
       "row": 1,
@@ -289,7 +289,7 @@
         0.0625
       ]
     },
-    "water": {
+    "metal": {
       "index": 22,
       "col": 6,
       "row": 1,
@@ -302,7 +302,7 @@
         0.0625
       ]
     },
-    "leaves_spring": {
+    "rust": {
       "index": 23,
       "col": 7,
       "row": 1,
@@ -315,7 +315,7 @@
         0.0625
       ]
     },
-    "leaves_summer": {
+    "water": {
       "index": 24,
       "col": 8,
       "row": 1,
@@ -328,7 +328,7 @@
         0.0625
       ]
     },
-    "leaves_autumn": {
+    "leaves_spring": {
       "index": 25,
       "col": 9,
       "row": 1,
@@ -341,7 +341,7 @@
         0.0625
       ]
     },
-    "leaves_snow": {
+    "leaves_summer": {
       "index": 26,
       "col": 10,
       "row": 1,
@@ -354,7 +354,7 @@
         0.0625
       ]
     },
-    "leaves_bare": {
+    "leaves_autumn": {
       "index": 27,
       "col": 11,
       "row": 1,
@@ -367,7 +367,7 @@
         0.0625
       ]
     },
-    "bark": {
+    "leaves_snow": {
       "index": 28,
       "col": 12,
       "row": 1,
@@ -380,7 +380,7 @@
         0.0625
       ]
     },
-    "snow": {
+    "leaves_bare": {
       "index": 29,
       "col": 13,
       "row": 1,
@@ -393,7 +393,7 @@
         0.0625
       ]
     },
-    "sand_baseball": {
+    "bark": {
       "index": 30,
       "col": 14,
       "row": 1,
@@ -406,7 +406,7 @@
         0.0625
       ]
     },
-    "lamp_glow": {
+    "snow": {
       "index": 31,
       "col": 15,
       "row": 1,
@@ -419,7 +419,7 @@
         0.0625
       ]
     },
-    "window_glow": {
+    "sand_baseball": {
       "index": 32,
       "col": 0,
       "row": 2,
@@ -432,7 +432,7 @@
         0.0625
       ]
     },
-    "window_dark": {
+    "lamp_glow": {
       "index": 33,
       "col": 1,
       "row": 2,
@@ -445,7 +445,7 @@
         0.0625
       ]
     },
-    "shop_awning": {
+    "window_glow": {
       "index": 34,
       "col": 2,
       "row": 2,
@@ -458,7 +458,7 @@
         0.0625
       ]
     },
-    "vending_red": {
+    "window_dark": {
       "index": 35,
       "col": 3,
       "row": 2,
@@ -471,7 +471,7 @@
         0.0625
       ]
     },
-    "vending_display": {
+    "shop_awning": {
       "index": 36,
       "col": 4,
       "row": 2,
@@ -484,7 +484,7 @@
         0.0625
       ]
     },
-    "kanji_goda": {
+    "vending_red": {
       "index": 37,
       "col": 5,
       "row": 2,
@@ -497,7 +497,7 @@
         0.0625
       ]
     },
-    "kanji_soba": {
+    "vending_display": {
       "index": 38,
       "col": 6,
       "row": 2,
@@ -510,7 +510,7 @@
         0.0625
       ]
     },
-    "kanji_konbini": {
+    "kanji_goda": {
       "index": 39,
       "col": 7,
       "row": 2,
@@ -523,7 +523,7 @@
         0.0625
       ]
     },
-    "concrete_pipe": {
+    "kanji_soba": {
       "index": 40,
       "col": 8,
       "row": 2,
@@ -536,7 +536,7 @@
         0.0625
       ]
     },
-    "sky_cloud": {
+    "kanji_konbini": {
       "index": 41,
       "col": 9,
       "row": 2,
@@ -549,7 +549,7 @@
         0.0625
       ]
     },
-    "grass_tuft": {
+    "concrete_pipe": {
       "index": 42,
       "col": 10,
       "row": 2,
@@ -562,12 +562,38 @@
         0.0625
       ]
     },
-    "flower_tuft": {
+    "sky_cloud": {
       "index": 43,
       "col": 11,
       "row": 2,
       "uv_offset": [
         0.6875,
+        0.125
+      ],
+      "uv_size": [
+        0.0625,
+        0.0625
+      ]
+    },
+    "grass_tuft": {
+      "index": 44,
+      "col": 12,
+      "row": 2,
+      "uv_offset": [
+        0.75,
+        0.125
+      ],
+      "uv_size": [
+        0.0625,
+        0.0625
+      ]
+    },
+    "flower_tuft": {
+      "index": 45,
+      "col": 13,
+      "row": 2,
+      "uv_offset": [
+        0.8125,
         0.125
       ],
       "uv_size": [

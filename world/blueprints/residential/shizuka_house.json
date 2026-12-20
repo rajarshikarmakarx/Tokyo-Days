@@ -1,0 +1,53 @@
+{
+  "name": "shizuka_house",
+  "voxel_scale": 1.0,
+  "palette": {
+    "M": "plaster_mint",
+    "R": "roof_tile",
+    "S": "roof_tile_slate",
+    "B": "brick",
+    "W": "plaster_wall",
+    "F": "wood_floor",
+    "P": "wood_plank",
+    "G": "window_glow"
+  },
+  "boxes": [
+    { "min": [-5, 0, -4], "max": [4, 0, 4], "tile": "wood_floor" },
+    { "min": [-1, 0, -7], "max": [1, 0, -5], "tile": "concrete" },
+    { "min": [-5, 1, -4], "max": [4, 3, 4], "tile": "plaster_mint", "hollow": true },
+    { "min": [-4, 4, -3], "max": [3, 6, 3], "tile": "plaster_mint", "hollow": true },
+    { "min": [-5, 4, -5], "max": [4, 4, -4], "tile": "roof_tile" },
+    { "min": [-5, 7, -4], "max": [4, 7, 4], "tile": "roof_tile_slate" },
+    { "min": [-4, 8, -3], "max": [3, 8, 3], "tile": "roof_tile_slate" },
+    { "min": [-2, 9, -2], "max": [1, 9, 2], "tile": "roof_tile_slate" }
+  ],
+  "layers": [
+    {
+      "y": 1,
+      "origin": [-6, -7],
+      "rows": [
+        "BBBBBB  BBBB",
+        "            ",
+        "            ",
+        "     ..     "
+      ]
+    },
+    {
+      "y": 2,
+      "origin": [-6, -7],
+      "rows": [
+        "WWWWWW  WWWW",
+        "            ",
+        "            ",
+        " .PGG..GGP. "
+      ]
+    },
+    {
+      "y": 5,
+      "origin": [-4, -3],
+      "rows": [
+        " PGG GP "
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "residential_terrain",
+  "voxel_scale": 1.0,
+  "palette": {
+    "A": "asphalt",
+    "C": "asphalt_center_line",
+    "E": "asphalt_edge_line",
+    "X": "asphalt_crosswalk",
+    "K": "concrete",
+    "G": "grass_top",
+    "P": "plaster_wall",
+    "R": "roof_tile",
+    "S": "roof_tile_slate",
+    "W": "window_glow"
+  },
+  "boxes": [
+    { "min": [-60, -2, -60], "max": [59, -2, 59], "tile": "dirt" },
+    { "min": [-60, -1, -60], "max": [59, -1, 59], "tile": "grass_top" },
+
+    { "min": [-60, -1, -3], "max": [59, -1, 2], "tile": "asphalt" },
+    { "min": [-60, -1, -3], "max": [59, -1, -3], "tile": "asphalt_edge_line" },
+    { "min": [-60, -1, 2], "max": [59, -1, 2], "tile": "asphalt_edge_line" },
+    { "min": [-60, -1, 0], "max": [59, -1, 0], "tile": "asphalt_center_line" },
+
+    { "min": [-10, -1, -60], "max": [-6, -1, 59], "tile": "asphalt" },
+    { "min": [-8, -1, -60], "max": [-8, -1, 59], "tile": "asphalt_center_ew" },
+    { "min": [-12, -1, -2], "max": [-12, -1, 1], "tile": "asphalt_crosswalk" },
+    { "min": [-4, -1, -2], "max": [-4, -1, 1], "tile": "asphalt_crosswalk" },
+
+    { "min": [30, -2, -60], "max": [30, -1, 59], "tile": "concrete" },
+    { "min": [34, -2, -60], "max": [34, -1, 59], "tile": "concrete" },
+    { "min": [31, -1, -60], "max": [33, -1, 59], "tile": "air" },
+    { "min": [31, -2, -60], "max": [33, -2, 59], "tile": "concrete" },
+
+    { "min": [30, -1, -3], "max": [34, -1, 2], "tile": "asphalt" },
+    { "min": [30, 0, -4], "max": [34, 0, -4], "tile": "concrete" },
+    { "min": [30, 0, 3], "max": [34, 0, 3], "tile": "concrete" },
+
+    { "min": [30, -1, -26], "max": [34, -1, -24], "tile": "concrete" },
+    { "min": [30, 0, -27], "max": [34, 0, -27], "tile": "concrete" },
+    { "min": [30, 0, -23], "max": [34, 0, -23], "tile": "concrete" },
+
+    { "min": [-42, 0, -19], "max": [-33, 4, -11], "tile": "plaster_wall" },
+    { "min": [-42, 5, -19], "max": [-33, 6, -11], "tile": "roof_tile_slate" },
+    { "min": [-40, 2, -11], "max": [-35, 2, -11], "tile": "window_glow" },
+
+    { "min": [20, 0, 10], "max": [28, 4, 18], "tile": "plaster_wall" },
+    { "min": [20, 5, 10], "max": [28, 6, 18], "tile": "roof_tile" },
+    { "min": [22, 2, 10], "max": [26, 2, 10], "tile": "window_glow" },
+
+    { "min": [-3, 0, 11], "max": [6, 4, 19], "tile": "plaster_mint" },
+    { "min": [-3, 5, 11], "max": [6, 6, 19], "tile": "roof_tile" },
+    { "min": [0, 2, 11], "max": [3, 2, 11], "tile": "window_glow" }
+  ]
+}

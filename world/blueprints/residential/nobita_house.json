@@ -1,0 +1,80 @@
+{
+  "name": "nobita_house",
+  "voxel_scale": 1.0,
+  "palette": {
+    "W": "plaster_wall",
+    "R": "roof_tile",
+    "C": "concrete_block_vent",
+    "K": "concrete",
+    "F": "wood_floor",
+    "T": "tatami",
+    "P": "wood_plank",
+    "G": "window_glow"
+  },
+  "boxes": [
+    { "min": [-5, 0, -4], "max": [4, 0, 4], "tile": "wood_floor" },
+    { "min": [-4, 0, -3], "max": [-1, 0, 0], "tile": "tatami" },
+    { "min": [-1, 0, 5], "max": [1, 0, 7], "tile": "concrete" },
+    { "min": [-5, 1, -4], "max": [4, 3, 4], "tile": "plaster_wall", "hollow": true },
+    { "min": [-4, 4, -3], "max": [3, 4, 3], "tile": "plaster_wall" },
+    { "min": [-4, 5, -3], "max": [3, 7, 2], "tile": "plaster_wall", "hollow": true },
+    { "min": [-5, 4, 4], "max": [4, 4, 5], "tile": "roof_tile" },
+    { "min": [-5, 8, -4], "max": [4, 8, 3], "tile": "roof_tile" },
+    { "min": [-5, 9, -3], "max": [4, 9, 2], "tile": "roof_tile" },
+    { "min": [-5, 10, -1], "max": [4, 10, 0], "tile": "roof_tile" }
+  ],
+  "layers": [
+    {
+      "y": 1,
+      "repeat_y": 2,
+      "origin": [-6, 7],
+      "rows": [
+        "CCCCCC  CCCC"
+      ]
+    },
+    {
+      "y": 1,
+      "origin": [-5, -4],
+      "rows": [
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "     ..   "
+      ]
+    },
+    {
+      "y": 2,
+      "origin": [-5, -4],
+      "rows": [
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        "          ",
+        ".PGG ...G."
+      ]
+    },
+    {
+      "y": 3,
+      "origin": [-5, 4],
+      "rows": [
+        "WWWWW..WWW"
+      ]
+    },
+    {
+      "y": 6,
+      "origin": [-4, 2],
+      "rows": [
+        " WPGGPW "
+      ]
+    }
+  ]
+}

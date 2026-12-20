@@ -1,0 +1,30 @@
+[gd_resource type="ShaderMaterial" load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="2_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="4_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="5_em"]
+
+[resource]
+shader = ExtResource("1_shader")
+shader_parameter/albedo_color = Color(1, 1, 1, 1)
+shader_parameter/roughness_val = 0.78
+shader_parameter/rim_color = Color(1, 0.98, 0.9, 1)
+shader_parameter/rim_strength = 0.0
+shader_parameter/emission_color = Color(1, 0.82, 0.48, 1)
+shader_parameter/emission_energy = 0.0
+shader_parameter/use_atlas = true
+shader_parameter/use_world_tile_uv = false
+shader_parameter/tile_coord = Vector2(0, 0)
+shader_parameter/atlas_grid_size = 16.0
+shader_parameter/alpha_cutout = false
+shader_parameter/use_vertex_ao = true
+shader_parameter/wetness = 0.0
+shader_parameter/season_index = 1
+shader_parameter/snow_cover = 0.0
+shader_parameter/wind_sway = 0.0
+shader_parameter/atlas_albedo = ExtResource("2_albedo")
+shader_parameter/atlas_normal = ExtResource("3_normal")
+shader_parameter/atlas_orm = ExtResource("4_orm")
+shader_parameter/atlas_emission = ExtResource("5_em")

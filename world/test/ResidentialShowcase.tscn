@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://world/environment/WeatherController.tscn" id="2_weather"]
+[ext_resource type="Script" path="res://world/environment/NeighborhoodTrees.gd" id="3_trees"]
+[ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="4_res"]
+
+[node name="ResidentialShowcase" type="Node3D"]
+
+[node name="SkyLightingRig" parent="." instance=ExtResource("1_sky")]
+
+[node name="WeatherController" parent="." instance=ExtResource("2_weather")]
+
+[node name="NeighborhoodTrees" type="Node3D" parent="."]
+script = ExtResource("3_trees")
+
+[node name="ResidentialChunk" parent="." instance=ExtResource("4_res")]
+
+[node name="ShowcaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.920505, -0.08866, 0.380504, 0, 0.973976, 0.226651, -0.390731, -0.208633, 0.89655, -7.5, 4.2, 6.2)
+current = true
+fov = 66.0

@@ -31,7 +31,7 @@
 
 [node name="AmbientSoundscape" parent="." instance=ExtResource("3_audio")]
 
-[node name="NeighborhoodTrees" type="MultiMeshInstance3D" parent="."]
+[node name="NeighborhoodTrees" type="Node3D" parent="."]
 script = ExtResource("4_trees")
 
 [node name="WorldNavRegion" type="NavigationRegion3D" parent="."]

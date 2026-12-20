@@ -1,11 +1,11 @@
 class_name NightLightController
 extends Node3D
-## Toggles emissive window materials and Point/Spot lights based on TimeManager dusk/night state.
+## Toggles emissive window/lamp materials and Point/Spot lights based on TimeManager dusk/night state.
 
 @export var lights_to_toggle: Array[Light3D] = []
 @export var emissive_meshes: Array[MeshInstance3D] = []
-@export var night_emission_energy: float = 1.6
-@export var night_emission_color: Color = Color(1.0, 0.82, 0.48, 1.0)
+@export var night_emission_energy: float = 2.0
+@export var night_emission_color: Color = Color(1.0, 0.84, 0.5, 1.0)
 
 
 func _ready() -> void:
@@ -24,6 +24,9 @@ func _apply_state(active: bool) -> void:
 
 	for mesh_inst: MeshInstance3D in emissive_meshes:
 		if not is_instance_valid(mesh_inst):
+			continue
+		if mesh_inst.has_method(&"set_glow_active"):
+			mesh_inst.call(&"set_glow_active", active, night_emission_energy, night_emission_color)
 			continue
 		var mat: Material = mesh_inst.get_active_material(0)
 		if mat is ShaderMaterial:

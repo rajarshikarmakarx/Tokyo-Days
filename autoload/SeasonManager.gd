@@ -15,7 +15,7 @@ const SEASONS_ORDER: Array[StringName] = [
 
 @export var days_per_season: int = 7
 
-var current_season: StringName = SEASON_SPRING
+var current_season: StringName = SEASON_SUMMER
 var day_of_season: int = 1
 var _last_minutes: float = -1.0
 

@@ -1,0 +1,60 @@
+{
+  "name": "suneo_house",
+  "voxel_scale": 1.0,
+  "palette": {
+    "L": "plaster_lavender",
+    "S": "roof_tile_slate",
+    "K": "concrete",
+    "B": "brick",
+    "W": "plaster_wall",
+    "F": "wood_floor",
+    "T": "tatami",
+    "G": "window_glow"
+  },
+  "boxes": [
+    { "min": [-6, 0, -5], "max": [5, 0, 5], "tile": "wood_floor" },
+    { "min": [-2, 0, -4], "max": [2, 0, -1], "tile": "tatami" },
+    { "min": [-1, 0, 6], "max": [1, 0, 8], "tile": "concrete" },
+    { "min": [-6, 1, -5], "max": [5, 3, 5], "tile": "plaster_lavender", "hollow": true },
+    { "min": [-6, 4, -5], "max": [5, 6, 4], "tile": "plaster_lavender", "hollow": true },
+    { "min": [-6, 7, -5], "max": [5, 7, 4], "tile": "roof_tile_slate" },
+    { "min": [-5, 8, -4], "max": [4, 8, 3], "tile": "roof_tile_slate" },
+    { "min": [-2, 9, -3], "max": [1, 9, 4], "tile": "roof_tile_slate" }
+  ],
+  "layers": [
+    {
+      "y": 1,
+      "origin": [-7, 5],
+      "rows": [
+        "     ..     ",
+        "    K  K    ",
+        "            ",
+        "BBBBBB  BBBB"
+      ]
+    },
+    {
+      "y": 2,
+      "origin": [-7, 5],
+      "rows": [
+        " .GG .. GG. ",
+        "    K  K    ",
+        "            ",
+        "WWWWWW  WWWW"
+      ]
+    },
+    {
+      "y": 3,
+      "origin": [-2, 6],
+      "rows": [
+        "KKKK"
+      ]
+    },
+    {
+      "y": 5,
+      "origin": [-6, 4],
+      "rows": [
+        " GG  GG  GG "
+      ]
+    }
+  ]
+}

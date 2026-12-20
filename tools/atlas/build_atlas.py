@@ -138,6 +138,14 @@ def build_tiles() -> dict[str, dict[str, np.ndarray]]:
     t[:, 13:15] = c_line_w
     register("asphalt_edge_line", t, rough=0.76)
 
+    t = base_asp.copy()
+    t[7:9, 2:14] = c_line_w
+    register("asphalt_center_ew", t, rough=0.76)
+
+    t = base_asp.copy()
+    t[13:15, :] = c_line_w
+    register("asphalt_edge_ew", t, rough=0.76)
+
     # 8. concrete & 9. concrete_block_vent (Nobita house perimeter wall!)
     c_conc_1 = hex_rgba("#a4a7ac")
     c_conc_2 = hex_rgba("#b7c9ce")
