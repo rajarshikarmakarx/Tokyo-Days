@@ -1,17 +1,48 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
-[ext_resource type="PackedScene" path="res://world/test/GreyboxGym.tscn" id="2_gym"]
-[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="3_player"]
-[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="2_res"]
+[ext_resource type="PackedScene" path="res://world/chunks/recreation/RecreationChunk.tscn" id="3_rec"]
+[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="4_player"]
+[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://core/vehicles/Bicycle.tscn" id="6_bike"]
+[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="7_vend"]
+[ext_resource type="PackedScene" path="res://core/npc/MainCastNPC.tscn" id="8_npc"]
 
 [node name="WorldRoot" type="Node3D"]
 
 [node name="SkyLightingRig" parent="." instance=ExtResource("1_sky")]
 
-[node name="GreyboxGym" parent="." instance=ExtResource("2_gym")]
+[node name="ResidentialChunk" parent="." instance=ExtResource("2_res")]
 
-[node name="PlayerCharacter3D" parent="." instance=ExtResource("3_player")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+[node name="RecreationChunk" parent="." instance=ExtResource("3_rec")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
 
-[node name="MinimalHUD" parent="." instance=ExtResource("4_hud")]
+[node name="PlayerCharacter3D" parent="." instance=ExtResource("4_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
+
+[node name="NobitaBicycle" parent="." instance=ExtResource("6_bike")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -17, 0.05, -6.5)
+
+[node name="RiverbankBicycle" parent="." instance=ExtResource("6_bike")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -5)
+
+[node name="CornerVendingMachine" parent="." instance=ExtResource("7_vend")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -4.5)
+
+[node name="NobitaNPC" parent="." instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
+character_id = &"nobita"
+
+[node name="ShizukaNPC" parent="." instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.05, 7)
+
+[node name="SuneoNPC" parent="." instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.05, -9)
+character_id = &"suneo"
+
+[node name="GianNPC" parent="." instance=ExtResource("8_npc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -13)
+character_id = &"gian"
+
+[node name="MinimalHUD" parent="." instance=ExtResource("5_hud")]

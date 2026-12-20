@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://core/vehicles/Bicycle.gd" id="1_bike"]
+[ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_frame"]
+albedo_color = Color(0.24, 0.54, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_tire"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_seat"]
+albedo_color = Color(0.32, 0.2, 0.14, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+top_radius = 0.34
+bottom_radius = 0.34
+height = 0.07
+
+[sub_resource type="BoxMesh" id="Mesh_frame"]
+size = Vector3(0.08, 0.08, 1.1)
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+size = Vector3(0.07, 0.65, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_handlebar"]
+size = Vector3(0.56, 0.05, 0.05)
+
+[sub_resource type="SphereShape3D" id="Shape_interact"]
+radius = 1.25
+
+[node name="Bicycle" type="Node3D"]
+script = ExtResource("1_bike")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="FrontWheel" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.34, -0.56)
+material_override = SubResource("Mat_tire")
+mesh = SubResource("Mesh_wheel")
+
+[node name="RearWheel" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.34, 0.56)
+material_override = SubResource("Mat_tire")
+mesh = SubResource("Mesh_wheel")
+
+[node name="TopBar" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+material_override = SubResource("Mat_frame")
+mesh = SubResource("Mesh_frame")
+
+[node name="SeatPost" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.25, 0, -0.25, 0.96, 0, 0.66, 0.32)
+material_override = SubResource("Mat_frame")
+mesh = SubResource("Mesh_post")
+
+[node name="Saddle" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(0.25, 0, 0, 0, 0.14, 0, 0, 0, 0.3, 0, 0.95, 0.28)
+material_override = SubResource("Mat_seat")
+mesh = SubResource("Mesh_post")
+
+[node name="HandleStem" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.25, 0, -0.25, 0.96, 0, 0.74, -0.45)
+material_override = SubResource("Mat_frame")
+mesh = SubResource("Mesh_post")
+
+[node name="Handlebar" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, -0.48)
+material_override = SubResource("Mat_seat")
+mesh = SubResource("Mesh_handlebar")
+
+[node name="SeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.68, 0.15)
+
+[node name="MountInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.75, 0)
+script = ExtResource("2_int")
+prompt_label = "Ride Bicycle"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MountInteractable"]
+shape = SubResource("Shape_interact")
+
+[node name="GroundRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+target_position = Vector3(0, -1.6, 0)
+
+[node name="ObstacleRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, 0, -0.95)

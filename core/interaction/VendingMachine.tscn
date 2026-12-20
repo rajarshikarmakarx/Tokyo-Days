@@ -1,0 +1,125 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://core/interaction/VendingMachineInteractable.gd" id="1_vend"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="2_night"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_red"]
+albedo_color = Color(0.84, 0.19, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_body"]
+size = Vector3(1.1, 1.95, 0.78)
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(1.1, 1.95, 0.78)
+
+[sub_resource type="StandardMaterial3D" id="Mat_display"]
+albedo_color = Color(0.92, 0.96, 1, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_display"]
+size = Vector3(0.9, 0.95, 0.04)
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(1.4, 2.0, 1.4)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_menu"]
+bg_color = Color(0.09, 0.11, 0.15, 0.9)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+
+[node name="VendingMachine" type="StaticBody3D"]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+material_override = SubResource("Mat_red")
+mesh = SubResource("Mesh_body")
+
+[node name="DisplayMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.39)
+material_override = SubResource("Mat_display")
+mesh = SubResource("Mesh_display")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.975, 0)
+shape = SubResource("Shape_body")
+
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle", "emissive_meshes")]
+script = ExtResource("2_night")
+lights_to_toggle = [NodePath("DisplayLight")]
+emissive_meshes = [NodePath("../DisplayMesh")]
+night_emission_energy = 1.2
+night_emission_color = Color(0.86, 0.94, 1, 1)
+
+[node name="DisplayLight" type="OmniLight3D" parent="NightLightController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3, 0.75)
+light_color = Color(0.86, 0.94, 1, 1)
+light_energy = 0.75
+omni_range = 4.5
+
+[node name="VendingInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0.3)
+script = ExtResource("1_vend")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="VendingInteractable"]
+shape = SubResource("Shape_interact")
+
+[node name="MenuLayer" type="CanvasLayer" parent="."]
+layer = 20
+visible = false
+
+[node name="CenterContainer" type="CenterContainer" parent="MenuLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="MenuLayer/CenterContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_menu")
+
+[node name="VBox" type="VBoxContainer" parent="MenuLayer/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Vending Machine"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Select a drink"
+horizontal_alignment = 1
+
+[node name="CoffeeBtn" type="Button" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Canned Coffee (¥130)"
+
+[node name="MelonBtn" type="Button" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Melon Soda (¥140)"
+
+[node name="TeaBtn" type="Button" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Iced Green Tea (¥140)"
+
+[node name="RamuneBtn" type="Button" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Ramune Soda (¥150)"
+
+[node name="CloseBtn" type="Button" parent="MenuLayer/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Cancel"
+
+[connection signal="pressed" from="MenuLayer/CenterContainer/Panel/VBox/CoffeeBtn" to="VendingInteractable" method="_on_drink_pressed" binds= [0]]
+[connection signal="pressed" from="MenuLayer/CenterContainer/Panel/VBox/MelonBtn" to="VendingInteractable" method="_on_drink_pressed" binds= [1]]
+[connection signal="pressed" from="MenuLayer/CenterContainer/Panel/VBox/TeaBtn" to="VendingInteractable" method="_on_drink_pressed" binds= [2]]
+[connection signal="pressed" from="MenuLayer/CenterContainer/Panel/VBox/RamuneBtn" to="VendingInteractable" method="_on_drink_pressed" binds= [3]]
+[connection signal="pressed" from="MenuLayer/CenterContainer/Panel/VBox/CloseBtn" to="VendingInteractable" method="_close_menu"]

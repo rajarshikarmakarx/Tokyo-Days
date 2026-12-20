@@ -1,34 +1,54 @@
 extends CanvasLayer
-## Minimal immersion-first HUD (clock, transient location banner, interaction prompt, pause overlay).
+## Minimal immersion-first HUD (clock, district banner, prompt, dialogue line, character switcher & pocket inventory).
 
 @onready var _clock_label: Label = $MarginContainer/ClockPanel/ClockLabel
 @onready var _location_panel: PanelContainer = $LocationBanner
 @onready var _location_label: Label = $LocationBanner/LocationLabel
 @onready var _prompt_panel: PanelContainer = $PromptPanel
 @onready var _prompt_label: Label = $PromptPanel/PromptLabel
+@onready var _dialogue_panel: PanelContainer = $DialoguePanel
+@onready var _dialogue_label: Label = $DialoguePanel/DialogueLabel
 @onready var _pause_overlay: ColorRect = $PauseOverlay
+@onready var _inventory_overlay: ColorRect = $InventoryOverlay
+@onready var _inventory_list: VBoxContainer = $InventoryOverlay/CenterContainer/Panel/VBox/ItemsList
+@onready var _inventory_empty_label: Label = $InventoryOverlay/CenterContainer/Panel/VBox/EmptyLabel
+@onready var _active_char_label: Label = $PauseOverlay/CenterContainer/PanelContainer/VBox/ActiveCharLabel
 
 var _location_tween: Tween = null
+var _dialogue_tween: Tween = null
 var _is_paused: bool = false
+var _is_inventory_open: bool = false
 
 
 func _ready() -> void:
 	_location_panel.modulate.a = 0.0
 	_location_panel.visible = false
 	_prompt_panel.visible = false
+	_dialogue_panel.visible = false
 	_pause_overlay.visible = false
+	_inventory_overlay.visible = false
 
 	GameEvents.time_changed.connect(_on_time_changed)
 	GameEvents.weather_changed.connect(_on_weather_changed)
 	GameEvents.district_entered.connect(_on_district_entered)
 	GameEvents.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
+	GameEvents.character_switched.connect(_on_character_switched)
+	GameEvents.dialogue_line_requested.connect(_on_dialogue_line_requested)
+	GameEvents.inventory_updated.connect(_on_inventory_updated)
 
 	_refresh_clock()
+	_refresh_active_character_label()
+	_rebuild_inventory_list(SaveManager.inventory)
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"pause_menu"):
+		if _is_inventory_open:
+			_toggle_inventory()
+			return
 		_toggle_pause()
+	elif event.is_action_pressed(&"inventory_menu") and not _is_paused:
+		_toggle_inventory()
 
 
 func _on_time_changed(_hour: int, _minute: int, _total_minutes: float) -> void:
@@ -39,12 +59,24 @@ func _on_weather_changed(_new_weather: StringName) -> void:
 	_refresh_clock()
 
 
+func _on_character_switched(_old_id: StringName, _new_id: StringName) -> void:
+	_refresh_active_character_label()
+
+
 func _refresh_clock() -> void:
 	if _clock_label == null:
 		return
 	var phase_label: String = String(TimeManager.get_day_phase()).capitalize()
 	var weather_label: String = String(WeatherManager.current_weather).capitalize()
 	_clock_label.text = "%s  ·  %s  ·  %s" % [TimeManager.get_formatted_time(), phase_label, weather_label]
+
+
+func _refresh_active_character_label() -> void:
+	if _active_char_label == null:
+		return
+	var data: CharacterData = CharacterManager.get_active_character_data()
+	var char_name: String = data.display_name if data != null else String(CharacterManager.active_character_id).capitalize()
+	_active_char_label.text = "Playing as: %s" % char_name
 
 
 func _on_district_entered(_district_id: StringName, display_name: String) -> void:
@@ -65,17 +97,64 @@ func _on_interaction_prompt_changed(prompt_text: String, is_visible: bool) -> vo
 		_prompt_label.text = "[E]  %s" % prompt_text
 
 
+func _on_dialogue_line_requested(speaker_name: String, text: String, duration: float) -> void:
+	_dialogue_label.text = "%s: %s" % [speaker_name, text]
+	_dialogue_panel.visible = true
+	_dialogue_panel.modulate.a = 1.0
+	if _dialogue_tween != null and _dialogue_tween.is_valid():
+		_dialogue_tween.kill()
+	_dialogue_tween = create_tween()
+	_dialogue_tween.tween_interval(duration)
+	_dialogue_tween.tween_property(_dialogue_panel, "modulate:a", 0.0, 0.4)
+	_dialogue_tween.tween_callback(func() -> void: _dialogue_panel.visible = false)
+
+
+func _on_inventory_updated(items: Array[StringName]) -> void:
+	_rebuild_inventory_list(items)
+
+
+func _rebuild_inventory_list(items: Array[StringName]) -> void:
+	if _inventory_list == null:
+		return
+	for child: Node in _inventory_list.get_children():
+		child.queue_free()
+	_inventory_empty_label.visible = items.is_empty()
+	for item_id: StringName in items:
+		var btn := Button.new()
+		var display: String = String(item_id).replace("_", " ").capitalize()
+		btn.text = "Drink %s" % display
+		btn.pressed.connect(func() -> void:
+			if SaveManager.remove_inventory_item(item_id):
+				_on_dialogue_line_requested("Pocket", "Enjoyed %s!" % display, 2.2)
+		)
+		_inventory_list.add_child(btn)
+
+
 func _toggle_pause() -> void:
 	_is_paused = not _is_paused
 	_pause_overlay.visible = _is_paused
+	_set_player_blocked(_is_paused or _is_inventory_open)
+
+
+func _toggle_inventory() -> void:
+	_is_inventory_open = not _is_inventory_open
+	_inventory_overlay.visible = _is_inventory_open
+	_set_player_blocked(_is_paused or _is_inventory_open)
+
+
+func _set_player_blocked(blocked: bool) -> void:
 	for p: Node in get_tree().get_nodes_in_group(&"player"):
 		if p.has_method(&"set_ui_blocking"):
-			p.call(&"set_ui_blocking", _is_paused)
+			p.call(&"set_ui_blocking", blocked)
 
 
 func _on_resume_pressed() -> void:
 	if _is_paused:
 		_toggle_pause()
+
+
+func _on_switch_char_pressed(char_id_str: String) -> void:
+	CharacterManager.switch_character(StringName(char_id_str))
 
 
 func _on_morning_pressed() -> void:
@@ -106,6 +185,11 @@ func _on_speed_10x_pressed() -> void:
 
 func _on_speed_pause_pressed() -> void:
 	TimeManager.paused = not TimeManager.paused
+
+
+func _on_close_inventory_pressed() -> void:
+	if _is_inventory_open:
+		_toggle_inventory()
 
 
 func _on_quit_pressed() -> void:

@@ -1,9 +1,10 @@
 class_name PlayerCharacter3D
 extends CharacterBody3D
-## Third/First-person exploration character controller with surface-aware movement and seating/driving states.
+## Third/First-person exploration character controller with dynamic character rigs, seating, and vehicle/bicycle control.
 
 const CameraRigScript := preload("res://core/player/CameraRig.gd")
 const InteractionRayScript := preload("res://core/player/InteractionRay.gd")
+const CharacterRigVisualScript := preload("res://core/characters/CharacterRigVisual.gd")
 
 enum MoveState {
 	IDLE,
@@ -42,6 +43,7 @@ var _active_vehicle: Drivable = null
 var _footstep_distance_accum: float = 0.0
 var _walk_toggle: bool = false
 var _ui_blocking_input: bool = false
+var _active_rig_visual: CharacterRigVisualScript = null
 
 @onready var _visual_root: Node3D = $VisualRoot
 @onready var _camera_rig: CameraRigScript = $CameraRig
@@ -49,10 +51,6 @@ var _ui_blocking_input: bool = false
 @onready var _surface_ray: RayCast3D = $SurfaceRay
 @onready var _footstep_player: AudioStreamPlayer3D = $FootstepPlayer
 @onready var _collision_shape: CollisionShape3D = $CollisionShape3D
-@onready var _shirt_mesh: MeshInstance3D = $VisualRoot/BodyVisual/ShirtMesh
-@onready var _head_mesh: MeshInstance3D = $VisualRoot/BodyVisual/HeadMesh
-@onready var _hair_mesh: MeshInstance3D = $VisualRoot/BodyVisual/HeadMesh/HairMesh
-@onready var _glasses_node: Node3D = $VisualRoot/BodyVisual/HeadMesh/Glasses
 
 
 func _ready() -> void:
@@ -63,7 +61,6 @@ func _ready() -> void:
 	floor_snap_length = 0.25
 
 	_surface_ray.collision_mask = 1 << 0
-	_camera_rig.register_head_nodes([_head_mesh])
 	_camera_rig.set_initial_yaw(rotation.y)
 	_camera_rig.set_mouse_captured(true)
 
@@ -86,6 +83,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"interact"):
 		if state == MoveState.SEATED:
 			stand_up()
+			return
+		if state == MoveState.DRIVING:
+			exit_vehicle()
 			return
 		_interaction_ray.trigger_current(self)
 		return
@@ -110,9 +110,12 @@ func _physics_process(delta: float) -> void:
 			velocity = Vector3.ZERO
 			_check_seated_exit_input()
 			_interaction_ray.update_target(self, false)
+			if _active_rig_visual != null:
+				_active_rig_visual.update_pose(0.0, true, false, delta)
 			return
 		MoveState.DRIVING:
 			velocity = Vector3.ZERO
+			_process_driving_state(delta)
 			_interaction_ray.update_target(self, false)
 			return
 		_:
@@ -133,24 +136,23 @@ func apply_character_data(data: CharacterData) -> void:
 	_speed_modifier = data.walk_speed_modifier
 	_visual_root.scale = Vector3.ONE * data.height_scale
 
-	if _shirt_mesh != null and _shirt_mesh.material_override is StandardMaterial3D:
-		var mat: StandardMaterial3D = (_shirt_mesh.material_override as StandardMaterial3D).duplicate() as StandardMaterial3D
-		mat.albedo_color = data.primary_color
-		_shirt_mesh.material_override = mat
-	if _glasses_node != null:
-		_glasses_node.visible = (data.id == &"nobita")
+	for child: Node in _visual_root.get_children():
+		child.queue_free()
+	_active_rig_visual = null
+
+	if data.scene_rig != null:
+		var rig_instance: Node = data.scene_rig.instantiate()
+		_visual_root.add_child(rig_instance)
+		if rig_instance is CharacterRigVisualScript:
+			_active_rig_visual = rig_instance as CharacterRigVisualScript
+			_camera_rig.register_head_nodes(_active_rig_visual.get_head_nodes())
 
 
 func prepare_for_character_switch() -> void:
 	if state == MoveState.SEATED:
 		stand_up()
-	elif state == MoveState.DRIVING and _active_vehicle != null:
-		var exit_pos: Vector3 = _active_vehicle.exit_driver()
-		global_position = exit_pos
-		_active_vehicle = null
-		_set_collision_enabled(true)
-		_visual_root.visible = true
-		state = MoveState.IDLE
+	elif state == MoveState.DRIVING:
+		exit_vehicle()
 
 
 func sit_at(seat_node: Node3D, seat_transform: Transform3D, exit_transform: Transform3D) -> void:
@@ -161,6 +163,7 @@ func sit_at(seat_node: Node3D, seat_transform: Transform3D, exit_transform: Tran
 	state = MoveState.SEATED
 	velocity = Vector3.ZERO
 	global_transform = seat_transform
+	_visual_root.rotation.y = 0.0
 	_camera_rig.set_seated_mode(true)
 
 
@@ -181,14 +184,54 @@ func enter_vehicle(vehicle: Drivable) -> void:
 	_active_vehicle = vehicle
 	state = MoveState.DRIVING
 	_set_collision_enabled(false)
-	_visual_root.visible = false
+	_visual_root.visible = not vehicle.is_motorized()
+	_visual_root.rotation.y = 0.0
 	vehicle.enter_driver(self)
+
+
+func exit_vehicle() -> void:
+	if state != MoveState.DRIVING or _active_vehicle == null:
+		return
+	var exit_pos: Vector3 = _active_vehicle.exit_driver()
+	_active_vehicle = null
+	global_position = exit_pos
+	rotation = Vector3.ZERO
+	_visual_root.visible = true
+	_set_collision_enabled(true)
+	state = MoveState.IDLE
 
 
 func get_safe_save_transform() -> Transform3D:
 	if state == MoveState.SEATED:
 		return _seat_exit_transform
+	if state == MoveState.DRIVING and _active_vehicle != null:
+		return Transform3D(Basis.IDENTITY, _active_vehicle.global_position + Vector3(1.6, 0.2, 0.0))
 	return global_transform
+
+
+func _process_driving_state(delta: float) -> void:
+	if _active_vehicle == null or not is_instance_valid(_active_vehicle):
+		_active_vehicle = null
+		_visual_root.visible = true
+		_set_collision_enabled(true)
+		state = MoveState.IDLE
+		return
+
+	var throttle_val: float = Input.get_axis(&"brake_reverse", &"throttle")
+	var steer_val: float = Input.get_axis(&"steer_right", &"steer_left")
+	var handbrake_val: bool = Input.is_action_pressed(&"handbrake")
+	if _active_vehicle.has_method(&"apply_driver_input"):
+		_active_vehicle.call(&"apply_driver_input", throttle_val, steer_val, handbrake_val, delta)
+
+	if _active_vehicle.has_method(&"get_seat_transform"):
+		var seat_t: Transform3D = _active_vehicle.call(&"get_seat_transform")
+		global_transform = seat_t
+	else:
+		global_position = _active_vehicle.global_position
+
+	if not _active_vehicle.is_motorized() and _active_rig_visual != null:
+		var spd: float = _active_vehicle.get_speed_kmh() / 3.6
+		_active_rig_visual.update_pose(spd, false, true, delta)
 
 
 func _process_on_foot_movement(delta: float) -> void:
@@ -223,15 +266,17 @@ func _process_on_foot_movement(delta: float) -> void:
 
 	move_and_slide()
 
-	# Face travel direction smoothly while in 3rd-person, or camera yaw in 1st-person.
 	if _camera_rig.current_mode == CameraRigScript.CameraMode.FIRST_PERSON:
 		_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, _camera_rig.yaw, rotation_speed * delta)
 	elif next_horiz.length() > 0.15:
 		var target_angle: float = atan2(-next_horiz.x, -next_horiz.z)
 		_visual_root.rotation.y = lerp_angle(_visual_root.rotation.y, target_angle, rotation_speed * delta)
 
-	_update_move_state(next_horiz.length())
-	_update_footsteps(next_horiz.length(), delta)
+	var horiz_speed: float = next_horiz.length()
+	_update_move_state(horiz_speed)
+	_update_footsteps(horiz_speed, delta)
+	if _active_rig_visual != null:
+		_active_rig_visual.update_pose(horiz_speed, false, false, delta)
 
 
 func _update_move_state(horiz_speed: float) -> void:

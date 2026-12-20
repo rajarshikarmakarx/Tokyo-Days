@@ -1,0 +1,28 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/npc/MainCastNPC.gd" id="1_npc"]
+[ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_npc"]
+radius = 0.32
+height = 1.6
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_talk"]
+radius = 1.25
+
+[node name="MainCastNPC" type="CharacterBody3D"]
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_npc")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="TalkInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+script = ExtResource("2_int")
+prompt_label = "Talk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TalkInteractable"]
+shape = SubResource("SphereShape3D_talk")

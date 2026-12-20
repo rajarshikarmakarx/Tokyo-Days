@@ -57,9 +57,9 @@ horizontal_alignment = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -140.0
+offset_left = -150.0
 offset_top = 26.0
-offset_right = 140.0
+offset_right = 150.0
 offset_bottom = 66.0
 grow_horizontal = 2
 theme_override_styles/panel = SubResource("StyleBox_pill")
@@ -69,15 +69,35 @@ layout_mode = 2
 text = "Residential District"
 horizontal_alignment = 1
 
+[node name="DialoguePanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -152.0
+offset_right = 240.0
+offset_bottom = -110.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="DialogueLabel" type="Label" parent="DialoguePanel"]
+layout_mode = 2
+text = "Nobita: Nice day!"
+horizontal_alignment = 1
+
 [node name="PromptPanel" type="PanelContainer" parent="."]
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -110.0
+offset_left = -125.0
 offset_top = -96.0
-offset_right = 110.0
+offset_right = 125.0
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -121,7 +141,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PauseOverlay/CenterContainer"]
-custom_minimum_size = Vector2(360, 0)
+custom_minimum_size = Vector2(390, 0)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBox_pill")
 
@@ -138,9 +158,34 @@ horizontal_alignment = 1
 layout_mode = 2
 text = "Resume"
 
+[node name="ActiveCharLabel" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Playing as: Nobita"
+horizontal_alignment = 1
+
+[node name="CharRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="NobitaBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow"]
+layout_mode = 2
+text = "Nobita"
+
+[node name="ShizukaBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow"]
+layout_mode = 2
+text = "Shizuka"
+
+[node name="SuneoBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow"]
+layout_mode = 2
+text = "Suneo"
+
+[node name="GianBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow"]
+layout_mode = 2
+text = "Gian"
+
 [node name="TimeHeader" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
 layout_mode = 2
-text = "Time of Day (M1 Test)"
+text = "Time of Day"
 horizontal_alignment = 1
 
 [node name="TimeRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
@@ -183,7 +228,55 @@ text = "Pause Clock"
 layout_mode = 2
 text = "Quit"
 
+[node name="InventoryOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.55)
+
+[node name="CenterContainer" type="CenterContainer" parent="InventoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="InventoryOverlay/CenterContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="VBox" type="VBoxContainer" parent="InventoryOverlay/CenterContainer/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="InventoryOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Pocket Inventory"
+horizontal_alignment = 1
+
+[node name="EmptyLabel" type="Label" parent="InventoryOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Empty (buy drinks at a vending machine)"
+horizontal_alignment = 1
+
+[node name="ItemsList" type="VBoxContainer" parent="InventoryOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="CloseBtn" type="Button" parent="InventoryOverlay/CenterContainer/Panel/VBox"]
+layout_mode = 2
+text = "Close (Tab)"
+
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow/NobitaBtn" to="." method="_on_switch_char_pressed" binds= ["nobita"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow/ShizukaBtn" to="." method="_on_switch_char_pressed" binds= ["shizuka"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow/SuneoBtn" to="." method="_on_switch_char_pressed" binds= ["suneo"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/CharRow/GianBtn" to="." method="_on_switch_char_pressed" binds= ["gian"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/MorningBtn" to="." method="_on_morning_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/AfternoonBtn" to="." method="_on_afternoon_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/EveningBtn" to="." method="_on_evening_pressed"]
@@ -192,3 +285,4 @@ text = "Quit"
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/Speed10xBtn" to="." method="_on_speed_10x_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/PauseClockBtn" to="." method="_on_speed_pause_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="InventoryOverlay/CenterContainer/Panel/VBox/CloseBtn" to="." method="_on_close_inventory_pressed"]

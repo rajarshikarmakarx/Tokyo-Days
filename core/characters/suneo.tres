@@ -1,11 +1,13 @@
-[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+[gd_resource type="Resource" script_class="CharacterData" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://core/characters/CharacterData.gd" id="1_char"]
+[ext_resource type="PackedScene" path="res://core/characters/rigs/SuneoRig.tscn" id="2_rig"]
 
 [resource]
 script = ExtResource("1_char")
 id = &"suneo"
 display_name = "Suneo"
+scene_rig = ExtResource("2_rig")
 home_anchor_id = &"suneo_house"
 height_scale = 0.98
 walk_speed_modifier = 1.03
