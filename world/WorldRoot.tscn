@@ -1,79 +1,125 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
-[ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="2_res"]
-[ext_resource type="PackedScene" path="res://world/chunks/recreation/RecreationChunk.tscn" id="3_rec"]
-[ext_resource type="PackedScene" path="res://world/chunks/school/SchoolChunk.tscn" id="4_sch"]
-[ext_resource type="PackedScene" path="res://world/chunks/commercial/CommercialChunk.tscn" id="5_com"]
-[ext_resource type="PackedScene" path="res://world/chunks/transport/TransportChunk.tscn" id="6_trn"]
-[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="7_player"]
-[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="8_hud"]
-[ext_resource type="PackedScene" path="res://core/vehicles/Bicycle.tscn" id="9_bike"]
-[ext_resource type="PackedScene" path="res://core/vehicles/models/KeiCar.tscn" id="10_kei"]
-[ext_resource type="PackedScene" path="res://core/vehicles/models/Hatchback.tscn" id="11_hatch"]
-[ext_resource type="PackedScene" path="res://core/vehicles/models/Sedan.tscn" id="12_sedan"]
-[ext_resource type="PackedScene" path="res://core/vehicles/models/Van.tscn" id="13_van"]
-[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="14_vend"]
-[ext_resource type="PackedScene" path="res://core/npc/MainCastNPC.tscn" id="15_npc"]
+[ext_resource type="PackedScene" path="res://world/environment/WeatherController.tscn" id="2_weather"]
+[ext_resource type="PackedScene" path="res://world/environment/AmbientSoundscape.tscn" id="3_audio"]
+[ext_resource type="Script" path="res://world/environment/NeighborhoodTrees.gd" id="4_trees"]
+[ext_resource type="Script" path="res://core/npc/WorldNavBuilder.gd" id="5_nav"]
+[ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="6_res"]
+[ext_resource type="PackedScene" path="res://world/chunks/recreation/RecreationChunk.tscn" id="7_rec"]
+[ext_resource type="PackedScene" path="res://world/chunks/school/SchoolChunk.tscn" id="8_sch"]
+[ext_resource type="PackedScene" path="res://world/chunks/commercial/CommercialChunk.tscn" id="9_com"]
+[ext_resource type="PackedScene" path="res://world/chunks/transport/TransportChunk.tscn" id="10_trn"]
+[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="11_player"]
+[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://core/ui/DebugQAOverlay.tscn" id="13_qa"]
+[ext_resource type="PackedScene" path="res://core/vehicles/Bicycle.tscn" id="14_bike"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/KeiCar.tscn" id="15_kei"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Hatchback.tscn" id="16_hatch"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Sedan.tscn" id="17_sedan"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Van.tscn" id="18_van"]
+[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="19_vend"]
+[ext_resource type="PackedScene" path="res://core/npc/MainCastNPC.tscn" id="20_npc"]
+[ext_resource type="PackedScene" path="res://core/npc/NPCAgent.tscn" id="21_ped"]
+[ext_resource type="PackedScene" path="res://core/npc/TrafficVehicleAI.tscn" id="22_ai_car"]
 
 [node name="WorldRoot" type="Node3D"]
 
 [node name="SkyLightingRig" parent="." instance=ExtResource("1_sky")]
 
-[node name="ResidentialChunk" parent="." instance=ExtResource("2_res")]
+[node name="WeatherController" parent="." instance=ExtResource("2_weather")]
 
-[node name="RecreationChunk" parent="." instance=ExtResource("3_rec")]
+[node name="AmbientSoundscape" parent="." instance=ExtResource("3_audio")]
+
+[node name="NeighborhoodTrees" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("4_trees")
+
+[node name="WorldNavRegion" type="NavigationRegion3D" parent="."]
+script = ExtResource("5_nav")
+
+[node name="ResidentialChunk" parent="WorldNavRegion" instance=ExtResource("6_res")]
+
+[node name="RecreationChunk" parent="WorldNavRegion" instance=ExtResource("7_rec")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
 
-[node name="SchoolChunk" parent="." instance=ExtResource("4_sch")]
+[node name="SchoolChunk" parent="WorldNavRegion" instance=ExtResource("8_sch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
 
-[node name="CommercialChunk" parent="." instance=ExtResource("5_com")]
+[node name="CommercialChunk" parent="WorldNavRegion" instance=ExtResource("9_com")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
 
-[node name="TransportChunk" parent="." instance=ExtResource("6_trn")]
+[node name="TransportChunk" parent="WorldNavRegion" instance=ExtResource("10_trn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 0)
 
-[node name="PlayerCharacter3D" parent="." instance=ExtResource("7_player")]
+[node name="PlayerCharacter3D" parent="." instance=ExtResource("11_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
 
-[node name="NobitaBicycle" parent="." instance=ExtResource("9_bike")]
+[node name="NobitaBicycle" parent="." instance=ExtResource("14_bike")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -17, 0.05, -6.5)
 
-[node name="RiverbankBicycle" parent="." instance=ExtResource("9_bike")]
+[node name="RiverbankBicycle" parent="." instance=ExtResource("14_bike")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -5)
 
-[node name="NeighborhoodKeiCar" parent="." instance=ExtResource("10_kei")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4, 0.05, 2.0)
+[node name="NeighborhoodKeiCar" parent="." instance=ExtResource("15_kei")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4, 0.05, 1.55)
 
-[node name="ParkingKeiCar" parent="." instance=ExtResource("10_kei")]
+[node name="ParkingKeiCar" parent="." instance=ExtResource("15_kei")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138, 0.05, 14)
 
-[node name="ParkingHatchback" parent="." instance=ExtResource("11_hatch")]
+[node name="ParkingHatchback" parent="." instance=ExtResource("16_hatch")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133, 0.05, 14)
 
-[node name="ParkingSedan" parent="." instance=ExtResource("12_sedan")]
+[node name="ParkingSedan" parent="." instance=ExtResource("17_sedan")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0.05, 14)
 
-[node name="ParkingVan" parent="." instance=ExtResource("13_van")]
+[node name="ParkingVan" parent="." instance=ExtResource("18_van")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -123, 0.05, 14)
 
-[node name="CornerVendingMachine" parent="." instance=ExtResource("14_vend")]
+[node name="CornerVendingMachine" parent="." instance=ExtResource("19_vend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -4.5)
 
-[node name="NobitaNPC" parent="." instance=ExtResource("15_npc")]
+[node name="NobitaNPC" parent="." instance=ExtResource("20_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
 character_id = &"nobita"
 
-[node name="ShizukaNPC" parent="." instance=ExtResource("15_npc")]
+[node name="ShizukaNPC" parent="." instance=ExtResource("20_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.05, 7)
 
-[node name="SuneoNPC" parent="." instance=ExtResource("15_npc")]
+[node name="SuneoNPC" parent="." instance=ExtResource("20_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.05, -9)
 character_id = &"suneo"
 
-[node name="GianNPC" parent="." instance=ExtResource("15_npc")]
+[node name="GianNPC" parent="." instance=ExtResource("20_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -13)
 character_id = &"gian"
 
-[node name="MinimalHUD" parent="." instance=ExtResource("8_hud")]
+[node name="DogWalkerNPC" parent="." instance=ExtResource("21_ped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.05, 4)
+archetype = &"dog_walker"
+waypoints = Array[Vector3]([Vector3(-14, 0.05, 4), Vector3(24, 0.05, 4), Vector3(84, 0.05, 4), Vector3(24, 0.05, 4)])
+
+[node name="StudentNPC" parent="." instance=ExtResource("21_ped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0.05, -80)
+archetype = &"student"
+waypoints = Array[Vector3]([Vector3(-11, 0.05, -98), Vector3(-11, 0.05, -10), Vector3(8, 0.05, -10), Vector3(-11, 0.05, -98)])
+
+[node name="ShopperNPC" parent="." instance=ExtResource("21_ped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.05, 114)
+archetype = &"shopper"
+waypoints = Array[Vector3]([Vector3(-22, 0.05, 112), Vector3(12, 0.05, 112), Vector3(12, 0.05, 126), Vector3(-22, 0.05, 126)])
+
+[node name="ResidentNPC" parent="." instance=ExtResource("21_ped")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66, 0.05, 4)
+waypoints = Array[Vector3]([Vector3(-76, 0.05, 4), Vector3(-20, 0.05, 4), Vector3(-20, 0.05, -6), Vector3(-76, 0.05, -6)])
+
+[node name="TrafficCarEW" parent="." instance=ExtResource("22_ai_car")]
+body_color = Color(0.84, 0.42, 0.36, 1)
+waypoints = Array[Vector3]([Vector3(-112, 0.05, 1.55), Vector3(95, 0.05, 1.55), Vector3(95, 0.05, -1.55), Vector3(-112, 0.05, -1.55)])
+
+[node name="TrafficCarNS" parent="." instance=ExtResource("22_ai_car")]
+body_color = Color(0.36, 0.64, 0.78, 1)
+waypoints = Array[Vector3]([Vector3(-9.55, 0.05, -94), Vector3(-9.55, 0.05, 128), Vector3(-6.45, 0.05, 128), Vector3(-6.45, 0.05, -94)])
+
+[node name="MinimalHUD" parent="." instance=ExtResource("12_hud")]
+
+[node name="DebugQAOverlay" parent="." instance=ExtResource("13_qa")]

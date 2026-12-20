@@ -243,5 +243,23 @@ func _on_spawn_vehicle_pressed(vehicle_key: String) -> void:
 		_toggle_pause()
 
 
+func _on_save_game_pressed() -> void:
+	var err: Error = SaveManager.save_game()
+	if err == OK:
+		_on_dialogue_line_requested("System", "Game saved.", 2.2)
+	else:
+		_on_dialogue_line_requested("System", "Save failed (code %d)." % err, 2.5)
+
+
+func _on_load_game_pressed() -> void:
+	var err: Error = SaveManager.load_game()
+	if err == OK:
+		_on_dialogue_line_requested("System", "Save loaded.", 2.2)
+		if _is_paused:
+			_toggle_pause()
+	else:
+		_on_dialogue_line_requested("System", "No save file found.", 2.2)
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()

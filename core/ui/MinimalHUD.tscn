@@ -273,6 +273,18 @@ text = "Van"
 layout_mode = 2
 text = "Bike"
 
+[node name="SaveRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="SaveBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow"]
+layout_mode = 2
+text = "Save Game"
+
+[node name="LoadBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow"]
+layout_mode = 2
+text = "Load Game"
+
 [node name="QuitButton" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
 layout_mode = 2
 text = "Quit"
@@ -338,5 +350,7 @@ text = "Close (Tab)"
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/SedanBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["sedan"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/VanBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["van"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/BikeBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["bicycle"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/SaveBtn" to="." method="_on_save_game_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/LoadBtn" to="." method="_on_load_game_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="InventoryOverlay/CenterContainer/Panel/VBox/CloseBtn" to="." method="_on_close_inventory_pressed"]

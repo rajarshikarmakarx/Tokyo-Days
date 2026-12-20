@@ -1,0 +1,19 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://world/environment/SpatialAudioController.gd" id="1_audio"]
+
+[node name="AmbientSoundscape" type="Node3D"]
+script = ExtResource("1_audio")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="."]
+bus = &"Ambience"
+
+[node name="RiverAmbience3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 165, 1, 0)
+bus = &"Ambience"
+max_distance = 55.0
+
+[node name="StationAmbience3D" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -94, 2, -34)
+bus = &"Ambience"
+max_distance = 45.0

@@ -1,0 +1,100 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://core/ui/DebugQAOverlay.gd" id="1_qa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_qa"]
+bg_color = Color(0.06, 0.08, 0.12, 0.85)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 12.0
+content_margin_top = 10.0
+content_margin_right = 12.0
+content_margin_bottom = 10.0
+
+[node name="DebugQAOverlay" type="CanvasLayer"]
+layer = 30
+script = ExtResource("1_qa")
+
+[node name="Panel" type="PanelContainer" parent="."]
+visible = false
+offset_left = 18.0
+offset_top = 18.0
+offset_right = 370.0
+offset_bottom = 260.0
+theme_override_styles/panel = SubResource("StyleBox_qa")
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "QA Debug Panel (F3)"
+
+[node name="StatsLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "FPS: 60 | Draw Calls: 0"
+
+[node name="TimeLabel" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Scrub Time (00:00 - 23:59)"
+
+[node name="TimeSlider" type="HSlider" parent="Panel/VBox"]
+layout_mode = 2
+max_value = 1439.0
+step = 5.0
+
+[node name="WeatherRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="SunnyBtn" type="Button" parent="Panel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Sunny"
+
+[node name="CloudyBtn" type="Button" parent="Panel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Cloudy"
+
+[node name="OvercastBtn" type="Button" parent="Panel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Overcast"
+
+[node name="RainyBtn" type="Button" parent="Panel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Rainy"
+
+[node name="TeleportRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="ResBtn" type="Button" parent="Panel/VBox/TeleportRow"]
+layout_mode = 2
+text = "Res"
+
+[node name="SchBtn" type="Button" parent="Panel/VBox/TeleportRow"]
+layout_mode = 2
+text = "Sch"
+
+[node name="ComBtn" type="Button" parent="Panel/VBox/TeleportRow"]
+layout_mode = 2
+text = "Com"
+
+[node name="RecBtn" type="Button" parent="Panel/VBox/TeleportRow"]
+layout_mode = 2
+text = "Rec"
+
+[node name="TrnBtn" type="Button" parent="Panel/VBox/TeleportRow"]
+layout_mode = 2
+text = "Trn"
+
+[connection signal="value_changed" from="Panel/VBox/TimeSlider" to="." method="_on_time_slider_changed"]
+[connection signal="pressed" from="Panel/VBox/WeatherRow/SunnyBtn" to="." method="_on_weather_pressed" binds= ["sunny"]]
+[connection signal="pressed" from="Panel/VBox/WeatherRow/CloudyBtn" to="." method="_on_weather_pressed" binds= ["cloudy"]]
+[connection signal="pressed" from="Panel/VBox/WeatherRow/OvercastBtn" to="." method="_on_weather_pressed" binds= ["overcast"]]
+[connection signal="pressed" from="Panel/VBox/WeatherRow/RainyBtn" to="." method="_on_weather_pressed" binds= ["rainy"]]
+[connection signal="pressed" from="Panel/VBox/TeleportRow/ResBtn" to="." method="_on_teleport_pressed" binds= ["Residential"]]
+[connection signal="pressed" from="Panel/VBox/TeleportRow/SchBtn" to="." method="_on_teleport_pressed" binds= ["School"]]
+[connection signal="pressed" from="Panel/VBox/TeleportRow/ComBtn" to="." method="_on_teleport_pressed" binds= ["Commercial"]]
+[connection signal="pressed" from="Panel/VBox/TeleportRow/RecBtn" to="." method="_on_teleport_pressed" binds= ["Recreation"]]
+[connection signal="pressed" from="Panel/VBox/TeleportRow/TrnBtn" to="." method="_on_teleport_pressed" binds= ["Transport"]]

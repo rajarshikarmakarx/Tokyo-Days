@@ -22,6 +22,7 @@ var _timer: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"traffic_light")
 	_timer = start_offset_seconds
 	_evaluate_state()
 

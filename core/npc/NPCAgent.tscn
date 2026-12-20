@@ -1,0 +1,84 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://core/npc/NPCAgent.gd" id="1_npc"]
+[ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+
+[sub_resource type="CapsuleShape3D" id="Shape_body"]
+radius = 0.32
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.95, 0.8, 0.69, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_hair"]
+albedo_color = Color(0.14, 0.13, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pants"]
+albedo_color = Color(0.24, 0.26, 0.32, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dog"]
+albedo_color = Color(0.78, 0.56, 0.34, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_torso"]
+size = Vector3(0.42, 0.56, 0.24)
+
+[sub_resource type="BoxMesh" id="Mesh_legs"]
+size = Vector3(0.34, 0.62, 0.22)
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+radius = 0.21
+height = 0.42
+
+[sub_resource type="BoxMesh" id="Mesh_dog"]
+size = Vector3(0.26, 0.28, 0.52)
+
+[sub_resource type="SphereShape3D" id="Shape_talk"]
+radius = 1.25
+
+[node name="NPCAgent" type="CharacterBody3D"]
+script = ExtResource("1_npc")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("Shape_body")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+avoidance_enabled = true
+radius = 0.45
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="PedestrianBody" type="Node3D" parent="VisualRoot"]
+
+[node name="Legs" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.32, 0)
+material_override = SubResource("Mat_pants")
+mesh = SubResource("Mesh_legs")
+
+[node name="Torso" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("Mesh_torso")
+
+[node name="Head" type="MeshInstance3D" parent="VisualRoot/PedestrianBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, 0)
+material_override = SubResource("Mat_skin")
+mesh = SubResource("Mesh_head")
+
+[node name="Hair" type="MeshInstance3D" parent="VisualRoot/PedestrianBody/Head"]
+transform = Transform3D(1.04, 0, 0, 0, 0.72, 0, 0, 0, 1.04, 0, 0.1, 0.02)
+material_override = SubResource("Mat_hair")
+mesh = SubResource("Mesh_head")
+
+[node name="DogCompanion" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.65, 0.2, -0.35)
+visible = false
+material_override = SubResource("Mat_dog")
+mesh = SubResource("Mesh_dog")
+
+[node name="TalkInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+script = ExtResource("2_int")
+prompt_label = "Talk"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TalkInteractable"]
+shape = SubResource("Shape_talk")

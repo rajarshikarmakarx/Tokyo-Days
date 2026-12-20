@@ -1,0 +1,57 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://core/npc/TrafficVehicleAI.gd" id="1_ai"]
+
+[sub_resource type="BoxMesh" id="Mesh_car"]
+size = Vector3(1.65, 1.15, 3.6)
+
+[sub_resource type="BoxShape3D" id="Shape_car"]
+size = Vector3(1.65, 1.15, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.18
+
+[node name="TrafficCar" type="Node3D"]
+script = ExtResource("1_ai")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+mesh = SubResource("Mesh_car")
+
+[node name="WheelFL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.78, 0.3, -1.1)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.78, 0.3, -1.1)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRL" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.78, 0.3, 1.1)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRR" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.78, 0.3, 1.1)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="BodyCollider" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+shape = SubResource("Shape_car")
+
+[node name="FrontRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, -1.85)
+target_position = Vector3(0, 0, -4.5)
+collision_mask = 14

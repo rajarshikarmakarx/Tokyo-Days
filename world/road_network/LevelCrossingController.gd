@@ -18,6 +18,7 @@ var _flash_timer: float = 0.0
 
 
 func _ready() -> void:
+	add_to_group(&"level_crossing")
 	_apply_gate_pose(1.0)
 
 
