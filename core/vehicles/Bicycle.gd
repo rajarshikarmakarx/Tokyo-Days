@@ -2,6 +2,8 @@ class_name Bicycle
 extends Drivable
 ## Rideable neighborhood bicycle with coasting, speed-scaled steering, turn lean, and wheel spin.
 
+const VoxelPuffEmitterScript := preload("res://world/environment/VoxelPuffEmitter.gd")
+
 @export var max_speed: float = 9.5
 @export var max_reverse_speed: float = 2.2
 @export var pedal_accel: float = 9.5
@@ -10,6 +12,7 @@ extends Drivable
 @export var turn_rate: float = 2.1
 
 var forward_speed: float = 0.0
+var _wheel_puffs: GPUParticles3D = null
 
 @onready var _visual_root: Node3D = $VisualRoot
 @onready var _front_wheel: MeshInstance3D = $VisualRoot/FrontWheel
@@ -28,6 +31,7 @@ func _ready() -> void:
 	_mount_interactable.prompt_label = "Ride Bicycle"
 	_mount_interactable.interacted.connect(_on_mount_interacted)
 	SaveManager.register_vehicle(self)
+	_wheel_puffs = VoxelPuffEmitterScript.attach_dust_puff(self, Vector3(0.0, 0.06, 0.56), 0.09)
 
 
 func _exit_tree() -> void:
@@ -101,6 +105,8 @@ func _advance_bicycle(steer: float, delta: float) -> void:
 		_front_wheel.rotate_x(-wheel_spin)
 	if _rear_wheel != null:
 		_rear_wheel.rotate_x(-wheel_spin)
+	if _wheel_puffs != null:
+		_wheel_puffs.emitting = absf(forward_speed) > 2.2
 
 
 func _on_mount_interacted(actor: Node3D) -> void:

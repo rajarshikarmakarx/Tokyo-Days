@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://world/environment/WeatherController.gd" id="1_wc"]
 
@@ -19,23 +19,111 @@ albedo_color = Color(0.78, 0.88, 1, 0.65)
 material = SubResource("Mat_drop")
 size = Vector3(0.04, 0.85, 0.04)
 
+[sub_resource type="ParticleProcessMaterial" id="PPM_splash"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 0.1, 14)
+direction = Vector3(0, 1, 0)
+spread = 45.0
+initial_velocity_min = 0.6
+initial_velocity_max = 1.4
+gravity = Vector3(0, -4.5, 0)
+scale_min = 0.6
+scale_max = 1.2
+
+[sub_resource type="StandardMaterial3D" id="Mat_splash"]
+transparency = 1
+albedo_color = Color(0.86, 0.94, 1, 0.72)
+
+[sub_resource type="BoxMesh" id="Mesh_splash"]
+material = SubResource("Mat_splash")
+size = Vector3(0.14, 0.025, 0.14)
+
 [sub_resource type="ParticleProcessMaterial" id="PPM_snow"]
 emission_shape = 3
-emission_box_extents = Vector3(16, 1, 16)
-direction = Vector3(0.12, -1, 0.05)
+emission_box_extents = Vector3(16, 2.8, 16)
+direction = Vector3(0.15, -1, 0.08)
 spread = 22.0
-initial_velocity_min = 1.6
-initial_velocity_max = 2.8
-gravity = Vector3(0, -0.4, 0)
+initial_velocity_min = 1.5
+initial_velocity_max = 2.6
+gravity = Vector3(0, -0.35, 0)
 
 [sub_resource type="StandardMaterial3D" id="Mat_flake"]
 transparency = 1
-albedo_color = Color(0.97, 0.98, 1, 0.88)
+albedo_color = Color(0.97, 0.98, 1, 0.92)
 
-[sub_resource type="SphereMesh" id="Mesh_flake"]
+[sub_resource type="BoxMesh" id="Mesh_flake"]
 material = SubResource("Mat_flake")
-radius = 0.045
-height = 0.09
+size = Vector3(0.09, 0.09, 0.03)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_petal"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 2.5, 14)
+direction = Vector3(0.35, -1, 0.15)
+spread = 32.0
+initial_velocity_min = 0.9
+initial_velocity_max = 1.8
+gravity = Vector3(0.12, -0.25, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="Mat_petal"]
+albedo_color = Color(0.99, 0.72, 0.82, 1)
+roughness = 0.75
+
+[sub_resource type="BoxMesh" id="Mesh_petal"]
+material = SubResource("Mat_petal")
+size = Vector3(0.11, 0.025, 0.09)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_leaf"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 2.5, 14)
+direction = Vector3(0.45, -1, 0.2)
+spread = 34.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.2
+gravity = Vector3(0.18, -0.45, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="Mat_leaf"]
+albedo_color = Color(0.9, 0.44, 0.14, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="Mesh_leaf"]
+material = SubResource("Mat_leaf")
+size = Vector3(0.13, 0.03, 0.11)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_firefly"]
+emission_shape = 3
+emission_box_extents = Vector3(14, 1.2, 14)
+direction = Vector3(0, 0.2, 0)
+spread = 180.0
+initial_velocity_min = 0.25
+initial_velocity_max = 0.65
+gravity = Vector3(0, 0.03, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_firefly"]
+albedo_color = Color(0.84, 1, 0.4, 1)
+emission_enabled = true
+emission = Color(0.82, 1, 0.36, 1)
+emission_energy_multiplier = 3.2
+
+[sub_resource type="BoxMesh" id="Mesh_firefly"]
+material = SubResource("Mat_firefly")
+size = Vector3(0.06, 0.06, 0.06)
+
+[sub_resource type="ParticleProcessMaterial" id="PPM_dust"]
+emission_shape = 3
+emission_box_extents = Vector3(11, 2.2, 11)
+direction = Vector3(0.2, 0.15, 0.1)
+spread = 120.0
+initial_velocity_min = 0.12
+initial_velocity_max = 0.32
+gravity = Vector3(0, -0.02, 0)
+
+[sub_resource type="StandardMaterial3D" id="Mat_dust"]
+transparency = 1
+albedo_color = Color(1, 0.96, 0.82, 0.45)
+
+[sub_resource type="BoxMesh" id="Mesh_dust"]
+material = SubResource("Mat_dust")
+size = Vector3(0.035, 0.035, 0.035)
 
 [node name="WeatherController" type="Node3D"]
 script = ExtResource("1_wc")
@@ -48,6 +136,14 @@ visibility_aabb = AABB(-20, -20, -20, 40, 24, 40)
 process_material = SubResource("PPM_rain")
 draw_pass_1 = SubResource("Mesh_drop")
 
+[node name="RainSplashParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 260
+lifetime = 0.32
+visibility_aabb = AABB(-18, -2, -18, 36, 4, 36)
+process_material = SubResource("PPM_splash")
+draw_pass_1 = SubResource("Mesh_splash")
+
 [node name="SnowParticles" type="GPUParticles3D" parent="."]
 emitting = false
 amount = 550
@@ -55,3 +151,35 @@ lifetime = 4.2
 visibility_aabb = AABB(-20, -20, -20, 40, 24, 40)
 process_material = SubResource("PPM_snow")
 draw_pass_1 = SubResource("Mesh_flake")
+
+[node name="CherryPetalParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 240
+lifetime = 5.2
+visibility_aabb = AABB(-18, -16, -18, 36, 20, 36)
+process_material = SubResource("PPM_petal")
+draw_pass_1 = SubResource("Mesh_petal")
+
+[node name="AutumnLeafParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 220
+lifetime = 4.6
+visibility_aabb = AABB(-18, -16, -18, 36, 20, 36)
+process_material = SubResource("PPM_leaf")
+draw_pass_1 = SubResource("Mesh_leaf")
+
+[node name="FireflyParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 110
+lifetime = 3.2
+visibility_aabb = AABB(-18, -4, -18, 36, 8, 36)
+process_material = SubResource("PPM_firefly")
+draw_pass_1 = SubResource("Mesh_firefly")
+
+[node name="DustMoteParticles" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 140
+lifetime = 4.0
+visibility_aabb = AABB(-14, -4, -14, 28, 8, 28)
+process_material = SubResource("PPM_dust")
+draw_pass_1 = SubResource("Mesh_dust")

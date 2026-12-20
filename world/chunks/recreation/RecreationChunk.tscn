@@ -5,24 +5,12 @@
 [ext_resource type="Script" path="res://world/road_network/RoadAnchor.gd" id="3_anchor"]
 [ext_resource type="Script" path="res://tools/voxel/VoxelBuilder.gd" id="4_vb"]
 [ext_resource type="Script" path="res://core/interaction/SeatInteractable.gd" id="5_seat"]
-[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="6_vshader"]
-[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="7_alb"]
-[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="8_nrm"]
-[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="9_orm"]
-[ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="10_em"]
+[ext_resource type="Material" path="res://assets/materials/voxel_water.tres" id="6_water_mat"]
 
-[sub_resource type="ShaderMaterial" id="Mat_river"]
-shader = ExtResource("6_vshader")
-shader_parameter/use_atlas = true
-shader_parameter/use_world_tile_uv = true
-shader_parameter/tile_coord = Vector2(8, 1)
-shader_parameter/atlas_albedo = ExtResource("7_alb")
-shader_parameter/atlas_normal = ExtResource("8_nrm")
-shader_parameter/atlas_orm = ExtResource("9_orm")
-shader_parameter/atlas_emission = ExtResource("10_em")
-
-[sub_resource type="BoxMesh" id="Mesh_river"]
-size = Vector3(19, 0.1, 120)
+[sub_resource type="PlaneMesh" id="Mesh_river"]
+size = Vector2(19, 120)
+subdivide_width = 24
+subdivide_depth = 120
 
 [sub_resource type="BoxShape3D" id="Shape_seat_area"]
 size = Vector3(3.6, 1.4, 2.2)
@@ -46,8 +34,8 @@ blueprint_path = "res://world/blueprints/recreation/recreation_terrain.json"
 surface_group = &"grass"
 
 [node name="RiverWater" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, -1.35, 0)
-material_override = SubResource("Mat_river")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, -1.3, 0)
+material_override = ExtResource("6_water_mat")
 mesh = SubResource("Mesh_river")
 
 [node name="OpenLot" type="Node3D" parent="."]

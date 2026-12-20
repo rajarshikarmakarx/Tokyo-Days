@@ -13,19 +13,12 @@
 [ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="11_nrm"]
 [ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="12_orm"]
 [ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="13_em"]
+[ext_resource type="Material" path="res://assets/materials/voxel_water.tres" id="14_water_mat"]
 
-[sub_resource type="ShaderMaterial" id="Mat_water"]
-shader = ExtResource("9_vshader")
-shader_parameter/use_atlas = true
-shader_parameter/use_world_tile_uv = true
-shader_parameter/tile_coord = Vector2(8, 1)
-shader_parameter/atlas_albedo = ExtResource("10_alb")
-shader_parameter/atlas_normal = ExtResource("11_nrm")
-shader_parameter/atlas_orm = ExtResource("12_orm")
-shader_parameter/atlas_emission = ExtResource("13_em")
-
-[sub_resource type="BoxMesh" id="Mesh_canal_water"]
-size = Vector3(3.0, 0.1, 120.0)
+[sub_resource type="PlaneMesh" id="Mesh_canal_water"]
+size = Vector2(3.0, 120.0)
+subdivide_width = 6
+subdivide_depth = 120
 
 [sub_resource type="ShaderMaterial" id="Mat_metal_pole"]
 shader = ExtResource("9_vshader")
@@ -71,8 +64,8 @@ blueprint_path = "res://world/blueprints/residential/residential_terrain.json"
 surface_group = &"asphalt"
 
 [node name="CanalWater" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, -0.35, 0)
-material_override = SubResource("Mat_water")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.5, -0.3, 0)
+material_override = ExtResource("14_water_mat")
 mesh = SubResource("Mesh_canal_water")
 
 [node name="NobitaHouse" parent="." instance=ExtResource("5_nobita")]

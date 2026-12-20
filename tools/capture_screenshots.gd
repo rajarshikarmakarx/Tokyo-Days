@@ -40,6 +40,10 @@ func _run_capture() -> void:
 		await _run_step4_shots()
 		quit(0)
 		return
+	if "--step5" in args:
+		await _run_step5_shots()
+		quit(0)
+		return
 	var use_res: bool = "--residential" in args
 	var scene_path: String = "res://world/test/ResidentialShowcase.tscn" if use_res else "res://world/test/GreyboxShowcase.tscn"
 	var shots: Array[Dictionary] = SHOTS_RESIDENTIAL if use_res else SHOTS_GREYBOX
@@ -236,3 +240,70 @@ func _run_step4_shots() -> void:
 		await process_frame
 	root.get_viewport().get_texture().get_image().save_png("%s/step4_props_night.png" % _out_dir)
 	print("Saved screenshot: %s/step4_props_night.png" % _out_dir)
+
+
+func _run_step5_shots() -> void:
+	var scene: PackedScene = load("res://world/WorldRoot.tscn") as PackedScene
+	var inst: Node = scene.instantiate()
+	root.add_child(inst)
+
+	var tm: Node = root.get_node("TimeManager")
+	var wm: Node = root.get_node("WeatherManager")
+	var sm: Node = root.get_node("SeasonManager")
+	tm.set(&"paused", true)
+
+	var hud: CanvasLayer = inst.get_node_or_null("MinimalHUD") as CanvasLayer
+	if hud != null:
+		hud.visible = false
+
+	var cam := Camera3D.new()
+	cam.fov = 66.0
+	inst.add_child(cam)
+	cam.current = true
+
+	await process_frame
+	await process_frame
+
+	# 1) Spring canal water + cherry blossom petals
+	sm.call(&"set_season", &"spring", 3)
+	wm.call(&"set_weather", &"sunny", true)
+	tm.call(&"set_time", 16, 45)
+	cam.global_position = Vector3(26.5, 3.8, 12.0)
+	cam.look_at(Vector3(32.5, 0.2, 2.0), Vector3.UP)
+	for _f: int in range(30):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step5_canal_spring.png" % _out_dir)
+	print("Saved screenshot: %s/step5_canal_spring.png" % _out_dir)
+
+	# 2) Recreation river water + rain streaks & splashes
+	sm.call(&"set_season", &"summer", 2)
+	wm.call(&"set_weather", &"rainy", true)
+	tm.call(&"set_time", 17, 15)
+	cam.global_position = Vector3(148.0, 4.5, 16.0)
+	cam.look_at(Vector3(166.0, 0.0, 2.0), Vector3.UP)
+	for _f: int in range(24):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step5_river_rain.png" % _out_dir)
+	print("Saved screenshot: %s/step5_river_rain.png" % _out_dir)
+
+	# 3) Summer dusk/night fireflies + nearest-N night lights
+	sm.call(&"set_season", &"summer", 4)
+	wm.call(&"set_weather", &"sunny", true)
+	tm.call(&"set_time", 20, 15)
+	cam.global_position = Vector3(22.0, 3.2, 10.0)
+	cam.look_at(Vector3(32.5, 0.8, 0.0), Vector3.UP)
+	for _f: int in range(28):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step5_summer_fireflies.png" % _out_dir)
+	print("Saved screenshot: %s/step5_summer_fireflies.png" % _out_dir)
+
+	# 4) Winter snow squares + snow cover
+	sm.call(&"set_season", &"winter", 5)
+	wm.call(&"set_weather", &"snow", true)
+	tm.call(&"set_time", 15, 30)
+	cam.global_position = Vector3(-12.0, 4.2, 8.0)
+	cam.look_at(Vector3(-20.0, 2.2, -12.0), Vector3.UP)
+	for _f: int in range(28):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step5_winter_snow.png" % _out_dir)
+	print("Saved screenshot: %s/step5_winter_snow.png" % _out_dir)

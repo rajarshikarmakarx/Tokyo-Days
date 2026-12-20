@@ -5,6 +5,7 @@ extends CharacterBody3D
 const CameraRigScript := preload("res://core/player/CameraRig.gd")
 const InteractionRayScript := preload("res://core/player/InteractionRay.gd")
 const CharacterRigVisualScript := preload("res://core/characters/CharacterRigVisual.gd")
+const VoxelPuffEmitterScript := preload("res://world/environment/VoxelPuffEmitter.gd")
 
 enum MoveState {
 	IDLE,
@@ -44,6 +45,7 @@ var _footstep_distance_accum: float = 0.0
 var _walk_toggle: bool = false
 var _ui_blocking_input: bool = false
 var _active_rig_visual: CharacterRigVisualScript = null
+var _step_puffs: GPUParticles3D = null
 
 @onready var _visual_root: Node3D = $VisualRoot
 @onready var _camera_rig: CameraRigScript = $CameraRig
@@ -66,6 +68,7 @@ func _ready() -> void:
 
 	CharacterManager.register_player(self)
 	SaveManager.register_player(self)
+	_step_puffs = VoxelPuffEmitterScript.attach_dust_puff(self, Vector3(0.0, 0.06, 0.0), 0.08)
 
 
 func _notification(what: int) -> void:
@@ -135,6 +138,8 @@ func _physics_process(delta: float) -> void:
 
 	match state:
 		MoveState.SEATED:
+			if _step_puffs != null:
+				_step_puffs.emitting = false
 			velocity = Vector3.ZERO
 			_check_seated_exit_input()
 			_interaction_ray.update_target(self, false)
@@ -142,6 +147,8 @@ func _physics_process(delta: float) -> void:
 				_active_rig_visual.update_pose(0.0, true, false, delta)
 			return
 		MoveState.DRIVING:
+			if _step_puffs != null:
+				_step_puffs.emitting = false
 			velocity = Vector3.ZERO
 			_process_driving_state(delta)
 			_interaction_ray.update_target(self, false)
@@ -342,6 +349,9 @@ func _update_surface_material() -> void:
 
 
 func _update_footsteps(horiz_speed: float, delta: float) -> void:
+	var moving_on_ground: bool = is_on_floor() and horiz_speed > 1.2
+	if _step_puffs != null:
+		_step_puffs.emitting = moving_on_ground
 	if not is_on_floor() or horiz_speed < 0.35:
 		_footstep_distance_accum = 0.0
 		return
