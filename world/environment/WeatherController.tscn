@@ -13,11 +13,11 @@ gravity = Vector3(0, -9.8, 0)
 
 [sub_resource type="StandardMaterial3D" id="Mat_drop"]
 transparency = 1
-albedo_color = Color(0.76, 0.86, 0.98, 0.48)
+albedo_color = Color(0.78, 0.88, 1, 0.65)
 
 [sub_resource type="BoxMesh" id="Mesh_drop"]
 material = SubResource("Mat_drop")
-size = Vector3(0.025, 0.65, 0.025)
+size = Vector3(0.04, 0.85, 0.04)
 
 [sub_resource type="ParticleProcessMaterial" id="PPM_snow"]
 emission_shape = 3

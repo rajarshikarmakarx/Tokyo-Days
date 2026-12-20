@@ -1,40 +1,65 @@
 [gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://world/environment/SkyLightingRig.gd" id="1_rig"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_sky.gdshader" id="2_sky_shader"]
 
-[sub_resource type="ProceduralSkyMaterial" id="SkyMat_anime"]
-sky_top_color = Color(0.24, 0.58, 0.92, 1)
-sky_horizon_color = Color(0.68, 0.85, 0.97, 1)
-ground_bottom_color = Color(0.14, 0.16, 0.18, 1)
-ground_horizon_color = Color(0.5, 0.62, 0.72, 1)
+[sub_resource type="ShaderMaterial" id="SkyMat_voxel"]
+shader = ExtResource("2_sky_shader")
+shader_parameter/sky_top_color = Color(0.24, 0.58, 0.92, 1)
+shader_parameter/sky_horizon_color = Color(0.68, 0.85, 0.97, 1)
+shader_parameter/ground_color = Color(0.18, 0.22, 0.24, 1)
+shader_parameter/cloud_coverage = 0.22
+shader_parameter/night_strength = 0.0
+shader_parameter/sunset_strength = 0.0
 
-[sub_resource type="Sky" id="Sky_anime"]
-sky_material = SubResource("SkyMat_anime")
+[sub_resource type="Sky" id="Sky_voxel"]
+sky_material = SubResource("SkyMat_voxel")
 
-[sub_resource type="Environment" id="Env_anime"]
+[sub_resource type="Environment" id="Env_voxel"]
 background_mode = 2
-sky = SubResource("Sky_anime")
+sky = SubResource("Sky_voxel")
 ambient_light_source = 3
-ambient_light_energy = 0.5
-tonemap_mode = 2
+ambient_light_energy = 0.52
+tonemap_mode = 3
+tonemap_exposure = 1.05
+ssr_enabled = true
+ssr_max_steps = 40
 ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.55
+glow_enabled = true
+glow_intensity = 0.72
+glow_bloom = 0.14
+glow_hdr_threshold = 1.05
 fog_enabled = true
 fog_light_color = Color(0.68, 0.83, 0.95, 1)
-fog_density = 0.0025
+fog_density = 0.0022
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.011
+volumetric_fog_albedo = Color(0.95, 0.95, 0.98, 1)
+volumetric_fog_anisotropy = 0.65
+adjustment_enabled = true
+adjustment_contrast = 1.04
+adjustment_saturation = 1.08
 
 [node name="SkyLightingRig" type="Node3D"]
 script = ExtResource("1_rig")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Env_anime")
+environment = SubResource("Env_voxel")
 
 [node name="SunLight" type="DirectionalLight3D" parent="."]
 transform = Transform3D(0.848048, 0.37471, -0.37471, 0, 0.707107, 0.707107, 0.529919, -0.599661, 0.599661, 0, 12, 0)
 shadow_enabled = true
-directional_shadow_max_distance = 140.0
+directional_shadow_mode = 2
+directional_shadow_blend_splits = true
+directional_shadow_max_distance = 160.0
 
 [node name="MoonLight" type="DirectionalLight3D" parent="."]
 visible = false
 light_color = Color(0.62, 0.74, 0.96, 1)
-light_energy = 0.2
-shadow_enabled = false
+light_energy = 0.25
+shadow_enabled = true
+directional_shadow_max_distance = 120.0

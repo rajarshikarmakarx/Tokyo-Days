@@ -267,5 +267,10 @@ func _on_load_game_pressed() -> void:
 		_on_dialogue_line_requested("System", "No save file found.", 2.2)
 
 
+func _on_quality_pressed(preset_name: String) -> void:
+	QualityManager.set_preset_by_name(StringName(preset_name))
+	_on_dialogue_line_requested("Graphics", "Quality preset: %s" % preset_name.capitalize(), 2.0)
+
+
 func _on_quit_pressed() -> void:
 	get_tree().quit()

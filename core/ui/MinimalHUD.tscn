@@ -285,6 +285,31 @@ text = "Save Game"
 layout_mode = 2
 text = "Load Game"
 
+[node name="QualityHeader" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Shader Quality"
+horizontal_alignment = 1
+
+[node name="QualityRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="LowBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow"]
+layout_mode = 2
+text = "Low"
+
+[node name="MedBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow"]
+layout_mode = 2
+text = "Medium"
+
+[node name="HighBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow"]
+layout_mode = 2
+text = "High"
+
+[node name="UltraBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow"]
+layout_mode = 2
+text = "Ultra"
+
 [node name="QuitButton" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
 layout_mode = 2
 text = "Quit"
@@ -352,5 +377,9 @@ text = "Close (Tab)"
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/BikeBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["bicycle"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/SaveBtn" to="." method="_on_save_game_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/LoadBtn" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/LowBtn" to="." method="_on_quality_pressed" binds= ["low"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/MedBtn" to="." method="_on_quality_pressed" binds= ["medium"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/HighBtn" to="." method="_on_quality_pressed" binds= ["high"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/UltraBtn" to="." method="_on_quality_pressed" binds= ["ultra"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="InventoryOverlay/CenterContainer/Panel/VBox/CloseBtn" to="." method="_on_close_inventory_pressed"]

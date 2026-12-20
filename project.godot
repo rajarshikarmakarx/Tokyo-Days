@@ -27,6 +27,7 @@ SeasonManager="*res://autoload/SeasonManager.gd"
 WeatherManager="*res://autoload/WeatherManager.gd"
 CharacterManager="*res://autoload/CharacterManager.gd"
 SaveManager="*res://autoload/SaveManager.gd"
+QualityManager="*res://autoload/QualityManager.gd"
 
 [display]
 
@@ -424,3 +425,25 @@ debug_overlay={
 3d_physics/layer_5="Interactable"
 3d_physics/layer_6="CameraClip"
 3d_physics/layer_7="ZoneTrigger"
+
+[rendering]
+
+anti_aliasing/quality/msaa_3d=2
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2
+occlusion_culling/use_occlusion_culling=true
+
+[shader_globals]
+
+voxel_wetness={
+"type": "float",
+"value": 0.0
+}
+voxel_snow_cover={
+"type": "float",
+"value": 0.0
+}
+voxel_season_index={
+"type": "int",
+"value": 1
+}

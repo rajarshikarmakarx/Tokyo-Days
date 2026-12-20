@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://world/environment/WeatherController.tscn" id="2_weather"]
+[ext_resource type="PackedScene" path="res://world/test/GreyboxGym.tscn" id="3_gym"]
+
+[node name="GreyboxShowcase" type="Node3D"]
+
+[node name="SkyLightingRig" parent="." instance=ExtResource("1_sky")]
+
+[node name="WeatherController" parent="." instance=ExtResource("2_weather")]
+
+[node name="GreyboxGym" parent="." instance=ExtResource("3_gym")]
+
+[node name="ShowcaseCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.920505, -0.109382, 0.375, 0, 0.959805, 0.280667, -0.390731, -0.257754, 0.883505, 5.5, 4.4, 9.2)
+current = true
+fov = 65.0
