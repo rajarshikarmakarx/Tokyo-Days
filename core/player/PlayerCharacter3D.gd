@@ -73,11 +73,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		_camera_rig.handle_look_input((event as InputEventMouseMotion).relative)
+		if state == MoveState.DRIVING and _active_vehicle != null and _active_vehicle.is_motorized():
+			if _active_vehicle.has_method(&"handle_look_input"):
+				_active_vehicle.call(&"handle_look_input", (event as InputEventMouseMotion).relative)
+		else:
+			_camera_rig.handle_look_input((event as InputEventMouseMotion).relative)
 		return
 
-	if event.is_action_pressed(&"toggle_camera"):
-		_camera_rig.toggle_perspective()
+	if event.is_action_pressed(&"toggle_camera") or event.is_action_pressed(&"vehicle_camera"):
+		if state == MoveState.DRIVING and _active_vehicle != null and _active_vehicle.has_method(&"toggle_camera"):
+			_active_vehicle.call(&"toggle_camera")
+		else:
+			_camera_rig.toggle_perspective()
 		return
 
 	if event.is_action_pressed(&"interact"):
@@ -186,18 +193,23 @@ func enter_vehicle(vehicle: Drivable) -> void:
 	_set_collision_enabled(false)
 	_visual_root.visible = not vehicle.is_motorized()
 	_visual_root.rotation.y = 0.0
+	if vehicle.is_motorized():
+		_camera_rig.set_cameras_active(false)
 	vehicle.enter_driver(self)
 
 
 func exit_vehicle() -> void:
 	if state != MoveState.DRIVING or _active_vehicle == null:
 		return
+	var was_motorized: bool = _active_vehicle.is_motorized()
 	var exit_pos: Vector3 = _active_vehicle.exit_driver()
 	_active_vehicle = null
 	global_position = exit_pos
 	rotation = Vector3.ZERO
 	_visual_root.visible = true
 	_set_collision_enabled(true)
+	if was_motorized:
+		_camera_rig.set_cameras_active(true)
 	state = MoveState.IDLE
 
 

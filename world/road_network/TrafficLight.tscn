@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://world/road_network/TrafficLightController.gd" id="1_tl"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_pole"]
+albedo_color = Color(0.24, 0.26, 0.3, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_pole"]
+size = Vector3(0.2, 4.8, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_housing"]
+size = Vector3(0.45, 1.15, 0.36)
+
+[sub_resource type="SphereMesh" id="Mesh_lamp"]
+radius = 0.12
+height = 0.24
+
+[node name="TrafficLight" type="Node3D"]
+script = ExtResource("1_tl")
+
+[node name="Pole" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 0)
+material_override = SubResource("Mat_pole")
+mesh = SubResource("Mesh_pole")
+
+[node name="Housing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.12)
+material_override = SubResource("Mat_pole")
+mesh = SubResource("Mesh_housing")
+
+[node name="RedLamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.55, 0.26)
+mesh = SubResource("Mesh_lamp")
+
+[node name="YellowLamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, 0.26)
+mesh = SubResource("Mesh_lamp")
+
+[node name="GreenLamp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.85, 0.26)
+mesh = SubResource("Mesh_lamp")

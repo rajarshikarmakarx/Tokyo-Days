@@ -1,13 +1,20 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
 [ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="2_res"]
 [ext_resource type="PackedScene" path="res://world/chunks/recreation/RecreationChunk.tscn" id="3_rec"]
-[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="4_player"]
-[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="5_hud"]
-[ext_resource type="PackedScene" path="res://core/vehicles/Bicycle.tscn" id="6_bike"]
-[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="7_vend"]
-[ext_resource type="PackedScene" path="res://core/npc/MainCastNPC.tscn" id="8_npc"]
+[ext_resource type="PackedScene" path="res://world/chunks/school/SchoolChunk.tscn" id="4_sch"]
+[ext_resource type="PackedScene" path="res://world/chunks/commercial/CommercialChunk.tscn" id="5_com"]
+[ext_resource type="PackedScene" path="res://world/chunks/transport/TransportChunk.tscn" id="6_trn"]
+[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="7_player"]
+[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="8_hud"]
+[ext_resource type="PackedScene" path="res://core/vehicles/Bicycle.tscn" id="9_bike"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/KeiCar.tscn" id="10_kei"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Hatchback.tscn" id="11_hatch"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Sedan.tscn" id="12_sedan"]
+[ext_resource type="PackedScene" path="res://core/vehicles/models/Van.tscn" id="13_van"]
+[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="14_vend"]
+[ext_resource type="PackedScene" path="res://core/npc/MainCastNPC.tscn" id="15_npc"]
 
 [node name="WorldRoot" type="Node3D"]
 
@@ -18,31 +25,55 @@
 [node name="RecreationChunk" parent="." instance=ExtResource("3_rec")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 120, 0, 0)
 
-[node name="PlayerCharacter3D" parent="." instance=ExtResource("4_player")]
+[node name="SchoolChunk" parent="." instance=ExtResource("4_sch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
+
+[node name="CommercialChunk" parent="." instance=ExtResource("5_com")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 120)
+
+[node name="TransportChunk" parent="." instance=ExtResource("6_trn")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 0)
+
+[node name="PlayerCharacter3D" parent="." instance=ExtResource("7_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
 
-[node name="NobitaBicycle" parent="." instance=ExtResource("6_bike")]
+[node name="NobitaBicycle" parent="." instance=ExtResource("9_bike")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -17, 0.05, -6.5)
 
-[node name="RiverbankBicycle" parent="." instance=ExtResource("6_bike")]
+[node name="RiverbankBicycle" parent="." instance=ExtResource("9_bike")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -5)
 
-[node name="CornerVendingMachine" parent="." instance=ExtResource("7_vend")]
+[node name="NeighborhoodKeiCar" parent="." instance=ExtResource("10_kei")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -4, 0.05, 2.0)
+
+[node name="ParkingKeiCar" parent="." instance=ExtResource("10_kei")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -138, 0.05, 14)
+
+[node name="ParkingHatchback" parent="." instance=ExtResource("11_hatch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133, 0.05, 14)
+
+[node name="ParkingSedan" parent="." instance=ExtResource("12_sedan")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -128, 0.05, 14)
+
+[node name="ParkingVan" parent="." instance=ExtResource("13_van")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -123, 0.05, 14)
+
+[node name="CornerVendingMachine" parent="." instance=ExtResource("14_vend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -4.5)
 
-[node name="NobitaNPC" parent="." instance=ExtResource("8_npc")]
+[node name="NobitaNPC" parent="." instance=ExtResource("15_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0.2, -11.5)
 character_id = &"nobita"
 
-[node name="ShizukaNPC" parent="." instance=ExtResource("8_npc")]
+[node name="ShizukaNPC" parent="." instance=ExtResource("15_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.05, 7)
 
-[node name="SuneoNPC" parent="." instance=ExtResource("8_npc")]
+[node name="SuneoNPC" parent="." instance=ExtResource("15_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.05, -9)
 character_id = &"suneo"
 
-[node name="GianNPC" parent="." instance=ExtResource("8_npc")]
+[node name="GianNPC" parent="." instance=ExtResource("15_npc")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 86, 0.05, -13)
 character_id = &"gian"
 
-[node name="MinimalHUD" parent="." instance=ExtResource("5_hud")]
+[node name="MinimalHUD" parent="." instance=ExtResource("8_hud")]

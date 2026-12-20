@@ -108,6 +108,26 @@ layout_mode = 2
 text = "[E]  Interact"
 horizontal_alignment = 1
 
+[node name="SpeedometerPanel" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -210.0
+offset_top = -66.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="SpeedLabel" type="Label" parent="SpeedometerPanel"]
+layout_mode = 2
+text = "0 km/h  ·  P"
+horizontal_alignment = 1
+
 [node name="ReticleDot" type="Panel" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
@@ -224,6 +244,35 @@ text = "10x Speed"
 layout_mode = 2
 text = "Pause Clock"
 
+[node name="VehicleHeader" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Spawn Vehicle Nearby"
+horizontal_alignment = 1
+
+[node name="VehicleRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="KeiBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow"]
+layout_mode = 2
+text = "Kei"
+
+[node name="HatchBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow"]
+layout_mode = 2
+text = "Hatch"
+
+[node name="SedanBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow"]
+layout_mode = 2
+text = "Sedan"
+
+[node name="VanBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow"]
+layout_mode = 2
+text = "Van"
+
+[node name="BikeBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow"]
+layout_mode = 2
+text = "Bike"
+
 [node name="QuitButton" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
 layout_mode = 2
 text = "Quit"
@@ -284,5 +333,10 @@ text = "Close (Tab)"
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/Speed1xBtn" to="." method="_on_speed_1x_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/Speed10xBtn" to="." method="_on_speed_10x_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/PauseClockBtn" to="." method="_on_speed_pause_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/KeiBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["kei_car"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/HatchBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["hatchback"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/SedanBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["sedan"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/VanBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["van"]]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/BikeBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["bicycle"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="InventoryOverlay/CenterContainer/Panel/VBox/CloseBtn" to="." method="_on_close_inventory_pressed"]

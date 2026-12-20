@@ -1,6 +1,14 @@
 extends CanvasLayer
 ## Minimal immersion-first HUD (clock, district banner, prompt, dialogue line, character switcher & pocket inventory).
 
+const VEHICLE_SCENES: Dictionary = {
+	"kei_car": "res://core/vehicles/models/KeiCar.tscn",
+	"hatchback": "res://core/vehicles/models/Hatchback.tscn",
+	"sedan": "res://core/vehicles/models/Sedan.tscn",
+	"van": "res://core/vehicles/models/Van.tscn",
+	"bicycle": "res://core/vehicles/Bicycle.tscn",
+}
+
 @onready var _clock_label: Label = $MarginContainer/ClockPanel/ClockLabel
 @onready var _location_panel: PanelContainer = $LocationBanner
 @onready var _location_label: Label = $LocationBanner/LocationLabel
@@ -8,6 +16,8 @@ extends CanvasLayer
 @onready var _prompt_label: Label = $PromptPanel/PromptLabel
 @onready var _dialogue_panel: PanelContainer = $DialoguePanel
 @onready var _dialogue_label: Label = $DialoguePanel/DialogueLabel
+@onready var _speed_panel: PanelContainer = $SpeedometerPanel
+@onready var _speed_label: Label = $SpeedometerPanel/SpeedLabel
 @onready var _pause_overlay: ColorRect = $PauseOverlay
 @onready var _inventory_overlay: ColorRect = $InventoryOverlay
 @onready var _inventory_list: VBoxContainer = $InventoryOverlay/CenterContainer/Panel/VBox/ItemsList
@@ -18,6 +28,7 @@ var _location_tween: Tween = null
 var _dialogue_tween: Tween = null
 var _is_paused: bool = false
 var _is_inventory_open: bool = false
+var _active_vehicle: Drivable = null
 
 
 func _ready() -> void:
@@ -25,6 +36,7 @@ func _ready() -> void:
 	_location_panel.visible = false
 	_prompt_panel.visible = false
 	_dialogue_panel.visible = false
+	_speed_panel.visible = false
 	_pause_overlay.visible = false
 	_inventory_overlay.visible = false
 
@@ -35,10 +47,18 @@ func _ready() -> void:
 	GameEvents.character_switched.connect(_on_character_switched)
 	GameEvents.dialogue_line_requested.connect(_on_dialogue_line_requested)
 	GameEvents.inventory_updated.connect(_on_inventory_updated)
+	GameEvents.vehicle_state_changed.connect(_on_vehicle_state_changed)
 
 	_refresh_clock()
 	_refresh_active_character_label()
 	_rebuild_inventory_list(SaveManager.inventory)
+
+
+func _process(_delta: float) -> void:
+	if _active_vehicle != null and is_instance_valid(_active_vehicle) and _speed_panel.visible:
+		var kmh: int = int(round(_active_vehicle.get_speed_kmh()))
+		var gear: String = _active_vehicle.get_gear_label()
+		_speed_label.text = "%d km/h  ·  %s" % [kmh, gear]
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -190,6 +210,37 @@ func _on_speed_pause_pressed() -> void:
 func _on_close_inventory_pressed() -> void:
 	if _is_inventory_open:
 		_toggle_inventory()
+
+
+func _on_vehicle_state_changed(is_driving: bool, vehicle: Node3D) -> void:
+	if is_driving and vehicle is Drivable and (vehicle as Drivable).is_motorized():
+		_active_vehicle = vehicle as Drivable
+		_speed_panel.visible = true
+	else:
+		_active_vehicle = null
+		_speed_panel.visible = false
+
+
+func _on_spawn_vehicle_pressed(vehicle_key: String) -> void:
+	var path: String = str(VEHICLE_SCENES.get(vehicle_key, ""))
+	if path.is_empty() or not ResourceLoader.exists(path):
+		return
+	var packed: PackedScene = ResourceLoader.load(path) as PackedScene
+	if packed == null:
+		return
+	var players: Array[Node] = get_tree().get_nodes_in_group(&"player")
+	if players.is_empty():
+		return
+	var player: Node3D = players[0] as Node3D
+	var world_root: Node = get_tree().current_scene
+	if world_root == null:
+		return
+	var instance: Node3D = packed.instantiate() as Node3D
+	world_root.add_child(instance)
+	var spawn_offset: Vector3 = -player.global_transform.basis.z * 3.8 + Vector3(0.0, 0.25, 0.0)
+	instance.global_position = player.global_position + spawn_offset
+	if _is_paused:
+		_toggle_pause()
 
 
 func _on_quit_pressed() -> void:

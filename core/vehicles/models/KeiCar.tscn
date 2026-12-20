@@ -1,0 +1,143 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://core/vehicles/BaseVehicleController.gd" id="1_veh"]
+[ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="3_night"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.94, 0.91, 0.78, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_glass"]
+albedo_color = Color(0.28, 0.42, 0.56, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_lower"]
+size = Vector3(1.5, 0.7, 3.3)
+
+[sub_resource type="BoxMesh" id="Mesh_cabin"]
+size = Vector3(1.42, 0.65, 2.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.18
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(1.54, 1.35, 3.35)
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(2.4, 1.6, 3.6)
+
+[node name="KeiCar" type="Node3D"]
+script = ExtResource("1_veh")
+max_forward_speed = 19.5
+engine_accel = 12.5
+steer_speed_rad = 2.35
+wheel_radius = 0.3
+half_width = 0.78
+half_length = 1.68
+display_name = "Kei Car"
+
+[node name="ChassisVisual" type="Node3D" parent="."]
+
+[node name="LowerBody" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, 0)
+material_override = SubResource("Mat_body")
+mesh = SubResource("Mesh_lower")
+
+[node name="Cabin" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0.1)
+material_override = SubResource("Mat_glass")
+mesh = SubResource("Mesh_cabin")
+
+[node name="WheelFL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.72, 0.3, -1.05)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.72, 0.3, -1.05)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.72, 0.3, 1.05)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.72, 0.3, 1.05)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="BodyCollider" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.82, 0)
+shape = SubResource("Shape_body")
+
+[node name="SeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.75, 0.05)
+
+[node name="EnterInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
+script = ExtResource("2_int")
+prompt_label = "Drive Kei Car"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnterInteractable"]
+shape = SubResource("Shape_interact")
+
+[node name="GroundRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+target_position = Vector3(0, -1.6, 0)
+
+[node name="FrontRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+target_position = Vector3(0, 0, -2.1)
+collision_mask = 13
+
+[node name="RearRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.65, 0)
+target_position = Vector3(0, 0, 2.1)
+collision_mask = 13
+
+[node name="ExitRightRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+target_position = Vector3(1.8, 0, 0)
+
+[node name="ChasePivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="ChasePivot"]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.28, 0, -0.28, 0.96, 0, 0, 0)
+spring_length = 5.4
+margin = 0.25
+
+[node name="ChaseCamera" type="Camera3D" parent="ChasePivot/SpringArm3D"]
+fov = 68.0
+
+[node name="HoodCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.28, -0.45)
+fov = 75.0
+
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle")]
+script = ExtResource("3_night")
+lights_to_toggle = [NodePath("HeadlightL"), NodePath("HeadlightR")]
+
+[node name="HeadlightL" type="SpotLight3D" parent="NightLightController"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, -0.52, 0.65, -1.68)
+light_color = Color(1, 0.96, 0.82, 1)
+light_energy = 2.4
+spot_range = 24.0
+spot_angle = 32.0
+
+[node name="HeadlightR" type="SpotLight3D" parent="NightLightController"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, 0.52, 0.65, -1.68)
+light_color = Color(1, 0.96, 0.82, 1)
+light_energy = 2.4
+spot_range = 24.0
+spot_angle = 32.0

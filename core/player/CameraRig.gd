@@ -64,9 +64,16 @@ func toggle_perspective() -> void:
 
 func set_seated_mode(seated: bool) -> void:
 	is_seated = seated
-	if seated and current_mode == CameraMode.FIRST_PERSON:
-		# Keep user choice, or slightly pull back only in 3rd person.
-		pass
+
+
+func set_cameras_active(active: bool) -> void:
+	if not active:
+		if _tp_camera != null:
+			_tp_camera.current = false
+		if _fp_camera != null:
+			_fp_camera.current = false
+	else:
+		_apply_camera_mode()
 
 
 func get_planar_basis() -> Basis:

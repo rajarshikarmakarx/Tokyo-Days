@@ -1,0 +1,144 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://core/vehicles/BaseVehicleController.gd" id="1_veh"]
+[ext_resource type="Script" path="res://core/interaction/Interactable.gd" id="2_int"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="3_night"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_body"]
+albedo_color = Color(0.95, 0.95, 0.96, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_stripe"]
+albedo_color = Color(0.24, 0.62, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wheel"]
+albedo_color = Color(0.12, 0.13, 0.15, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_lower"]
+size = Vector3(1.76, 1.48, 4.35)
+
+[sub_resource type="BoxMesh" id="Mesh_stripe"]
+size = Vector3(1.78, 0.22, 4.37)
+
+[sub_resource type="CylinderMesh" id="Mesh_wheel"]
+top_radius = 0.35
+bottom_radius = 0.35
+height = 0.22
+
+[sub_resource type="BoxShape3D" id="Shape_body"]
+size = Vector3(1.8, 1.65, 4.4)
+
+[sub_resource type="BoxShape3D" id="Shape_interact"]
+size = Vector3(2.7, 1.8, 4.6)
+
+[node name="Van" type="Node3D"]
+script = ExtResource("1_veh")
+max_forward_speed = 21.5
+engine_accel = 9.5
+steer_speed_rad = 1.8
+wheel_radius = 0.35
+half_width = 0.9
+half_length = 2.2
+vehicle_type = &"van"
+display_name = "Van"
+
+[node name="ChassisVisual" type="Node3D" parent="."]
+
+[node name="LowerBody" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
+material_override = SubResource("Mat_body")
+mesh = SubResource("Mesh_lower")
+
+[node name="Stripe" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.72, 0)
+material_override = SubResource("Mat_stripe")
+mesh = SubResource("Mesh_stripe")
+
+[node name="WheelFL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.84, 0.35, -1.42)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelFR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.84, 0.35, -1.42)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRL" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, -0.84, 0.35, 1.42)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="WheelRR" type="MeshInstance3D" parent="ChassisVisual"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.84, 0.35, 1.42)
+material_override = SubResource("Mat_wheel")
+mesh = SubResource("Mesh_wheel")
+
+[node name="BodyCollider" type="StaticBody3D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BodyCollider"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+shape = SubResource("Shape_body")
+
+[node name="SeatMarker" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.38, 0.9, -0.95)
+
+[node name="EnterInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+script = ExtResource("2_int")
+prompt_label = "Drive Van"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="EnterInteractable"]
+shape = SubResource("Shape_interact")
+
+[node name="GroundRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0, 0)
+target_position = Vector3(0, -1.6, 0)
+
+[node name="FrontRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+target_position = Vector3(0, 0, -2.6)
+collision_mask = 13
+
+[node name="RearRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+target_position = Vector3(0, 0, 2.6)
+collision_mask = 13
+
+[node name="ExitRightRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+target_position = Vector3(2.0, 0, 0)
+
+[node name="ChasePivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="ChasePivot"]
+transform = Transform3D(1, 0, 0, 0, 0.96, 0.28, 0, -0.28, 0.96, 0, 0, 0)
+spring_length = 6.5
+margin = 0.25
+
+[node name="ChaseCamera" type="Camera3D" parent="ChasePivot/SpringArm3D"]
+fov = 68.0
+
+[node name="HoodCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.36, 1.55, -1.8)
+fov = 75.0
+
+[node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle")]
+script = ExtResource("3_night")
+lights_to_toggle = [NodePath("HeadlightL"), NodePath("HeadlightR")]
+
+[node name="HeadlightL" type="SpotLight3D" parent="NightLightController"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, -0.6, 0.7, -2.2)
+light_color = Color(1, 0.96, 0.82, 1)
+light_energy = 2.4
+spot_range = 24.0
+spot_angle = 32.0
+
+[node name="HeadlightR" type="SpotLight3D" parent="NightLightController"]
+transform = Transform3D(1, 0, 0, 0, 0.98, 0.17, 0, -0.17, 0.98, 0.6, 0.7, -2.2)
+light_color = Color(1, 0.96, 0.82, 1)
+light_energy = 2.4
+spot_range = 24.0
+spot_angle = 32.0
