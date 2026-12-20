@@ -65,6 +65,29 @@ text = "Overcast"
 layout_mode = 2
 text = "Rainy"
 
+[node name="SnowBtn" type="Button" parent="Panel/VBox/WeatherRow"]
+layout_mode = 2
+text = "Snow"
+
+[node name="SeasonRow" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+
+[node name="SpringBtn" type="Button" parent="Panel/VBox/SeasonRow"]
+layout_mode = 2
+text = "Spring"
+
+[node name="SummerBtn" type="Button" parent="Panel/VBox/SeasonRow"]
+layout_mode = 2
+text = "Summer"
+
+[node name="AutumnBtn" type="Button" parent="Panel/VBox/SeasonRow"]
+layout_mode = 2
+text = "Autumn"
+
+[node name="WinterBtn" type="Button" parent="Panel/VBox/SeasonRow"]
+layout_mode = 2
+text = "Winter"
+
 [node name="TeleportRow" type="HBoxContainer" parent="Panel/VBox"]
 layout_mode = 2
 
@@ -93,6 +116,11 @@ text = "Trn"
 [connection signal="pressed" from="Panel/VBox/WeatherRow/CloudyBtn" to="." method="_on_weather_pressed" binds= ["cloudy"]]
 [connection signal="pressed" from="Panel/VBox/WeatherRow/OvercastBtn" to="." method="_on_weather_pressed" binds= ["overcast"]]
 [connection signal="pressed" from="Panel/VBox/WeatherRow/RainyBtn" to="." method="_on_weather_pressed" binds= ["rainy"]]
+[connection signal="pressed" from="Panel/VBox/WeatherRow/SnowBtn" to="." method="_on_weather_pressed" binds= ["snow"]]
+[connection signal="pressed" from="Panel/VBox/SeasonRow/SpringBtn" to="." method="_on_season_pressed" binds= ["spring"]]
+[connection signal="pressed" from="Panel/VBox/SeasonRow/SummerBtn" to="." method="_on_season_pressed" binds= ["summer"]]
+[connection signal="pressed" from="Panel/VBox/SeasonRow/AutumnBtn" to="." method="_on_season_pressed" binds= ["autumn"]]
+[connection signal="pressed" from="Panel/VBox/SeasonRow/WinterBtn" to="." method="_on_season_pressed" binds= ["winter"]]
 [connection signal="pressed" from="Panel/VBox/TeleportRow/ResBtn" to="." method="_on_teleport_pressed" binds= ["Residential"]]
 [connection signal="pressed" from="Panel/VBox/TeleportRow/SchBtn" to="." method="_on_teleport_pressed" binds= ["School"]]
 [connection signal="pressed" from="Panel/VBox/TeleportRow/ComBtn" to="." method="_on_teleport_pressed" binds= ["Commercial"]]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://world/chunks/ChunkMetadata.gd" id="1_chunk"]
 [ext_resource type="Script" path="res://world/chunks/DistrictZone.gd" id="2_zone"]
@@ -10,6 +10,7 @@
 [ext_resource type="Script" path="res://core/interaction/StreetSignInteractable.gd" id="8_sign"]
 [ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="9_night"]
 [ext_resource type="Shader" path="res://assets/shaders/anime_lit.gdshader" id="10_shader"]
+[ext_resource type="PackedScene" path="res://world/chunks/commercial/GodaShouten.tscn" id="11_goda"]
 
 [sub_resource type="StandardMaterial3D" id="Mat_ground"]
 albedo_color = Color(0.72, 0.73, 0.71, 1)
@@ -188,28 +189,8 @@ shop_name = "Tokyo Mart Konbini"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/CheckoutCounter/ShopInteractable"]
 shape = SubResource("Shape_counter_area")
 
-[node name="GodaShouten" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.6, -12)
-
-[node name="Building" type="MeshInstance3D" parent="GodaShouten"]
-material_override = SubResource("Mat_goda_wall")
-mesh = SubResource("Mesh_shop_box")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GodaShouten"]
-shape = SubResource("Shape_shop_box")
-
-[node name="Awning" type="MeshInstance3D" parent="GodaShouten"]
-transform = Transform3D(1, 0, 0, 0, 0.14, 0, 0, 0, 0.25, 0, 0.2, 4.9)
-material_override = SubResource("Mat_awning")
-mesh = SubResource("Mesh_shop_box")
-
-[node name="ShopCounterInteractable" type="Area3D" parent="GodaShouten"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.5, 4.8)
-script = ExtResource("7_shop")
-shop_name = "Goda Shouten"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GodaShouten/ShopCounterInteractable"]
-shape = SubResource("Shape_counter_area")
+[node name="GodaShouten" parent="." instance=ExtResource("11_goda")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
 
 [node name="GodaVendingMachine" parent="." instance=ExtResource("5_vend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -7.8)

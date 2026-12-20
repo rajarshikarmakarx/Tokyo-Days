@@ -23,6 +23,7 @@ config/features=PackedStringArray("4.8", "Forward Plus")
 
 GameEvents="*res://autoload/GameEvents.gd"
 TimeManager="*res://autoload/TimeManager.gd"
+SeasonManager="*res://autoload/SeasonManager.gd"
 WeatherManager="*res://autoload/WeatherManager.gd"
 CharacterManager="*res://autoload/CharacterManager.gd"
 SaveManager="*res://autoload/SaveManager.gd"

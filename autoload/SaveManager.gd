@@ -111,6 +111,10 @@ func build_save_payload() -> Dictionary:
 			"current_minutes": TimeManager.current_minutes,
 			"time_scale": TimeManager.time_scale,
 		},
+		"season": {
+			"id": String(SeasonManager.current_season),
+			"day": SeasonManager.day_of_season,
+		},
 		"weather": String(WeatherManager.current_weather),
 		"inventory": inv_strings,
 		"vehicles": vehicles_data,
@@ -123,6 +127,10 @@ func apply_save_payload(data: Dictionary) -> void:
 		TimeManager.set_total_minutes(float(time_dict["current_minutes"]))
 	if time_dict.has("time_scale"):
 		TimeManager.time_scale = float(time_dict["time_scale"])
+
+	var season_dict: Dictionary = data.get("season", {}) as Dictionary
+	if season_dict.has("id"):
+		SeasonManager.set_season(StringName(str(season_dict["id"])), int(season_dict.get("day", 1)))
 
 	var weather_str: String = str(data.get("weather", String(WeatherManager.WEATHER_SUNNY)))
 	WeatherManager.set_weather(StringName(weather_str), true)

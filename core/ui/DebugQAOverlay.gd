@@ -47,6 +47,10 @@ func _on_weather_pressed(weather_id: String) -> void:
 	WeatherManager.set_weather(StringName(weather_id), false)
 
 
+func _on_season_pressed(season_id: String) -> void:
+	SeasonManager.set_season(StringName(season_id), 1)
+
+
 func _on_teleport_pressed(district_name: String) -> void:
 	if not DISTRICT_TELEPORTS.has(district_name):
 		return

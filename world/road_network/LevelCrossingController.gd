@@ -1,13 +1,10 @@
 class_name LevelCrossingController
 extends Node3D
-## Japanese fumikiri railway crossing with flashing lights, barrier gates, and periodic train pass-through.
+## Japanese fumikiri railway crossing synced to SuburbanTrain proximity.
 
-@export var train_interval_seconds: float = 28.0
-@export var gate_closed_duration: float = 7.5
+@export var warning_distance_z: float = 28.0
 
 var gate_closed: bool = false
-
-var _cycle_timer: float = 0.0
 var _flash_timer: float = 0.0
 
 @onready var _gate_arm_a: Node3D = $GateArmA
@@ -20,12 +17,18 @@ var _flash_timer: float = 0.0
 func _ready() -> void:
 	add_to_group(&"level_crossing")
 	_apply_gate_pose(1.0)
+	if _train_node != null:
+		_train_node.visible = false
 
 
 func _process(delta: float) -> void:
-	_cycle_timer = fposmod(_cycle_timer + delta, train_interval_seconds)
-	var window_start: float = train_interval_seconds - gate_closed_duration
-	var should_close: bool = _cycle_timer >= window_start
+	var should_close: bool = false
+	for train: Node in get_tree().get_nodes_in_group(&"suburban_train"):
+		if train is Node3D:
+			var dist_z: float = absf((train as Node3D).global_position.z - global_position.z)
+			if dist_z < warning_distance_z:
+				should_close = true
+				break
 
 	if should_close != gate_closed:
 		gate_closed = should_close
@@ -36,16 +39,9 @@ func _process(delta: float) -> void:
 		var left_on: bool = sin(_flash_timer) >= 0.0
 		_set_lamp(_lamp_left, left_on)
 		_set_lamp(_lamp_right, not left_on)
-
-		if _train_node != null:
-			var t: float = clampf((_cycle_timer - window_start) / gate_closed_duration, 0.0, 1.0)
-			_train_node.visible = t > 0.15 and t < 0.85
-			_train_node.position.z = lerpf(-55.0, 55.0, t)
 	else:
 		_set_lamp(_lamp_left, false)
 		_set_lamp(_lamp_right, false)
-		if _train_node != null:
-			_train_node.visible = false
 
 
 func is_gate_closed() -> bool:
@@ -56,9 +52,9 @@ func _animate_gates(closed: bool) -> void:
 	var target_z: float = 0.0 if closed else deg_to_rad(82.0)
 	var tween: Tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC)
 	if _gate_arm_a != null:
-		tween.tween_property(_gate_arm_a, "rotation:z", target_z, 1.1)
+		tween.tween_property(_gate_arm_a, "rotation:z", target_z, 1.0)
 	if _gate_arm_b != null:
-		tween.tween_property(_gate_arm_b, "rotation:z", -target_z, 1.1)
+		tween.tween_property(_gate_arm_b, "rotation:z", -target_z, 1.0)
 
 
 func _apply_gate_pose(open_frac: float) -> void:

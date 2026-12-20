@@ -42,6 +42,7 @@ func _ready() -> void:
 
 	GameEvents.time_changed.connect(_on_time_changed)
 	GameEvents.weather_changed.connect(_on_weather_changed)
+	GameEvents.season_changed.connect(_on_season_changed)
 	GameEvents.district_entered.connect(_on_district_entered)
 	GameEvents.interaction_prompt_changed.connect(_on_interaction_prompt_changed)
 	GameEvents.character_switched.connect(_on_character_switched)
@@ -79,6 +80,10 @@ func _on_weather_changed(_new_weather: StringName) -> void:
 	_refresh_clock()
 
 
+func _on_season_changed(_new_season: StringName, _day: int) -> void:
+	_refresh_clock()
+
+
 func _on_character_switched(_old_id: StringName, _new_id: StringName) -> void:
 	_refresh_active_character_label()
 
@@ -87,8 +92,9 @@ func _refresh_clock() -> void:
 	if _clock_label == null:
 		return
 	var phase_label: String = String(TimeManager.get_day_phase()).capitalize()
+	var season_label: String = String(SeasonManager.current_season).capitalize()
 	var weather_label: String = String(WeatherManager.current_weather).capitalize()
-	_clock_label.text = "%s  ·  %s  ·  %s" % [TimeManager.get_formatted_time(), phase_label, weather_label]
+	_clock_label.text = "%s · %s · %s · %s" % [TimeManager.get_formatted_time(), phase_label, season_label, weather_label]
 
 
 func _refresh_active_character_label() -> void:
