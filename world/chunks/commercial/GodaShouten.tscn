@@ -1,152 +1,46 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=15 format=3]
 
-[ext_resource type="Script" path="res://core/interaction/DoorInteractable.gd" id="1_door"]
-[ext_resource type="Script" path="res://core/interaction/ShopInteractable.gd" id="2_shop"]
-[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="3_night"]
-[ext_resource type="Shader" path="res://assets/shaders/anime_lit.gdshader" id="4_shader"]
+[ext_resource type="Script" path="res://tools/voxel/VoxelBuilder.gd" id="1_vb"]
+[ext_resource type="Script" path="res://core/interaction/DoorInteractable.gd" id="2_door"]
+[ext_resource type="Script" path="res://core/interaction/ShopInteractable.gd" id="3_shop"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="4_night"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="5_vshader"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="6_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="7_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="8_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="9_em"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_wall"]
-albedo_color = Color(0.78, 0.72, 0.76, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_awning"]
-albedo_color = Color(0.86, 0.38, 0.5, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_floor"]
-albedo_color = Color(0.62, 0.6, 0.58, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_shelf"]
-albedo_color = Color(0.68, 0.52, 0.34, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_glass"]
-albedo_color = Color(0.56, 0.76, 0.86, 1)
-
-[sub_resource type="ShaderMaterial" id="Mat_sign_glow"]
-shader = ExtResource("4_shader")
-shader_parameter/albedo_color = Color(0.88, 0.78, 0.56, 1)
-shader_parameter/roughness_val = 0.3
-shader_parameter/rim_color = Color(1, 0.98, 0.9, 1)
-shader_parameter/rim_strength = 0.1
-shader_parameter/emission_color = Color(1, 0.88, 0.6, 1)
-shader_parameter/emission_energy = 0.0
-
-[sub_resource type="BoxMesh" id="Mesh_floor"]
-size = Vector3(10.0, 0.2, 8.0)
-
-[sub_resource type="BoxShape3D" id="Shape_floor"]
-size = Vector3(10.0, 0.2, 8.0)
-
-[sub_resource type="BoxMesh" id="Mesh_wall_long"]
-size = Vector3(10.0, 5.2, 0.25)
-
-[sub_resource type="BoxShape3D" id="Shape_wall_long"]
-size = Vector3(10.0, 5.2, 0.25)
-
-[sub_resource type="BoxMesh" id="Mesh_wall_side"]
-size = Vector3(0.25, 5.2, 8.0)
-
-[sub_resource type="BoxShape3D" id="Shape_wall_side"]
-size = Vector3(0.25, 5.2, 8.0)
-
-[sub_resource type="BoxMesh" id="Mesh_wall_half"]
-size = Vector3(3.9, 5.2, 0.25)
-
-[sub_resource type="BoxShape3D" id="Shape_wall_half"]
-size = Vector3(3.9, 5.2, 0.25)
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("5_vshader")
+shader_parameter/use_atlas = true
+shader_parameter/use_world_tile_uv = true
+shader_parameter/tile_coord = Vector2(15, 0)
+shader_parameter/atlas_albedo = ExtResource("6_alb")
+shader_parameter/atlas_normal = ExtResource("7_nrm")
+shader_parameter/atlas_orm = ExtResource("8_orm")
+shader_parameter/atlas_emission = ExtResource("9_em")
 
 [sub_resource type="BoxMesh" id="Mesh_door"]
-size = Vector3(2.0, 2.4, 0.08)
+size = Vector3(1.94, 2.8, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_door"]
-size = Vector3(2.0, 2.4, 0.08)
+size = Vector3(1.94, 2.8, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_door_area"]
-size = Vector3(2.2, 2.4, 1.6)
-
-[sub_resource type="BoxMesh" id="Mesh_shelf"]
-size = Vector3(3.0, 1.6, 0.7)
+size = Vector3(2.2, 2.8, 1.8)
 
 [sub_resource type="BoxShape3D" id="Shape_counter_area"]
-size = Vector3(3.2, 1.8, 2.0)
+size = Vector3(3.2, 2.0, 2.4)
 
 [node name="GodaShouten" type="Node3D"]
 
-[node name="Floor" type="StaticBody3D" parent="." groups=["asphalt"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
-material_override = SubResource("Mat_floor")
-mesh = SubResource("Mesh_floor")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
-shape = SubResource("Shape_floor")
-
-[node name="BackWall" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -3.9)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BackWall"]
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_wall_long")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BackWall"]
-shape = SubResource("Shape_wall_long")
-
-[node name="LeftWall" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.9, 2.6, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftWall"]
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_wall_side")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftWall"]
-shape = SubResource("Shape_wall_side")
-
-[node name="RightWall" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 2.6, 0)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="RightWall"]
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_wall_side")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="RightWall"]
-shape = SubResource("Shape_wall_side")
-
-[node name="FrontLeftWall" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.0, 2.6, 3.9)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontLeftWall"]
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_wall_half")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontLeftWall"]
-shape = SubResource("Shape_wall_half")
-
-[node name="FrontRightWall" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.0, 2.6, 3.9)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="FrontRightWall"]
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_wall_half")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="FrontRightWall"]
-shape = SubResource("Shape_wall_half")
-
-[node name="Roof" type="MeshInstance3D" parent="."]
-transform = Transform3D(1.02, 0, 0, 0, 1.5, 0, 0, 0, 1.04, 0, 5.1, 0)
-material_override = SubResource("Mat_wall")
-mesh = SubResource("Mesh_floor")
-
-[node name="Awning" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.95, 0, 0, 0, 1.2, 0, 0, 0, 0.24, 0, 2.75, 4.7)
-material_override = SubResource("Mat_awning")
-mesh = SubResource("Mesh_floor")
-
-[node name="ShopSign" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.75, 0, 0, 0, 0.18, 0, 0, 0, 0.9, 0, 3.5, 4.05)
-material_override = SubResource("Mat_sign_glow")
-mesh = SubResource("Mesh_wall_long")
+[node name="VoxelMesh" type="MeshInstance3D" parent="."]
+script = ExtResource("1_vb")
+blueprint_path = "res://world/blueprints/commercial/goda_shouten.json"
+surface_group = &"asphalt"
 
 [node name="SlidingShopDoor" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 3.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 4.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SlidingShopDoor"]
 material_override = SubResource("Mat_glass")
@@ -156,7 +50,7 @@ mesh = SubResource("Mesh_door")
 shape = SubResource("Shape_door")
 
 [node name="DoorInteractable" type="Area3D" parent="SlidingShopDoor" node_paths=PackedStringArray("target_node")]
-script = ExtResource("1_door")
+script = ExtResource("2_door")
 target_node = NodePath("..")
 is_sliding = true
 slide_offset = Vector3(1.9, 0, 0)
@@ -166,31 +60,22 @@ close_prompt = "Close Shop Door"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SlidingShopDoor/DoorInteractable"]
 shape = SubResource("Shape_door_area")
 
-[node name="MerchShelf" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0.9, -0.5)
-material_override = SubResource("Mat_shelf")
-mesh = SubResource("Mesh_shelf")
-
-[node name="CounterShelf" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.65, 0, 0, 0, 1.1, 1.8, 0.6, -2.0)
-material_override = SubResource("Mat_shelf")
-mesh = SubResource("Mesh_shelf")
-
-[node name="ShopCounterInteractable" type="Area3D" parent="CounterShelf"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.8)
-script = ExtResource("2_shop")
+[node name="ShopCounterInteractable" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 2.0, 0.6)
+script = ExtResource("3_shop")
 shop_name = "Goda Shouten"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="CounterShelf/ShopCounterInteractable"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ShopCounterInteractable"]
 shape = SubResource("Shape_counter_area")
 
 [node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle", "emissive_meshes")]
-script = ExtResource("3_night")
+script = ExtResource("4_night")
 lights_to_toggle = [NodePath("ShopLight")]
-emissive_meshes = [NodePath("../ShopSign")]
+emissive_meshes = [NodePath("../VoxelMesh")]
+night_emission_energy = 2.0
 
 [node name="ShopLight" type="OmniLight3D" parent="NightLightController"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 1.0)
 light_color = Color(1, 0.88, 0.68, 1)
-light_energy = 1.35
-omni_range = 9.0
+light_energy = 1.6
+omni_range = 10.0

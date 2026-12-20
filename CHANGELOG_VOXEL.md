@@ -1,5 +1,13 @@
 # Voxel Makeover Changelog
 
+## Step 3 — Remaining 4 Districts & Foliage Polish (`ui-makeover`)
+- **Recreation District (`world/blueprints/recreation/recreation_terrain.json`, `RecreationChunk.tscn`):** Rebuilt with voxel grass/dirt, LHT road markings, concrete-block Open Lot with three stacked concrete pipes (`PipeSeatInteractable`), dirt baseball diamond + metal backstop + wood dugout bench, stepped levee with concrete stairs, voxel river water, and steel truss bridge.
+- **School District (`world/blueprints/school/school_terrain.json`, `SchoolChunk.tscn`):** Rebuilt elementary school with clock tower, night-lit windows, dirt sports ground, basketball court, crosswalk, and stepped green mountain backdrop with dirt hiking trail.
+- **Commercial District (`world/blueprints/commercial/`, `CommercialChunk.tscn`, `GodaShouten.tscn`):** Rebuilt enterable Konbini (`konbini.json`), enterable `GodaShouten` (`goda_shouten.json` with striped awning + pixel kanji sign), adjacent Soba shop, market street, crosswalks, and `TrafficLight`/`StreetSign` integration.
+- **Transport District (`world/blueprints/transport/transport_terrain.json`, `TransportChunk.tscn`):** Rebuilt arterial road, crosswalk, Coin Parking Lot, stepped concrete station platform + canopy, station building, `LevelCrossing`, and `SuburbanTrain`.
+- **Grass & Flower Tufts (`world/environment/GrassTufts.gd`):** Added batched wind-swaying crossed-quad grass tufts in `WorldRoot.tscn`.
+- **Verification:** Verified headless tests (`tests/run_tests.gd` + `--quit-after 10`) and captured Vulkan Forward+ screenshots of Recreation, School, and Commercial districts.
+
 ## Step 2 — VoxelBuilder, Nobita's House & Residential Vertical Slice (`ui-makeover`)
 - **Greedy Voxel Builder (`tools/voxel/VoxelBuilder.gd`):** Implemented `@tool` JSON/ASCII voxel builder with greedy meshing, 4-corner baked vertex AO, automatic `grass_top` -> `grass_side`/`dirt` face resolution, separated opaque/glow surfaces (`assets/materials/voxel_opaque.tres`, `voxel_glow.tres`), tangent generation, and 3D greedy merged `BoxShape3D` collision.
 - **Residential Blueprints & Scenes (`world/blueprints/residential/`):**

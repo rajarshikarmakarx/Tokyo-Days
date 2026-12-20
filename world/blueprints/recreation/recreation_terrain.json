@@ -1,0 +1,44 @@
+{
+  "name": "recreation_terrain",
+  "voxel_scale": 1.0,
+  "boxes": [
+    { "min": [-60, -3, -60], "max": [59, -3, 59], "tile": "sand_baseball" },
+    { "min": [-60, -2, -60], "max": [59, -2, 59], "tile": "dirt" },
+    { "min": [-60, -1, -60], "max": [33, -1, 59], "tile": "grass_top" },
+
+    { "min": [-60, -1, -3], "max": [12, -1, 2], "tile": "asphalt" },
+    { "min": [-60, -1, -3], "max": [12, -1, -3], "tile": "asphalt_edge_line" },
+    { "min": [-60, -1, 2], "max": [12, -1, 2], "tile": "asphalt_edge_line" },
+    { "min": [-60, -1, 0], "max": [12, -1, 0], "tile": "asphalt_center_line" },
+
+    { "min": [-46, 0, -27], "max": [-22, 1, -27], "tile": "concrete_block_vent" },
+    { "min": [-46, 0, -27], "max": [-46, 1, -8], "tile": "concrete_block_vent" },
+    { "min": [-22, 0, -27], "max": [-22, 1, -8], "tile": "concrete_block_vent" },
+    { "min": [-46, 0, -8], "max": [-37, 1, -8], "tile": "concrete_block_vent" },
+    { "min": [-31, 0, -8], "max": [-22, 1, -8], "tile": "concrete_block_vent" },
+
+    { "min": [-36, 0, -20], "max": [-33, 0, -20], "tile": "concrete_pipe" },
+    { "min": [-36, 0, -18], "max": [-33, 0, -18], "tile": "concrete_pipe" },
+    { "min": [-36, 1, -19], "max": [-33, 1, -19], "tile": "concrete_pipe" },
+
+    { "min": [6, -1, 2], "max": [30, -1, 26], "tile": "sand_baseball" },
+    { "min": [16, 0, 14], "max": [19, 0, 14], "tile": "sand_baseball" },
+    { "min": [6, 0, 2], "max": [6, 2, 10], "tile": "metal" },
+    { "min": [6, 0, 2], "max": [12, 2, 2], "tile": "metal" },
+    { "min": [7, 0, 4], "max": [9, 0, 4], "tile": "wood_plank" },
+
+    { "min": [34, -2, -60], "max": [36, -2, 59], "tile": "grass_top" },
+    { "min": [34, -1, -11], "max": [36, -1, -9], "tile": "concrete" },
+    { "min": [34, -1, 10], "max": [36, -1, 12], "tile": "concrete" },
+    { "min": [37, -2, -11], "max": [39, -2, -9], "tile": "concrete" },
+    { "min": [37, -2, 10], "max": [39, -2, 12], "tile": "concrete" },
+
+    { "min": [37, -2, -60], "max": [55, -2, 59], "tile": "air" },
+    { "min": [56, -1, -60], "max": [59, -1, 59], "tile": "grass_top" },
+
+    { "min": [33, -1, -43], "max": [59, -1, -38], "tile": "asphalt" },
+    { "min": [33, 0, -43], "max": [59, 3, -43], "tile": "metal" },
+    { "min": [33, 0, -38], "max": [59, 3, -38], "tile": "metal" },
+    { "min": [33, 3, -43], "max": [59, 3, -38], "tile": "metal" }
+  ]
+}

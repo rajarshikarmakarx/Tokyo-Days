@@ -1,79 +1,43 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=23 format=3]
 
 [ext_resource type="Script" path="res://world/chunks/ChunkMetadata.gd" id="1_chunk"]
 [ext_resource type="Script" path="res://world/chunks/DistrictZone.gd" id="2_zone"]
 [ext_resource type="Script" path="res://world/road_network/RoadAnchor.gd" id="3_anchor"]
-[ext_resource type="PackedScene" path="res://world/road_network/TrafficLight.tscn" id="4_tl"]
-[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="5_vend"]
-[ext_resource type="Script" path="res://core/interaction/DoorInteractable.gd" id="6_door"]
-[ext_resource type="Script" path="res://core/interaction/ShopInteractable.gd" id="7_shop"]
-[ext_resource type="Script" path="res://core/interaction/StreetSignInteractable.gd" id="8_sign"]
-[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="9_night"]
-[ext_resource type="Shader" path="res://assets/shaders/anime_lit.gdshader" id="10_shader"]
+[ext_resource type="Script" path="res://tools/voxel/VoxelBuilder.gd" id="4_vb"]
+[ext_resource type="PackedScene" path="res://world/road_network/TrafficLight.tscn" id="5_tl"]
+[ext_resource type="PackedScene" path="res://core/interaction/VendingMachine.tscn" id="6_vend"]
+[ext_resource type="Script" path="res://core/interaction/DoorInteractable.gd" id="7_door"]
+[ext_resource type="Script" path="res://core/interaction/ShopInteractable.gd" id="8_shop"]
+[ext_resource type="Script" path="res://core/interaction/StreetSignInteractable.gd" id="9_sign"]
+[ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="10_night"]
 [ext_resource type="PackedScene" path="res://world/chunks/commercial/GodaShouten.tscn" id="11_goda"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="12_vshader"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="13_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="14_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="15_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="16_em"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_ground"]
-albedo_color = Color(0.72, 0.73, 0.71, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_ground"]
-size = Vector3(120, 0.4, 120)
-
-[sub_resource type="BoxShape3D" id="Shape_ground"]
-size = Vector3(120, 0.4, 120)
-
-[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
-albedo_color = Color(0.24, 0.26, 0.3, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_road_ns"]
-size = Vector3(5.2, 0.06, 120)
-
-[sub_resource type="BoxMesh" id="Mesh_road_ew"]
-size = Vector3(100, 0.06, 6.2)
-
-[sub_resource type="StandardMaterial3D" id="Mat_konbini_wall"]
-albedo_color = Color(0.95, 0.96, 0.97, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_konbini_sign"]
-albedo_color = Color(0.18, 0.62, 0.86, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_goda_wall"]
-albedo_color = Color(0.78, 0.72, 0.76, 1)
-
-[sub_resource type="StandardMaterial3D" id="Mat_awning"]
-albedo_color = Color(0.86, 0.38, 0.5, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_shop_box"]
-size = Vector3(10, 5.2, 8)
-
-[sub_resource type="BoxShape3D" id="Shape_shop_box"]
-size = Vector3(10, 5.2, 8)
-
-[sub_resource type="BoxMesh" id="Mesh_counter"]
-size = Vector3(3.2, 1.0, 0.9)
-
-[sub_resource type="BoxShape3D" id="Shape_counter_area"]
-size = Vector3(3.6, 1.8, 2.2)
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("12_vshader")
+shader_parameter/use_atlas = true
+shader_parameter/use_world_tile_uv = true
+shader_parameter/tile_coord = Vector2(15, 0)
+shader_parameter/atlas_albedo = ExtResource("13_alb")
+shader_parameter/atlas_normal = ExtResource("14_nrm")
+shader_parameter/atlas_orm = ExtResource("15_orm")
+shader_parameter/atlas_emission = ExtResource("16_em")
 
 [sub_resource type="BoxMesh" id="Mesh_door"]
-size = Vector3(1.8, 2.4, 0.08)
+size = Vector3(1.94, 2.8, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_door"]
-size = Vector3(1.8, 2.4, 0.08)
+size = Vector3(1.94, 2.8, 0.14)
 
 [sub_resource type="BoxShape3D" id="Shape_door_area"]
-size = Vector3(2.2, 2.4, 1.8)
+size = Vector3(2.2, 2.6, 1.8)
 
-[sub_resource type="ShaderMaterial" id="Mat_win_glow"]
-shader = ExtResource("10_shader")
-shader_parameter/albedo_color = Color(0.86, 0.94, 1, 1)
-shader_parameter/roughness_val = 0.2
-shader_parameter/rim_color = Color(1, 0.98, 0.9, 1)
-shader_parameter/rim_strength = 0.1
-shader_parameter/emission_color = Color(1, 0.92, 0.72, 1)
-shader_parameter/emission_energy = 0.0
-
-[sub_resource type="BoxMesh" id="Mesh_sign_board"]
-size = Vector3(9.6, 0.9, 0.2)
+[sub_resource type="BoxShape3D" id="Shape_counter_area"]
+size = Vector3(3.6, 1.8, 2.4)
 
 [sub_resource type="BoxShape3D" id="Shape_sign_area"]
 size = Vector3(1.6, 2.2, 1.6)
@@ -88,40 +52,20 @@ display_name = "Commercial District"
 chunk_grid_coord = Vector2i(0, 1)
 chunk_size_meters = Vector2(120, 120)
 
-[node name="Ground" type="StaticBody3D" parent="." groups=["asphalt"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+[node name="TerrainVoxel" type="MeshInstance3D" parent="."]
+script = ExtResource("4_vb")
+blueprint_path = "res://world/blueprints/commercial/commercial_terrain.json"
+surface_group = &"asphalt"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
-material_override = SubResource("Mat_ground")
-mesh = SubResource("Mesh_ground")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
-shape = SubResource("Shape_ground")
-
-[node name="MainRoadNS" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0.015, 0)
-material_override = SubResource("Mat_asphalt")
-mesh = SubResource("Mesh_road_ns")
-
-[node name="MarketStreetEW" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.015, 0)
-material_override = SubResource("Mat_asphalt")
-mesh = SubResource("Mesh_road_ew")
-
-[node name="IntersectionTrafficLight" parent="." instance=ExtResource("4_tl")]
+[node name="IntersectionTrafficLight" parent="." instance=ExtResource("5_tl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0, -5)
 
-[node name="StreetSign" type="StaticBody3D" parent="."]
+[node name="StreetSign" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -5)
-
-[node name="Post" type="MeshInstance3D" parent="StreetSign"]
-transform = Transform3D(0.15, 0, 0, 0, 2.2, 0, 0, 0, 0.15, 0, 1.1, 0)
-material_override = SubResource("Mat_asphalt")
-mesh = SubResource("Mesh_counter")
 
 [node name="SignInteractable" type="Area3D" parent="StreetSign"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-script = ExtResource("8_sign")
+script = ExtResource("9_sign")
 sign_title = "Commercial Crossing"
 directions_text = "North: Residential · East: Goda Shouten & Market · West: Konbini"
 
@@ -129,81 +73,58 @@ directions_text = "North: Residential · East: Goda Shouten & Market · West: Ko
 shape = SubResource("Shape_sign_area")
 
 [node name="ConvenienceStore" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, 0, -14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, -1, -14)
 
-[node name="BackWall" type="StaticBody3D" parent="ConvenienceStore"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6, -3.8)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ConvenienceStore/BackWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.08, 0, 0, 0)
-material_override = SubResource("Mat_konbini_wall")
-mesh = SubResource("Mesh_shop_box")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/BackWall"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.08, 0, 0, 0)
-shape = SubResource("Shape_shop_box")
-
-[node name="RoofSlab" type="MeshInstance3D" parent="ConvenienceStore"]
-transform = Transform3D(1.05, 0, 0, 0, 0.14, 0, 0, 0, 1.05, 0, 4.5, 0)
-material_override = SubResource("Mat_konbini_wall")
-mesh = SubResource("Mesh_shop_box")
-
-[node name="KonbiniSign" type="MeshInstance3D" parent="ConvenienceStore"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, 4.25)
-material_override = SubResource("Mat_win_glow")
-mesh = SubResource("Mesh_sign_board")
+[node name="VoxelMesh" type="MeshInstance3D" parent="ConvenienceStore"]
+script = ExtResource("4_vb")
+blueprint_path = "res://world/blueprints/commercial/konbini.json"
+surface_group = &"wood"
 
 [node name="SlidingGlassDoor" type="StaticBody3D" parent="ConvenienceStore"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 4.0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 4.5)
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ConvenienceStore/SlidingGlassDoor"]
-material_override = SubResource("Mat_konbini_sign")
+material_override = SubResource("Mat_glass")
 mesh = SubResource("Mesh_door")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/SlidingGlassDoor"]
 shape = SubResource("Shape_door")
 
 [node name="DoorInteractable" type="Area3D" parent="ConvenienceStore/SlidingGlassDoor" node_paths=PackedStringArray("target_node")]
-script = ExtResource("6_door")
+script = ExtResource("7_door")
 target_node = NodePath("..")
 is_sliding = true
-slide_offset = Vector3(1.75, 0, 0)
+slide_offset = Vector3(1.9, 0, 0)
 open_prompt = "Enter Konbini"
 close_prompt = "Close Store Door"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/SlidingGlassDoor/DoorInteractable"]
 shape = SubResource("Shape_door_area")
 
-[node name="CheckoutCounter" type="StaticBody3D" parent="ConvenienceStore"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -1.6)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="ConvenienceStore/CheckoutCounter"]
-material_override = SubResource("Mat_konbini_sign")
-mesh = SubResource("Mesh_counter")
-
-[node name="ShopInteractable" type="Area3D" parent="ConvenienceStore/CheckoutCounter"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.7)
-script = ExtResource("7_shop")
+[node name="ShopInteractable" type="Area3D" parent="ConvenienceStore"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, 0.2)
+script = ExtResource("8_shop")
 shop_name = "Tokyo Mart Konbini"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/CheckoutCounter/ShopInteractable"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ConvenienceStore/ShopInteractable"]
 shape = SubResource("Shape_counter_area")
 
 [node name="GodaShouten" parent="." instance=ExtResource("11_goda")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -1, -12)
 
-[node name="GodaVendingMachine" parent="." instance=ExtResource("5_vend")]
+[node name="GodaVendingMachine" parent="." instance=ExtResource("6_vend")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.2, 0, -7.8)
 
 [node name="NightLightController" type="Node3D" parent="." node_paths=PackedStringArray("lights_to_toggle", "emissive_meshes")]
-script = ExtResource("9_night")
+script = ExtResource("10_night")
 lights_to_toggle = [NodePath("MarketLamp")]
-emissive_meshes = [NodePath("../ConvenienceStore/KonbiniSign")]
+emissive_meshes = [NodePath("../TerrainVoxel"), NodePath("../ConvenienceStore/VoxelMesh")]
+night_emission_energy = 2.0
 
 [node name="MarketLamp" type="OmniLight3D" parent="NightLightController"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 5.5, 0)
 light_color = Color(1, 0.88, 0.65, 1)
-light_energy = 1.8
+light_energy = 2.0
 omni_range = 18.0
 
 [node name="RoadNorth" type="Marker3D" parent="."]

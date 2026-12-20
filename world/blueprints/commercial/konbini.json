@@ -1,0 +1,13 @@
+{
+  "name": "konbini",
+  "voxel_scale": 1.0,
+  "boxes": [
+    { "min": [-5, 0, -4], "max": [4, 0, 4], "tile": "wood_floor" },
+    { "min": [-5, 1, -4], "max": [4, 4, 4], "tile": "plaster_wall", "hollow": true },
+    { "min": [-5, 5, -4], "max": [4, 5, 4], "tile": "concrete" },
+    { "min": [-5, 4, 5], "max": [4, 4, 5], "tile": "kanji_konbini" },
+    { "min": [-4, 2, 4], "max": [-2, 3, 4], "tile": "window_glow" },
+    { "min": [2, 2, 4], "max": [3, 3, 4], "tile": "window_glow" },
+    { "min": [-1, 1, 4], "max": [0, 3, 4], "tile": "air" }
+  ]
+}

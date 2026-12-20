@@ -1,0 +1,36 @@
+{
+  "name": "school_terrain",
+  "voxel_scale": 1.0,
+  "boxes": [
+    { "min": [-60, -2, -60], "max": [59, -2, 59], "tile": "dirt" },
+    { "min": [-60, -1, -60], "max": [59, -1, 59], "tile": "grass_top" },
+
+    { "min": [-10, -1, 20], "max": [-6, -1, 59], "tile": "asphalt" },
+    { "min": [-8, -1, 20], "max": [-8, -1, 59], "tile": "asphalt_center_ew" },
+    { "min": [-44, -1, 19], "max": [43, -1, 24], "tile": "asphalt" },
+    { "min": [-44, -1, 21], "max": [43, -1, 21], "tile": "asphalt_center_line" },
+    { "min": [-2, -1, 20], "max": [2, -1, 23], "tile": "asphalt_crosswalk" },
+
+    { "min": [-24, -1, -7], "max": [23, -1, 15], "tile": "sand_baseball" },
+    { "min": [-42, -1, -2], "max": [-27, -1, 10], "tile": "concrete" },
+
+    { "min": [-22, 0, -22], "max": [21, 8, -11], "tile": "plaster_wall" },
+    { "min": [-22, 9, -22], "max": [21, 9, -11], "tile": "concrete" },
+    { "min": [-20, 2, -11], "max": [-5, 3, -11], "tile": "window_glow" },
+    { "min": [-20, 6, -11], "max": [-5, 7, -11], "tile": "window_glow" },
+    { "min": [5, 2, -11], "max": [19, 3, -11], "tile": "window_glow" },
+    { "min": [5, 6, -11], "max": [19, 7, -11], "tile": "window_glow" },
+
+    { "min": [-3, 0, -12], "max": [2, 13, -8], "tile": "plaster_wall" },
+    { "min": [-1, 10, -8], "max": [0, 11, -8], "tile": "lamp_glow" },
+    { "min": [-3, 14, -12], "max": [2, 14, -8], "tile": "roof_tile_slate" },
+
+    { "min": [-48, 0, -58], "max": [47, 3, -27], "tile": "grass_top" },
+    { "min": [-40, 4, -56], "max": [39, 7, -32], "tile": "grass_top" },
+    { "min": [-30, 8, -54], "max": [29, 11, -36], "tile": "grass_top" },
+    { "min": [-20, 12, -52], "max": [19, 15, -40], "tile": "grass_top" },
+    { "min": [-10, 16, -50], "max": [9, 19, -43], "tile": "leaves_summer" },
+    { "min": [-2, 20, -48], "max": [1, 22, -46], "tile": "leaves_summer" },
+    { "min": [-1, 0, -34], "max": [1, 15, -27], "tile": "dirt" }
+  ]
+}

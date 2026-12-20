@@ -1,75 +1,34 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://world/chunks/ChunkMetadata.gd" id="1_chunk"]
 [ext_resource type="Script" path="res://world/chunks/DistrictZone.gd" id="2_zone"]
 [ext_resource type="Script" path="res://world/road_network/RoadAnchor.gd" id="3_anchor"]
-[ext_resource type="Script" path="res://core/interaction/SeatInteractable.gd" id="4_seat"]
+[ext_resource type="Script" path="res://tools/voxel/VoxelBuilder.gd" id="4_vb"]
+[ext_resource type="Script" path="res://core/interaction/SeatInteractable.gd" id="5_seat"]
+[ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="6_vshader"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_albedo.png" id="7_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_normal.png" id="8_nrm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_orm.png" id="9_orm"]
+[ext_resource type="Texture2D" path="res://assets/textures/atlas_emission.png" id="10_em"]
 
-[sub_resource type="StandardMaterial3D" id="Mat_grass"]
-albedo_color = Color(0.42, 0.72, 0.36, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_ground"]
-size = Vector3(120, 0.4, 120)
-
-[sub_resource type="BoxShape3D" id="Shape_ground"]
-size = Vector3(120, 0.4, 120)
-
-[sub_resource type="StandardMaterial3D" id="Mat_asphalt"]
-albedo_color = Color(0.25, 0.27, 0.31, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_road"]
-size = Vector3(72, 0.06, 6.2)
-
-[sub_resource type="StandardMaterial3D" id="Mat_fence"]
-albedo_color = Color(0.75, 0.75, 0.72, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_fence_long"]
-size = Vector3(24, 1.4, 0.25)
-
-[sub_resource type="BoxShape3D" id="Shape_fence_long"]
-size = Vector3(24, 1.4, 0.25)
-
-[sub_resource type="StandardMaterial3D" id="Mat_pipe"]
-albedo_color = Color(0.64, 0.66, 0.68, 1)
-
-[sub_resource type="CylinderMesh" id="Mesh_pipe"]
-top_radius = 0.52
-bottom_radius = 0.52
-height = 3.6
-
-[sub_resource type="CylinderShape3D" id="Shape_pipe"]
-radius = 0.52
-height = 3.6
-
-[sub_resource type="BoxShape3D" id="Shape_seat_area"]
-size = Vector3(2.2, 1.2, 1.6)
-
-[sub_resource type="StandardMaterial3D" id="Mat_dirt"]
-albedo_color = Color(0.74, 0.58, 0.4, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_diamond"]
-size = Vector3(26, 0.06, 26)
-
-[sub_resource type="StandardMaterial3D" id="Mat_river"]
-albedo_color = Color(0.32, 0.72, 0.82, 1)
+[sub_resource type="ShaderMaterial" id="Mat_river"]
+shader = ExtResource("6_vshader")
+shader_parameter/use_atlas = true
+shader_parameter/use_world_tile_uv = true
+shader_parameter/tile_coord = Vector2(8, 1)
+shader_parameter/atlas_albedo = ExtResource("7_alb")
+shader_parameter/atlas_normal = ExtResource("8_nrm")
+shader_parameter/atlas_orm = ExtResource("9_orm")
+shader_parameter/atlas_emission = ExtResource("10_em")
 
 [sub_resource type="BoxMesh" id="Mesh_river"]
-size = Vector3(26, 0.1, 120)
+size = Vector3(19, 0.1, 120)
 
-[sub_resource type="StandardMaterial3D" id="Mat_bridge"]
-albedo_color = Color(0.42, 0.5, 0.56, 1)
+[sub_resource type="BoxShape3D" id="Shape_seat_area"]
+size = Vector3(3.6, 1.4, 2.2)
 
-[sub_resource type="BoxMesh" id="Mesh_bridge"]
-size = Vector3(32, 0.6, 5.5)
-
-[sub_resource type="StandardMaterial3D" id="Mat_wood"]
-albedo_color = Color(0.66, 0.48, 0.28, 1)
-
-[sub_resource type="BoxMesh" id="Mesh_bench"]
-size = Vector3(2.2, 0.45, 0.65)
-
-[sub_resource type="BoxShape3D" id="Shape_bench"]
-size = Vector3(2.2, 0.45, 0.65)
+[sub_resource type="BoxShape3D" id="Shape_bench_area"]
+size = Vector3(3.2, 1.2, 1.6)
 
 [sub_resource type="BoxShape3D" id="Shape_zone"]
 size = Vector3(116, 12, 116)
@@ -81,77 +40,22 @@ display_name = "Recreation District"
 chunk_grid_coord = Vector2i(1, 0)
 chunk_size_meters = Vector2(120, 120)
 
-[node name="GrassGround" type="StaticBody3D" parent="." groups=["grass"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+[node name="TerrainVoxel" type="MeshInstance3D" parent="."]
+script = ExtResource("4_vb")
+blueprint_path = "res://world/blueprints/recreation/recreation_terrain.json"
+surface_group = &"grass"
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="GrassGround"]
-material_override = SubResource("Mat_grass")
-mesh = SubResource("Mesh_ground")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="GrassGround"]
-shape = SubResource("Shape_ground")
-
-[node name="ConnectingRoad" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24, 0.015, 0)
-material_override = SubResource("Mat_asphalt")
-mesh = SubResource("Mesh_road")
+[node name="RiverWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.5, -1.35, 0)
+material_override = SubResource("Mat_river")
+mesh = SubResource("Mesh_river")
 
 [node name="OpenLot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34, 0, -16)
 
-[node name="BackFence" type="StaticBody3D" parent="OpenLot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, -10)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OpenLot/BackFence"]
-material_override = SubResource("Mat_fence")
-mesh = SubResource("Mesh_fence_long")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OpenLot/BackFence"]
-shape = SubResource("Shape_fence_long")
-
-[node name="LeftFence" type="StaticBody3D" parent="OpenLot"]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -12, 0.7, -1)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OpenLot/LeftFence"]
-material_override = SubResource("Mat_fence")
-mesh = SubResource("Mesh_fence_long")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OpenLot/LeftFence"]
-shape = SubResource("Shape_fence_long")
-
-[node name="PipeBottomLeft" type="StaticBody3D" parent="OpenLot"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.52, -3.5)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OpenLot/PipeBottomLeft"]
-material_override = SubResource("Mat_pipe")
-mesh = SubResource("Mesh_pipe")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OpenLot/PipeBottomLeft"]
-shape = SubResource("Shape_pipe")
-
-[node name="PipeBottomRight" type="StaticBody3D" parent="OpenLot"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.52, -2.42)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OpenLot/PipeBottomRight"]
-material_override = SubResource("Mat_pipe")
-mesh = SubResource("Mesh_pipe")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OpenLot/PipeBottomRight"]
-shape = SubResource("Shape_pipe")
-
-[node name="PipeTop" type="StaticBody3D" parent="OpenLot"]
-transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 1.42, -2.96)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="OpenLot/PipeTop"]
-material_override = SubResource("Mat_pipe")
-mesh = SubResource("Mesh_pipe")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="OpenLot/PipeTop"]
-shape = SubResource("Shape_pipe")
-
 [node name="PipeSeatInteractable" type="Area3D" parent="OpenLot" node_paths=PackedStringArray("seat_marker", "exit_marker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.9, -2.96)
-script = ExtResource("4_seat")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.0, -2.5)
+script = ExtResource("5_seat")
 seat_marker = NodePath("../PipeSeatMarker")
 exit_marker = NodePath("../PipeExitMarker")
 prompt_label = "Sit on Concrete Pipe"
@@ -160,53 +64,29 @@ prompt_label = "Sit on Concrete Pipe"
 shape = SubResource("Shape_seat_area")
 
 [node name="PipeSeatMarker" type="Marker3D" parent="OpenLot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.96, -2.96)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.02, -2.5)
 
 [node name="PipeExitMarker" type="Marker3D" parent="OpenLot"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, -0.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.2)
 
 [node name="BaseballField" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.01, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 14)
 
-[node name="DirtDiamond" type="MeshInstance3D" parent="BaseballField"]
-material_override = SubResource("Mat_dirt")
-mesh = SubResource("Mesh_diamond")
-
-[node name="DugoutBench" type="StaticBody3D" parent="BaseballField"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.22, -10)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BaseballField/DugoutBench"]
-material_override = SubResource("Mat_wood")
-mesh = SubResource("Mesh_bench")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseballField/DugoutBench"]
-shape = SubResource("Shape_bench")
-
-[node name="BenchSeatInteractable" type="Area3D" parent="BaseballField/DugoutBench" node_paths=PackedStringArray("seat_marker", "exit_marker")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
-script = ExtResource("4_seat")
+[node name="BenchSeatInteractable" type="Area3D" parent="BaseballField" node_paths=PackedStringArray("seat_marker", "exit_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1.0, -9.5)
+script = ExtResource("5_seat")
 seat_marker = NodePath("../BenchSeatMarker")
 exit_marker = NodePath("../BenchExitMarker")
 prompt_label = "Sit on Bench"
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseballField/DugoutBench/BenchSeatInteractable"]
-shape = SubResource("Shape_seat_area")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseballField/BenchSeatInteractable"]
+shape = SubResource("Shape_bench_area")
 
-[node name="BenchSeatMarker" type="Marker3D" parent="BaseballField/DugoutBench"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, 0.05)
+[node name="BenchSeatMarker" type="Marker3D" parent="BaseballField"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 1.02, -9.5)
 
-[node name="BenchExitMarker" type="Marker3D" parent="BaseballField/DugoutBench"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 1.1)
-
-[node name="RiverWater" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46, 0.02, 0)
-material_override = SubResource("Mat_river")
-mesh = SubResource("Mesh_river")
-
-[node name="DistantTrussBridge" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 1.2, -40)
-material_override = SubResource("Mat_bridge")
-mesh = SubResource("Mesh_bridge")
+[node name="BenchExitMarker" type="Marker3D" parent="BaseballField"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.5, 0.05, -8.0)
 
 [node name="RoadWest" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60, 0, 0)

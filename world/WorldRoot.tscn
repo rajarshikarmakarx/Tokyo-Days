@@ -1,9 +1,10 @@
-[gd_scene load_steps=23 format=3]
+[gd_scene load_steps=24 format=3]
 
 [ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
 [ext_resource type="PackedScene" path="res://world/environment/WeatherController.tscn" id="2_weather"]
 [ext_resource type="PackedScene" path="res://world/environment/AmbientSoundscape.tscn" id="3_audio"]
 [ext_resource type="Script" path="res://world/environment/NeighborhoodTrees.gd" id="4_trees"]
+[ext_resource type="Script" path="res://world/environment/GrassTufts.gd" id="23_tufts"]
 [ext_resource type="Script" path="res://core/npc/WorldNavBuilder.gd" id="5_nav"]
 [ext_resource type="PackedScene" path="res://world/chunks/residential/ResidentialChunk.tscn" id="6_res"]
 [ext_resource type="PackedScene" path="res://world/chunks/recreation/RecreationChunk.tscn" id="7_rec"]
@@ -33,6 +34,9 @@
 
 [node name="NeighborhoodTrees" type="Node3D" parent="."]
 script = ExtResource("4_trees")
+
+[node name="GrassTufts" type="MultiMeshInstance3D" parent="."]
+script = ExtResource("23_tufts")
 
 [node name="WorldNavRegion" type="NavigationRegion3D" parent="."]
 script = ExtResource("5_nav")

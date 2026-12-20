@@ -1,0 +1,29 @@
+{
+  "name": "transport_terrain",
+  "voxel_scale": 1.0,
+  "boxes": [
+    { "min": [-60, -2, -60], "max": [59, -2, 59], "tile": "dirt" },
+    { "min": [-60, -1, -60], "max": [59, -1, 59], "tile": "grass_top" },
+
+    { "min": [-48, -1, -3], "max": [59, -1, 2], "tile": "asphalt" },
+    { "min": [-48, -1, -3], "max": [59, -1, -3], "tile": "asphalt_edge_line" },
+    { "min": [-48, -1, 2], "max": [59, -1, 2], "tile": "asphalt_edge_line" },
+    { "min": [-48, -1, 0], "max": [59, -1, 0], "tile": "asphalt_center_line" },
+    { "min": [18, -1, -2], "max": [18, -1, 1], "tile": "asphalt_crosswalk" },
+
+    { "min": [-26, -1, 4], "max": [5, -1, 28], "tile": "asphalt" },
+    { "min": [-26, -1, 4], "max": [5, -1, 4], "tile": "asphalt_edge_line" },
+    { "min": [-26, -1, 28], "max": [5, -1, 28], "tile": "asphalt_edge_line" },
+
+    { "min": [24, 0, -60], "max": [29, 0, -6], "tile": "concrete" },
+    { "min": [26, 1, -50], "max": [26, 3, -50], "tile": "metal" },
+    { "min": [26, 1, -20], "max": [26, 3, -20], "tile": "metal" },
+    { "min": [24, 4, -54], "max": [29, 4, -14], "tile": "roof_tile_slate" },
+
+    { "min": [30, 0, -48], "max": [43, 4, -20], "tile": "plaster_wall" },
+    { "min": [30, 5, -48], "max": [43, 5, -20], "tile": "roof_tile_slate" },
+    { "min": [30, 2, -44], "max": [30, 3, -24], "tile": "window_glow" },
+
+    { "min": [2, 0, -6], "max": [6, 2, -5], "tile": "metal" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "goda_shouten",
+  "voxel_scale": 1.0,
+  "boxes": [
+    { "min": [-5, 0, -4], "max": [4, 0, 4], "tile": "concrete" },
+    { "min": [-5, 1, -4], "max": [4, 5, 4], "tile": "plaster_lavender", "hollow": true },
+    { "min": [-5, 6, -4], "max": [4, 6, 4], "tile": "roof_tile_slate" },
+    { "min": [-5, 3, 5], "max": [4, 3, 5], "tile": "shop_awning" },
+    { "min": [-3, 4, 4], "max": [2, 4, 4], "tile": "kanji_goda" },
+    { "min": [-4, 1, -2], "max": [-3, 2, 0], "tile": "wood_plank" },
+    { "min": [-1, 1, 4], "max": [0, 3, 4], "tile": "air" }
+  ]
+}
