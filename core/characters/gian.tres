@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/characters/CharacterData.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"gian"
+display_name = "Gian"
+home_anchor_id = &"goda_shouten"
+height_scale = 1.15
+walk_speed_modifier = 0.98
+primary_color = Color(0.95, 0.5, 0.16, 1)
+greeting_lines = {
+&"afternoon": "Yo! Meet us at the Open Lot pipes later!",
+&"evening": "Helping out at Goda Shouten before closing.",
+&"morning": "Hey! Don't be late for school!",
+&"night": "Heading back to the store now. Catch you tomorrow!"
+}

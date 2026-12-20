@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/characters/CharacterData.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"shizuka"
+display_name = "Shizuka"
+home_anchor_id = &"shizuka_house"
+height_scale = 0.99
+walk_speed_modifier = 1.0
+primary_color = Color(0.93, 0.56, 0.67, 1)
+greeting_lines = {
+&"afternoon": "I brought my sketchbook to draw by the riverbank.",
+&"evening": "The sunset over the river is lovely today.",
+&"morning": "Good morning! Walking to school?",
+&"night": "Good evening! Stay safe walking home."
+}

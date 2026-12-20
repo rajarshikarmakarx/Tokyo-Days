@@ -1,0 +1,23 @@
+extends Node
+## Global event bus for decoupled communication across TOKYO DAYS systems.
+
+@warning_ignore("unused_signal")
+signal time_changed(hour: int, minute: int, total_minutes: float)
+@warning_ignore("unused_signal")
+signal day_phase_changed(phase: StringName)
+@warning_ignore("unused_signal")
+signal weather_changed(new_weather: StringName)
+@warning_ignore("unused_signal")
+signal weather_blend_updated(rain_intensity: float, cloud_coverage: float)
+@warning_ignore("unused_signal")
+signal district_entered(district_id: StringName, display_name: String)
+@warning_ignore("unused_signal")
+signal character_switched(old_id: StringName, new_id: StringName)
+@warning_ignore("unused_signal")
+signal interaction_prompt_changed(prompt_text: String, visible: bool)
+@warning_ignore("unused_signal")
+signal vehicle_state_changed(is_driving: bool, vehicle: Node3D)
+@warning_ignore("unused_signal")
+signal dialogue_line_requested(speaker_name: String, text: String, duration: float)
+@warning_ignore("unused_signal")
+signal inventory_updated(items: Array[StringName])

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CharacterData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://core/characters/CharacterData.gd" id="1_char"]
+
+[resource]
+script = ExtResource("1_char")
+id = &"nobita"
+display_name = "Nobita"
+home_anchor_id = &"nobita_house"
+height_scale = 1.0
+walk_speed_modifier = 1.0
+primary_color = Color(0.96, 0.83, 0.24, 1)
+greeting_lines = {
+&"afternoon": "Maybe I should take a nap at the Open Lot.",
+&"evening": "Better head home before dinner...",
+&"morning": "Whoa, I almost overslept again!",
+&"night": "The neighborhood looks so quiet at night."
+}
