@@ -1,17 +1,7 @@
 [gd_scene load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://core/ui/DebugQAOverlay.gd" id="1_qa"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_qa"]
-bg_color = Color(0.06, 0.08, 0.12, 0.85)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 12.0
-content_margin_top = 10.0
-content_margin_right = 12.0
-content_margin_bottom = 10.0
+[ext_resource type="Theme" path="res://assets/ui/voxel_pixel_theme.tres" id="2_theme"]
 
 [node name="DebugQAOverlay" type="CanvasLayer"]
 layer = 30
@@ -19,11 +9,12 @@ script = ExtResource("1_qa")
 
 [node name="Panel" type="PanelContainer" parent="."]
 visible = false
+texture_filter = 1
 offset_left = 18.0
 offset_top = 18.0
-offset_right = 370.0
+offset_right = 410.0
 offset_bottom = 260.0
-theme_override_styles/panel = SubResource("StyleBox_qa")
+theme = ExtResource("2_theme")
 
 [node name="VBox" type="VBoxContainer" parent="Panel"]
 layout_mode = 2

@@ -1,6 +1,11 @@
 extends CanvasLayer
 ## Minimal immersion-first HUD (clock, district banner, prompt, dialogue line, character switcher & pocket inventory).
 
+const CLOCK_DAY_TEX: Texture2D = preload("res://assets/textures/ui/clock_day.png")
+const CLOCK_SUNSET_TEX: Texture2D = preload("res://assets/textures/ui/clock_sunset.png")
+const CLOCK_NIGHT_TEX: Texture2D = preload("res://assets/textures/ui/clock_night.png")
+const PhotoModeScript := preload("res://core/ui/PhotoModeController.gd")
+
 const VEHICLE_SCENES: Dictionary = {
 	"kei_car": "res://core/vehicles/models/KeiCar.tscn",
 	"hatchback": "res://core/vehicles/models/Hatchback.tscn",
@@ -9,7 +14,13 @@ const VEHICLE_SCENES: Dictionary = {
 	"bicycle": "res://core/vehicles/Bicycle.tscn",
 }
 
-@onready var _clock_label: Label = $MarginContainer/ClockPanel/ClockLabel
+@onready var _clock_margin: MarginContainer = $MarginContainer
+@onready var _clock_icon: TextureRect = $MarginContainer/ClockPanel/ClockRow/ClockIcon
+@onready var _clock_label: Label = $MarginContainer/ClockPanel/ClockRow/ClockLabel
+@onready var _reticle: Control = $ReticleDot
+@onready var _photo_mode: PhotoModeScript = $PhotoMode
+@onready var _photo_bar: PanelContainer = $PhotoBar
+@onready var _photo_label: Label = $PhotoBar/PhotoLabel
 @onready var _location_panel: PanelContainer = $LocationBanner
 @onready var _location_label: Label = $LocationBanner/LocationLabel
 @onready var _prompt_panel: PanelContainer = $PromptPanel
@@ -53,16 +64,27 @@ func _ready() -> void:
 	_refresh_clock()
 	_refresh_active_character_label()
 	_rebuild_inventory_list(SaveManager.inventory)
+	if _photo_mode != null:
+		_photo_mode.setup_ui(_photo_bar, _photo_label)
+		_photo_mode.photo_mode_changed.connect(_on_photo_mode_changed)
 
 
 func _process(_delta: float) -> void:
 	if _active_vehicle != null and is_instance_valid(_active_vehicle) and _speed_panel.visible:
 		var kmh: int = int(round(_active_vehicle.get_speed_kmh()))
 		var gear: String = _active_vehicle.get_gear_label()
-		_speed_label.text = "%d km/h  ·  %s" % [kmh, gear]
+		_speed_label.text = "%d km/h · %s" % [kmh, gear]
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if _photo_mode != null and _photo_mode.is_active:
+		if event.is_action_pressed(&"photo_mode") or event.is_action_pressed(&"pause_menu"):
+			_photo_mode.exit_photo_mode()
+		return
+	if event.is_action_pressed(&"photo_mode") and not _is_paused and not _is_inventory_open:
+		if _photo_mode != null:
+			_photo_mode.enter_photo_mode()
+		return
 	if event.is_action_pressed(&"pause_menu"):
 		if _is_inventory_open:
 			_toggle_inventory()
@@ -91,10 +113,18 @@ func _on_character_switched(_old_id: StringName, _new_id: StringName) -> void:
 func _refresh_clock() -> void:
 	if _clock_label == null:
 		return
-	var phase_label: String = String(TimeManager.get_day_phase()).capitalize()
+	var phase: StringName = TimeManager.get_day_phase()
+	var phase_label: String = String(phase).capitalize()
 	var season_label: String = String(SeasonManager.current_season).capitalize()
 	var weather_label: String = String(WeatherManager.current_weather).capitalize()
 	_clock_label.text = "%s · %s · %s · %s" % [TimeManager.get_formatted_time(), phase_label, season_label, weather_label]
+	if _clock_icon != null:
+		if phase == &"night":
+			_clock_icon.texture = CLOCK_NIGHT_TEX
+		elif phase == &"evening" or phase == &"dawn":
+			_clock_icon.texture = CLOCK_SUNSET_TEX
+		else:
+			_clock_icon.texture = CLOCK_DAY_TEX
 
 
 func _refresh_active_character_label() -> void:
@@ -270,6 +300,32 @@ func _on_load_game_pressed() -> void:
 func _on_quality_pressed(preset_name: String) -> void:
 	QualityManager.set_preset_by_name(StringName(preset_name))
 	_on_dialogue_line_requested("Graphics", "Quality preset: %s" % preset_name.capitalize(), 2.0)
+
+
+func _on_photo_mode_pressed() -> void:
+	if _is_paused:
+		_toggle_pause()
+	if _photo_mode != null:
+		_photo_mode.enter_photo_mode()
+
+
+func _on_photo_mode_changed(active: bool) -> void:
+	if _clock_margin != null:
+		_clock_margin.visible = not active
+	if _reticle != null:
+		_reticle.visible = not active
+	if active:
+		_location_panel.visible = false
+		_prompt_panel.visible = false
+		_dialogue_panel.visible = false
+		_speed_panel.visible = false
+	elif _active_vehicle != null and is_instance_valid(_active_vehicle) and _active_vehicle.is_motorized():
+		_speed_panel.visible = true
+	_set_player_blocked(active)
+
+
+func get_photo_mode() -> PhotoModeScript:
+	return _photo_mode
 
 
 func _on_quit_pressed() -> void:

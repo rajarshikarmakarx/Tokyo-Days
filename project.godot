@@ -415,6 +415,27 @@ debug_overlay={
 "script": null
 )]
 }
+photo_mode={
+"deadzone": 0.5,
+"events": [Object(InputEventKey,
+"resource_local_to_scene": false,
+"resource_name": "",
+"device": -1,
+"window_id": 0,
+"alt_pressed": false,
+"shift_pressed": false,
+"ctrl_pressed": false,
+"meta_pressed": false,
+"pressed": false,
+"keycode": 0,
+"physical_keycode": 80,
+"key_label": 0,
+"unicode": 112,
+"location": 0,
+"echo": false,
+"script": null
+)]
+}
 
 [layer_names]
 
@@ -428,6 +449,7 @@ debug_overlay={
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 anti_aliasing/quality/msaa_3d=2
 lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
 lights_and_shadows/positional_shadow/soft_shadow_filter_quality=2

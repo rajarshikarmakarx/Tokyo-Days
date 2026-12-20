@@ -44,6 +44,10 @@ func _run_capture() -> void:
 		await _run_step5_shots()
 		quit(0)
 		return
+	if "--step6" in args:
+		await _run_step6_shots()
+		quit(0)
+		return
 	var use_res: bool = "--residential" in args
 	var scene_path: String = "res://world/test/ResidentialShowcase.tscn" if use_res else "res://world/test/GreyboxShowcase.tscn"
 	var shots: Array[Dictionary] = SHOTS_RESIDENTIAL if use_res else SHOTS_GREYBOX
@@ -307,3 +311,71 @@ func _run_step5_shots() -> void:
 		await process_frame
 	root.get_viewport().get_texture().get_image().save_png("%s/step5_winter_snow.png" % _out_dir)
 	print("Saved screenshot: %s/step5_winter_snow.png" % _out_dir)
+
+
+func _run_step6_shots() -> void:
+	var scene: PackedScene = load("res://world/WorldRoot.tscn") as PackedScene
+	var inst: Node = scene.instantiate()
+	root.add_child(inst)
+
+	var tm: Node = root.get_node("TimeManager")
+	var wm: Node = root.get_node("WeatherManager")
+	var sm: Node = root.get_node("SeasonManager")
+	tm.set(&"paused", true)
+	sm.call(&"set_season", &"summer", 1)
+	wm.call(&"set_weather", &"sunny", true)
+	tm.call(&"set_time", 17, 45)
+
+	await process_frame
+	await process_frame
+	await process_frame
+
+	var hud: CanvasLayer = inst.get_node("MinimalHUD") as CanvasLayer
+	hud.call(&"_on_district_entered", &"residential", "Residential District")
+	hud.call(&"_on_interaction_prompt_changed", "Sit on Pipe / Open Gate", true)
+
+	# Stage golden-hour showcase camera & wet-after-rain ground gleam
+	wm.call(&"set_weather", &"rainy", true)
+	for _f: int in range(8):
+		await process_frame
+	# Switch instantly back to sunny with residual wetness for golden-hour puddle sheen + sunset god rays
+	wm.call(&"set_weather", &"sunny", true)
+	RenderingServer.global_shader_parameter_set(&"voxel_wetness", 0.72)
+
+	var pm: Node = hud.call(&"get_photo_mode") as Node
+
+	# 1) Gameplay HUD with pixel clock, 9-slice warm banners, pixel reticle
+	var cam_tmp := Camera3D.new()
+	cam_tmp.fov = 66.0
+	inst.add_child(cam_tmp)
+	cam_tmp.global_position = Vector3(-9.0, 3.6, 10.5)
+	cam_tmp.look_at(Vector3(-20.0, 2.2, -13.0), Vector3.UP)
+	cam_tmp.current = true
+	RenderingServer.global_shader_parameter_set(&"voxel_wetness", 0.72)
+	for _f: int in range(16):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step6_hud_pixel.png" % _out_dir)
+	print("Saved screenshot: %s/step6_hud_pixel.png" % _out_dir)
+
+	# 2) Pause overlay with pixel-art 9-slice buttons & quality presets
+	hud.call(&"_toggle_pause")
+	for _f: int in range(6):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step6_pause_menu.png" % _out_dir)
+	print("Saved screenshot: %s/step6_pause_menu.png" % _out_dir)
+	hud.call(&"_toggle_pause")
+
+	# 3) Photo Mode active with HUD hidden + Depth of Field ON (Definition-of-Done Golden Hour Residential)
+	pm.call(&"enter_photo_mode")
+	var pm_cam: Camera3D = root.get_viewport().get_camera_3d()
+	if pm_cam != null:
+		pm_cam.global_position = Vector3(-8.0, 3.4, 9.8)
+		pm_cam.look_at(Vector3(-20.0, 2.3, -13.5), Vector3.UP)
+	pm.set(&"dof_focus_distance", 18.0)
+	pm.call(&"toggle_dof")
+	pm.call(&"toggle_guide")
+	RenderingServer.global_shader_parameter_set(&"voxel_wetness", 0.75)
+	for _f: int in range(16):
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png("%s/step6_golden_hour_photo.png" % _out_dir)
+	print("Saved screenshot: %s/step6_golden_hour_photo.png" % _out_dir)

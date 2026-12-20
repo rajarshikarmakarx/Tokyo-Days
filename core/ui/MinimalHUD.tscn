@@ -1,68 +1,62 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://core/ui/MinimalHUD.gd" id="1_hud"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
-bg_color = Color(0.08, 0.1, 0.14, 0.72)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 14.0
-content_margin_top = 8.0
-content_margin_right = 14.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_prompt"]
-bg_color = Color(0.08, 0.1, 0.14, 0.82)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-content_margin_left = 16.0
-content_margin_top = 8.0
-content_margin_right = 16.0
-content_margin_bottom = 8.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_reticle"]
-bg_color = Color(1, 1, 1, 0.65)
-corner_radius_top_left = 4
-corner_radius_top_right = 4
-corner_radius_bottom_right = 4
-corner_radius_bottom_left = 4
+[ext_resource type="Theme" path="res://assets/ui/voxel_pixel_theme.tres" id="2_theme"]
+[ext_resource type="StyleBox" path="res://assets/ui/panel_warm_style.tres" id="3_warm"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/clock_day.png" id="4_clock_day"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/reticle_pixel.png" id="5_reticle"]
+[ext_resource type="Script" path="res://core/ui/PhotoModeController.gd" id="6_photo"]
 
 [node name="MinimalHUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
+[node name="PhotoMode" type="Node" parent="."]
+script = ExtResource("6_photo")
+
 [node name="MarginContainer" type="MarginContainer" parent="."]
+texture_filter = 1
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -310.0
-offset_top = 20.0
-offset_right = -20.0
+offset_left = -390.0
+offset_top = 18.0
+offset_right = -18.0
 offset_bottom = 66.0
 grow_horizontal = 0
+theme = ExtResource("2_theme")
 
 [node name="ClockPanel" type="PanelContainer" parent="MarginContainer"]
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_pill")
 
-[node name="ClockLabel" type="Label" parent="MarginContainer/ClockPanel"]
+[node name="ClockRow" type="HBoxContainer" parent="MarginContainer/ClockPanel"]
 layout_mode = 2
-text = "08:00  ·  Morning  ·  Sunny"
+theme_override_constants/separation = 10
+
+[node name="ClockIcon" type="TextureRect" parent="MarginContainer/ClockPanel/ClockRow"]
+texture_filter = 1
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+texture = ExtResource("4_clock_day")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ClockLabel" type="Label" parent="MarginContainer/ClockPanel/ClockRow"]
+layout_mode = 2
+text = "08:00 · Morning · Sunny"
 horizontal_alignment = 1
 
 [node name="LocationBanner" type="PanelContainer" parent="."]
+texture_filter = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -150.0
-offset_top = 26.0
-offset_right = 150.0
+offset_left = -165.0
+offset_top = 24.0
+offset_right = 165.0
 offset_bottom = 66.0
 grow_horizontal = 2
-theme_override_styles/panel = SubResource("StyleBox_pill")
+theme = ExtResource("2_theme")
+theme_override_styles/panel = ExtResource("3_warm")
 
 [node name="LocationLabel" type="Label" parent="LocationBanner"]
 layout_mode = 2
@@ -71,18 +65,20 @@ horizontal_alignment = 1
 
 [node name="DialoguePanel" type="PanelContainer" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -240.0
-offset_top = -152.0
-offset_right = 240.0
+offset_left = -265.0
+offset_top = -154.0
+offset_right = 265.0
 offset_bottom = -110.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBox_pill")
+theme = ExtResource("2_theme")
+theme_override_styles/panel = ExtResource("3_warm")
 
 [node name="DialogueLabel" type="Label" parent="DialoguePanel"]
 layout_mode = 2
@@ -90,18 +86,20 @@ text = "Nobita: Nice day!"
 horizontal_alignment = 1
 
 [node name="PromptPanel" type="PanelContainer" parent="."]
+texture_filter = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -125.0
-offset_top = -96.0
-offset_right = 125.0
+offset_left = -140.0
+offset_top = -98.0
+offset_right = 140.0
 offset_bottom = -56.0
 grow_horizontal = 2
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBox_prompt")
+theme = ExtResource("2_theme")
+theme_override_styles/panel = ExtResource("3_warm")
 
 [node name="PromptLabel" type="Label" parent="PromptPanel"]
 layout_mode = 2
@@ -110,47 +108,74 @@ horizontal_alignment = 1
 
 [node name="SpeedometerPanel" type="PanelContainer" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 3
 anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -210.0
+offset_left = -225.0
 offset_top = -66.0
-offset_right = -24.0
-offset_bottom = -24.0
+offset_right = -20.0
+offset_bottom = -20.0
 grow_horizontal = 0
 grow_vertical = 0
-theme_override_styles/panel = SubResource("StyleBox_pill")
+theme = ExtResource("2_theme")
 
 [node name="SpeedLabel" type="Label" parent="SpeedometerPanel"]
 layout_mode = 2
-text = "0 km/h  ·  P"
+text = "0 km/h · P"
 horizontal_alignment = 1
 
-[node name="ReticleDot" type="Panel" parent="."]
+[node name="ReticleDot" type="TextureRect" parent="."]
+texture_filter = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -2.5
-offset_top = -2.5
-offset_right = 2.5
-offset_bottom = 2.5
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBox_reticle")
+texture = ExtResource("5_reticle")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PhotoBar" type="PanelContainer" parent="."]
+visible = false
+texture_filter = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -430.0
+offset_top = -60.0
+offset_right = 430.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = ExtResource("2_theme")
+
+[node name="PhotoLabel" type="Label" parent="PhotoBar"]
+layout_mode = 2
+text = "PHOTO MODE  [WASD/QE] Move  [Wheel] FOV  [B] DOF  [H] Hide  [Space] Snap  [P] Exit"
+horizontal_alignment = 1
 
 [node name="PauseOverlay" type="ColorRect" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.04, 0.05, 0.08, 0.6)
+theme = ExtResource("2_theme")
+color = Color(0.03, 0.04, 0.07, 0.64)
 
 [node name="CenterContainer" type="CenterContainer" parent="PauseOverlay"]
 layout_mode = 1
@@ -161,9 +186,8 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="PanelContainer" type="PanelContainer" parent="PauseOverlay/CenterContainer"]
-custom_minimum_size = Vector2(390, 0)
+custom_minimum_size = Vector2(440, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_pill")
 
 [node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer"]
 layout_mode = 2
@@ -285,6 +309,10 @@ text = "Save Game"
 layout_mode = 2
 text = "Load Game"
 
+[node name="PhotoBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow"]
+layout_mode = 2
+text = "Photo Mode (P)"
+
 [node name="QualityHeader" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
 layout_mode = 2
 text = "Shader Quality"
@@ -316,12 +344,14 @@ text = "Quit"
 
 [node name="InventoryOverlay" type="ColorRect" parent="."]
 visible = false
+texture_filter = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.04, 0.05, 0.08, 0.55)
+theme = ExtResource("2_theme")
+color = Color(0.03, 0.04, 0.07, 0.58)
 
 [node name="CenterContainer" type="CenterContainer" parent="InventoryOverlay"]
 layout_mode = 1
@@ -332,9 +362,8 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="InventoryOverlay/CenterContainer"]
-custom_minimum_size = Vector2(300, 0)
+custom_minimum_size = Vector2(340, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_pill")
 
 [node name="VBox" type="VBoxContainer" parent="InventoryOverlay/CenterContainer/Panel"]
 layout_mode = 2
@@ -377,6 +406,7 @@ text = "Close (Tab)"
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/VehicleRow/BikeBtn" to="." method="_on_spawn_vehicle_pressed" binds= ["bicycle"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/SaveBtn" to="." method="_on_save_game_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/LoadBtn" to="." method="_on_load_game_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SaveRow/PhotoBtn" to="." method="_on_photo_mode_pressed"]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/LowBtn" to="." method="_on_quality_pressed" binds= ["low"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/MedBtn" to="." method="_on_quality_pressed" binds= ["medium"]]
 [connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QualityRow/HighBtn" to="." method="_on_quality_pressed" binds= ["high"]]

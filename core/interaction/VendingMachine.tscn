@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://core/interaction/VendingMachineInteractable.gd" id="1_vend"]
 [ext_resource type="Script" path="res://world/environment/NightLightController.gd" id="2_night"]
 [ext_resource type="Shader" path="res://assets/shaders/voxel_lit.gdshader" id="3_vshader"]
+[ext_resource type="Theme" path="res://assets/ui/voxel_pixel_theme.tres" id="4_theme"]
 
 [sub_resource type="ShaderMaterial" id="Mat_red"]
 shader = ExtResource("3_vshader")
@@ -78,17 +79,6 @@ size = Vector3(1.12, 1.96, 0.78)
 
 [sub_resource type="BoxShape3D" id="Shape_interact"]
 size = Vector3(1.4, 2.0, 1.4)
-
-[sub_resource type="StyleBoxFlat" id="StyleBox_menu"]
-bg_color = Color(0.09, 0.11, 0.15, 0.9)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-content_margin_left = 18.0
-content_margin_top = 14.0
-content_margin_right = 18.0
-content_margin_bottom = 14.0
 
 [node name="VendingMachine" type="StaticBody3D"]
 
@@ -198,9 +188,10 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Panel" type="PanelContainer" parent="MenuLayer/CenterContainer"]
-custom_minimum_size = Vector2(300, 0)
+texture_filter = 1
+custom_minimum_size = Vector2(320, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBox_menu")
+theme = ExtResource("4_theme")
 
 [node name="VBox" type="VBoxContainer" parent="MenuLayer/CenterContainer/Panel"]
 layout_mode = 2

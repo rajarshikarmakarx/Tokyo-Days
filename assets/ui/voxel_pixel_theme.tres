@@ -1,0 +1,76 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/ui/btn_hover.png" id="1_it5q0"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/btn_normal.png" id="2_fyf42"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/btn_pressed.png" id="3_xymqe"]
+[ext_resource type="Texture2D" path="res://assets/textures/ui/panel_dark.png" id="4_vycj2"]
+[ext_resource type="FontFile" path="res://assets/fonts/TokyoDaysPixel.ttf" id="5_woyyx"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6no5n"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("1_it5q0")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dc53v"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("2_fyf42")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dryat"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+texture = ExtResource("3_xymqe")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_772g8"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 10.0
+texture = ExtResource("4_vycj2")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 6.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+
+[resource]
+default_font = ExtResource("5_woyyx")
+default_font_size = 14
+Button/colors/font_color = Color(0.95, 0.97, 1, 1)
+Button/colors/font_hover_color = Color(1, 0.94, 0.68, 1)
+Button/colors/font_pressed_color = Color(0.84, 0.9, 0.98, 1)
+Button/styles/focus = SubResource("StyleBoxTexture_6no5n")
+Button/styles/hover = SubResource("StyleBoxTexture_6no5n")
+Button/styles/normal = SubResource("StyleBoxTexture_dc53v")
+Button/styles/pressed = SubResource("StyleBoxTexture_dryat")
+Label/colors/font_color = Color(0.95, 0.96, 0.98, 1)
+Label/colors/font_shadow_color = Color(0.05, 0.06, 0.09, 0.85)
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Panel/styles/panel = SubResource("StyleBoxTexture_772g8")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_772g8")
