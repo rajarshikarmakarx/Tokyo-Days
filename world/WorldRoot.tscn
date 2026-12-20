@@ -1,3 +1,17 @@
-[gd_scene format=3]
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="PackedScene" path="res://world/environment/SkyLightingRig.tscn" id="1_sky"]
+[ext_resource type="PackedScene" path="res://world/test/GreyboxGym.tscn" id="2_gym"]
+[ext_resource type="PackedScene" path="res://core/player/PlayerCharacter3D.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://core/ui/MinimalHUD.tscn" id="4_hud"]
 
 [node name="WorldRoot" type="Node3D"]
+
+[node name="SkyLightingRig" parent="." instance=ExtResource("1_sky")]
+
+[node name="GreyboxGym" parent="." instance=ExtResource("2_gym")]
+
+[node name="PlayerCharacter3D" parent="." instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 4)
+
+[node name="MinimalHUD" parent="." instance=ExtResource("4_hud")]

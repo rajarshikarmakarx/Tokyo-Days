@@ -1,0 +1,194 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://core/ui/MinimalHUD.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pill"]
+bg_color = Color(0.08, 0.1, 0.14, 0.72)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 14.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_prompt"]
+bg_color = Color(0.08, 0.1, 0.14, 0.82)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_reticle"]
+bg_color = Color(1, 1, 1, 0.65)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="MinimalHUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -310.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 66.0
+grow_horizontal = 0
+
+[node name="ClockPanel" type="PanelContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="ClockLabel" type="Label" parent="MarginContainer/ClockPanel"]
+layout_mode = 2
+text = "08:00  ·  Morning  ·  Sunny"
+horizontal_alignment = 1
+
+[node name="LocationBanner" type="PanelContainer" parent="."]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -140.0
+offset_top = 26.0
+offset_right = 140.0
+offset_bottom = 66.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="LocationLabel" type="Label" parent="LocationBanner"]
+layout_mode = 2
+text = "Residential District"
+horizontal_alignment = 1
+
+[node name="PromptPanel" type="PanelContainer" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -96.0
+offset_right = 110.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBox_prompt")
+
+[node name="PromptLabel" type="Label" parent="PromptPanel"]
+layout_mode = 2
+text = "[E]  Interact"
+horizontal_alignment = 1
+
+[node name="ReticleDot" type="Panel" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.5
+offset_top = -2.5
+offset_right = 2.5
+offset_bottom = 2.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_reticle")
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.08, 0.6)
+
+[node name="CenterContainer" type="CenterContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="PauseOverlay/CenterContainer"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_pill")
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "TOKYO DAYS"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Resume"
+
+[node name="TimeHeader" type="Label" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Time of Day (M1 Test)"
+horizontal_alignment = 1
+
+[node name="TimeRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="MorningBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow"]
+layout_mode = 2
+text = "08:00"
+
+[node name="AfternoonBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow"]
+layout_mode = 2
+text = "14:00"
+
+[node name="EveningBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow"]
+layout_mode = 2
+text = "17:45"
+
+[node name="NightBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow"]
+layout_mode = 2
+text = "21:30"
+
+[node name="SpeedRow" type="HBoxContainer" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+alignment = 1
+
+[node name="Speed1xBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow"]
+layout_mode = 2
+text = "1x Speed"
+
+[node name="Speed10xBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow"]
+layout_mode = 2
+text = "10x Speed"
+
+[node name="PauseClockBtn" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow"]
+layout_mode = 2
+text = "Pause Clock"
+
+[node name="QuitButton" type="Button" parent="PauseOverlay/CenterContainer/PanelContainer/VBox"]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/ResumeButton" to="." method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/MorningBtn" to="." method="_on_morning_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/AfternoonBtn" to="." method="_on_afternoon_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/EveningBtn" to="." method="_on_evening_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/TimeRow/NightBtn" to="." method="_on_night_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/Speed1xBtn" to="." method="_on_speed_1x_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/Speed10xBtn" to="." method="_on_speed_10x_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/SpeedRow/PauseClockBtn" to="." method="_on_speed_pause_pressed"]
+[connection signal="pressed" from="PauseOverlay/CenterContainer/PanelContainer/VBox/QuitButton" to="." method="_on_quit_pressed"]

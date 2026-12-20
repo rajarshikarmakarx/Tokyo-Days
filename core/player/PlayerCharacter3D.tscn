@@ -1,0 +1,133 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://core/player/PlayerCharacter3D.gd" id="1_player"]
+[ext_resource type="Script" path="res://core/player/CameraRig.gd" id="2_cam"]
+[ext_resource type="Script" path="res://core/player/InteractionRay.gd" id="3_iray"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.32
+height = 1.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_shorts"]
+albedo_color = Color(0.16, 0.2, 0.32, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shorts"]
+size = Vector3(0.42, 0.36, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_shirt"]
+albedo_color = Color(0.96, 0.83, 0.24, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shirt"]
+size = Vector3(0.44, 0.56, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="Mat_skin"]
+albedo_color = Color(0.96, 0.81, 0.7, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.24
+height = 0.48
+
+[sub_resource type="StandardMaterial3D" id="Mat_hair"]
+albedo_color = Color(0.09, 0.09, 0.11, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_hair"]
+radius = 0.25
+height = 0.34
+
+[sub_resource type="StandardMaterial3D" id="Mat_glasses"]
+albedo_color = Color(0.95, 0.96, 0.98, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lens"]
+top_radius = 0.055
+bottom_radius = 0.055
+height = 0.02
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_prox"]
+radius = 1.4
+
+[node name="PlayerCharacter3D" type="CharacterBody3D"]
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="BodyVisual" type="Node3D" parent="VisualRoot"]
+
+[node name="ShortsMesh" type="MeshInstance3D" parent="VisualRoot/BodyVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+material_override = SubResource("Mat_shorts")
+mesh = SubResource("BoxMesh_shorts")
+
+[node name="ShirtMesh" type="MeshInstance3D" parent="VisualRoot/BodyVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+material_override = SubResource("Mat_shirt")
+mesh = SubResource("BoxMesh_shirt")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="VisualRoot/BodyVisual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+material_override = SubResource("Mat_skin")
+mesh = SubResource("SphereMesh_head")
+
+[node name="HairMesh" type="MeshInstance3D" parent="VisualRoot/BodyVisual/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.09, 0.02)
+material_override = SubResource("Mat_hair")
+mesh = SubResource("SphereMesh_hair")
+
+[node name="Glasses" type="Node3D" parent="VisualRoot/BodyVisual/HeadMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -0.22)
+
+[node name="LeftLens" type="MeshInstance3D" parent="VisualRoot/BodyVisual/HeadMesh/Glasses"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.065, 0, 0)
+material_override = SubResource("Mat_glasses")
+mesh = SubResource("CylinderMesh_lens")
+
+[node name="RightLens" type="MeshInstance3D" parent="VisualRoot/BodyVisual/HeadMesh/Glasses"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.065, 0, 0)
+material_override = SubResource("Mat_glasses")
+mesh = SubResource("CylinderMesh_lens")
+
+[node name="CameraRig" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+script = ExtResource("2_cam")
+
+[node name="YawPivot" type="Node3D" parent="CameraRig"]
+
+[node name="PitchPivot" type="Node3D" parent="CameraRig/YawPivot"]
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraRig/YawPivot/PitchPivot"]
+spring_length = 3.6
+margin = 0.25
+
+[node name="ThirdPersonCamera" type="Camera3D" parent="CameraRig/YawPivot/PitchPivot/SpringArm3D"]
+current = true
+fov = 65.0
+
+[node name="FirstPersonCamera" type="Camera3D" parent="CameraRig/YawPivot/PitchPivot"]
+fov = 75.0
+
+[node name="InteractionRay" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+script = ExtResource("3_iray")
+
+[node name="RayCast3D" type="RayCast3D" parent="InteractionRay"]
+target_position = Vector3(0, 0, -2.6)
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="ProximityArea" type="Area3D" parent="InteractionRay"]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionRay/ProximityArea"]
+shape = SubResource("SphereShape3D_prox")
+
+[node name="SurfaceRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.15, 0)
+target_position = Vector3(0, -0.35, 0)
+
+[node name="FootstepPlayer" type="AudioStreamPlayer3D" parent="."]
+bus = &"SFX"
