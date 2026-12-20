@@ -126,7 +126,7 @@ func _populate_voxel_grid(bp: Dictionary) -> Dictionary:
 		for y: int in range(y0, y1 + 1):
 			for z: int in range(z0, z1 + 1):
 				for x: int in range(x0, x1 + 1):
-					if hollow and x > x0 and x < x1 and y > y0 and y < y1 and z > z0 and z < z1:
+					if hollow and x > x0 and x < x1 and z > z0 and z < z1:
 						continue
 					set_cell.call(x, y, z, tile_name)
 

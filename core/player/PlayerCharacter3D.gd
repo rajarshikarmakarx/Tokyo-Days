@@ -68,17 +68,32 @@ func _ready() -> void:
 	SaveManager.register_player(self)
 
 
+func _notification(what: int) -> void:
+	if (what == NOTIFICATION_APPLICATION_FOCUS_IN or what == NOTIFICATION_WM_WINDOW_FOCUS_IN) and not _ui_blocking_input:
+		_camera_rig.set_mouse_captured(true)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _ui_blocking_input:
 		return
 
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if state == MoveState.DRIVING and _active_vehicle != null and _active_vehicle.is_motorized():
-			if _active_vehicle.has_method(&"handle_look_input"):
-				_active_vehicle.call(&"handle_look_input", (event as InputEventMouseMotion).relative)
-		else:
-			_camera_rig.handle_look_input((event as InputEventMouseMotion).relative)
-		return
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED:
+			_camera_rig.set_mouse_captured(true)
+			return
+
+	if event is InputEventMouseMotion:
+		var captured: bool = (Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
+		var dragging: bool = Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)
+		if captured or dragging:
+			var rel: Vector2 = (event as InputEventMouseMotion).relative
+			if state == MoveState.DRIVING and _active_vehicle != null and _active_vehicle.is_motorized():
+				if _active_vehicle.has_method(&"handle_look_input"):
+					_active_vehicle.call(&"handle_look_input", rel)
+			else:
+				_camera_rig.handle_look_input(rel)
+			return
 
 	if event.is_action_pressed(&"toggle_camera") or event.is_action_pressed(&"vehicle_camera"):
 		if state == MoveState.DRIVING and _active_vehicle != null and _active_vehicle.has_method(&"toggle_camera"):
@@ -111,6 +126,12 @@ func _physics_process(delta: float) -> void:
 	if _ui_blocking_input:
 		_interaction_ray.update_target(self, false)
 		return
+
+	# Arrow-key camera look fallback for trackpads / Wayland unlocked cursor
+	var key_yaw: float = Input.get_axis(&"ui_right", &"ui_left")
+	var key_pitch: float = Input.get_axis(&"ui_down", &"ui_up")
+	if absf(key_yaw) > 0.01 or absf(key_pitch) > 0.01:
+		_camera_rig.handle_look_input(Vector2(-key_yaw * 900.0 * delta, -key_pitch * 700.0 * delta))
 
 	match state:
 		MoveState.SEATED:
